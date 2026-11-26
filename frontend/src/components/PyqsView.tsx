@@ -11,8 +11,15 @@ import {
   XCircle,
 } from 'lucide-react';
 import { api } from '../api';
-import type { LongQuestionItem, McqItem, StudyView, TopicItem } from '../types';
+import type {
+  CodeLabChallenge,
+  LongQuestionItem,
+  McqItem,
+  StudyView,
+  TopicItem,
+} from '../types';
 import AnimatedContent from './ui/AnimatedContent';
+import CodeBlock from './ui/CodeBlock';
 
 interface PyqsViewProps {
   initialUnit?: number | 'all';
@@ -20,6 +27,8 @@ interface PyqsViewProps {
   topics: TopicItem[];
   onClearTopic: () => void;
   onNavigate: (view: StudyView, unit?: number, topicId?: string) => void;
+  resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
+  onTryCodeLab: (challenge: CodeLabChallenge) => void;
 }
 
 export default function PyqsView({
@@ -28,6 +37,8 @@ export default function PyqsView({
   topics,
   onClearTopic,
   onNavigate,
+  resolveChallenge,
+  onTryCodeLab,
 }: PyqsViewProps) {
   const [unit, setUnit] = useState<number | 'all'>(initialUnit);
   const [topicId, setTopicId] = useState<string | undefined>(initialTopicId);
@@ -228,14 +239,12 @@ export default function PyqsView({
                       </div>
 
                       {lq.code && (
-                        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100">
-                          <div className="border-b border-slate-800 px-4 py-2 font-mono text-[11px] font-bold text-zinc-400">
-                            C Code Ready to Write in Exam
-                          </div>
-                          <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed">
-                            <code>{lq.code}</code>
-                          </pre>
-                        </div>
+                        <CodeBlock
+                          title="C Code Ready to Write in Exam"
+                          code={lq.code}
+                          challenge={resolveChallenge(lq.id)}
+                          onTryYourself={onTryCodeLab}
+                        />
                       )}
                     </div>
                   )}

@@ -1,105 +1,102 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="100%" role="img" aria-label="SRM-StepUp Exam Prep Studio Banner">
   <defs>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4e4e7" stroke-width="0.8" />
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#d4d4d8" />
     </pattern>
   </defs>
 
   <!-- Card Background -->
   <rect x="4" y="4" width="1092" height="312" rx="24" fill="#fafafa" stroke="#e4e4e7" stroke-width="2" />
-  <rect x="4" y="4" width="1092" height="312" rx="24" fill="url(#grid)" opacity="0.65" />
+  <rect x="4" y="4" width="1092" height="312" rx="24" fill="url(#dots)" opacity="0.7" />
 
   <!-- Top Status Strip -->
-  <g transform="translate(52, 46)">
-    <rect x="0" y="0" width="236" height="30" rx="15" fill="#18181b" />
+  <g transform="translate(52, 44)">
+    <rect x="0" y="0" width="222" height="30" rx="15" fill="#18181b" />
     <circle cx="18" cy="15" r="4.5" fill="#22c55e">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
     </circle>
-    <text x="32" y="19" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.4">SRMIST REG. 2021 • EXAM STUDIO</text>
+    <text x="32" y="19" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6">SRMIST • EXAM PREP STUDIO</text>
   </g>
 
   <!-- Headline & Copy -->
-  <text x="52" y="128" fill="#09090b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">SRM-StepUp</text>
-  <text x="52" y="166" fill="#3f3f46" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600">Exam close and nothing done yet? Start with what repeats.</text>
-  <text x="52" y="196" fill="#71717a" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="500">Semester-wise Prep Kits • 55-Topic Notes • Priority Order • 75-Mark ENDGAME Mocks</text>
+  <text x="52" y="126" fill="#09090b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">SRM-StepUp</text>
+  <text x="52" y="164" fill="#3f3f46" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600">Exam close and nothing done yet? Climb unit by unit — or priority first.</text>
+  <text x="52" y="194" fill="#71717a" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="500">55-Topic Notes • Pseudocode + Live C Compiler • 75-Mark ENDGAME Mocks</text>
 
-  <!-- Animated Pill Badges -->
-  <g transform="translate(52, 228)">
+  <!-- Stat Pill Badges -->
+  <g transform="translate(52, 226)">
     <rect x="0" y="0" width="142" height="34" rx="17" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
     <text x="71" y="21" text-anchor="middle" fill="#18181b" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">★ 9 PYQs Analyzed</text>
 
-    <rect x="154" y="0" width="148" height="34" rx="17" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
-    <text x="228" y="21" text-anchor="middle" fill="#18181b" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">55 Complete Notes</text>
+    <rect x="154" y="0" width="152" height="34" rx="17" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+    <text x="230" y="21" text-anchor="middle" fill="#18181b" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">35 Live C Labs</text>
 
-    <rect x="314" y="0" width="154" height="34" rx="17" fill="#18181b" />
-    <text x="391" y="21" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">5 ENDGAME Mocks</text>
+    <rect x="318" y="0" width="156" height="34" rx="17" fill="#18181b" />
+    <text x="396" y="21" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">5 ENDGAME Mocks</text>
   </g>
 
-  <!-- Right Side: Cute Animated Bookmark Mascot -->
-  <g transform="translate(880, 162)">
-    <!-- Soft shadow pulsing under feet -->
-    <ellipse cx="0" cy="96" rx="48" ry="10" fill="#e4e4e7">
-      <animate attributeName="rx" values="48;38;48" dur="2.2s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0.9;0.45;0.9" dur="2.2s" repeatCount="indefinite" />
-    </ellipse>
+  <!-- Right Side: Original Cute Animated Code-Bot Climbing Exam Steps -->
+  <g transform="translate(880, 174)">
+    <!-- Soft ground shadow -->
+    <ellipse cx="0" cy="100" rx="110" ry="11" fill="#e4e4e7" />
 
-    <!-- Floating Sparkle Stars -->
-    <g fill="#18181b">
-      <path d="M-86,-66 L-82,-56 L-72,-52 L-82,-48 L-86,-38 L-90,-48 L-100,-52 L-90,-56 Z">
-        <animateTransform attributeName="transform" type="scale" values="0.8;1.15;0.8" dur="2.4s" repeatCount="indefinite" />
-      </path>
-      <circle cx="88" cy="-58" r="5" fill="#71717a">
-        <animate attributeName="cy" values="-58;-68;-58" dur="2.8s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="96" cy="24" r="4" fill="#a1a1aa">
-        <animate attributeName="cy" values="24;16;24" dur="2.1s" repeatCount="indefinite" />
-      </circle>
+    <!-- 3 Ascending Monochrome Steps -->
+    <rect x="-102" y="62" width="54" height="32" rx="8" fill="#e4e4e7" stroke="#d4d4d8" stroke-width="1.5" />
+    <rect x="-42" y="42" width="54" height="52" rx="8" fill="#d4d4d8" stroke="#a1a1aa" stroke-width="1.5" />
+    <rect x="18" y="18" width="64" height="76" rx="10" fill="#18181b" />
+
+    <!-- Floating Code & Grade Chips -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="2.6s" repeatCount="indefinite" />
+      <rect x="-118" y="-44" width="44" height="24" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+      <text x="-96" y="-28" text-anchor="middle" fill="#18181b" font-family="monospace" font-size="12" font-weight="800">&lt;C/&gt;</text>
     </g>
 
-    <!-- Bouncing Mascot Group -->
     <g>
-      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-12; 0,0" dur="2.2s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-9; 0,0" dur="2.2s" begin="0.4s" repeatCount="indefinite" />
+      <rect x="74" y="-82" width="46" height="24" rx="12" fill="#18181b" />
+      <text x="97" y="-66" text-anchor="middle" fill="#22c55e" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800">A+ ★</text>
+    </g>
 
-      <!-- Left Arm waving -->
-      <path d="M-36,-10 Q-66,-34 -56,-56" fill="none" stroke="#18181b" stroke-width="7" stroke-linecap="round">
-        <animateTransform attributeName="transform" type="rotate" values="0 -36 -10; -14 -36 -10; 0 -36 -10" dur="1.6s" repeatCount="indefinite" />
+    <!-- Cute Code-Terminal Companion perched on the top step -->
+    <g transform="translate(50, -34)">
+      <animateTransform attributeName="transform" type="translate" values="50,-34; 50,-42; 50,-34" dur="2.4s" repeatCount="indefinite" />
+
+      <!-- Tiny feet -->
+      <line x1="-14" y1="42" x2="-14" y2="52" stroke="#18181b" stroke-width="6" stroke-linecap="round" />
+      <line x1="14" y1="42" x2="14" y2="52" stroke="#18181b" stroke-width="6" stroke-linecap="round" />
+
+      <!-- Waving left hand holding tiny flag/arrow -->
+      <path d="M-38,8 Q-62,-10 -56,-28" fill="none" stroke="#18181b" stroke-width="6" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" values="0 -38 8; -15 -38 8; 0 -38 8" dur="1.7s" repeatCount="indefinite" />
       </path>
-      <circle cx="-56" cy="-56" r="7" fill="#ffffff" stroke="#18181b" stroke-width="3">
-        <animateTransform attributeName="transform" type="rotate" values="0 -36 -10; -14 -36 -10; 0 -36 -10" dur="1.6s" repeatCount="indefinite" />
+      <circle cx="-56" cy="-28" r="6" fill="#ffffff" stroke="#18181b" stroke-width="2.5">
+        <animateTransform attributeName="transform" type="rotate" values="0 -38 8; -15 -38 8; 0 -38 8" dur="1.7s" repeatCount="indefinite" />
       </circle>
 
-      <!-- Right Arm waving -->
-      <path d="M36,-10 Q66,-34 56,-56" fill="none" stroke="#18181b" stroke-width="7" stroke-linecap="round">
-        <animateTransform attributeName="transform" type="rotate" values="0 36 -10; 14 36 -10; 0 36 -10" dur="1.6s" repeatCount="indefinite" />
-      </path>
-      <circle cx="56" cy="-56" r="7" fill="#ffffff" stroke="#18181b" stroke-width="3">
-        <animateTransform attributeName="transform" type="rotate" values="0 36 -10; 14 36 -10; 0 36 -10" dur="1.6s" repeatCount="indefinite" />
-      </circle>
+      <!-- Rounded Terminal Head / Body -->
+      <rect x="-40" y="-44" width="80" height="86" rx="20" fill="#ffffff" stroke="#18181b" stroke-width="4" />
+      <!-- Top window dots bar -->
+      <rect x="-40" y="-44" width="80" height="18" rx="10" fill="#18181b" />
+      <circle cx="-24" cy="-35" r="2.8" fill="#71717a" />
+      <circle cx="-14" cy="-35" r="2.8" fill="#a1a1aa" />
+      <circle cx="-4" cy="-35" r="2.8" fill="#22c55e" />
 
-      <!-- Legs -->
-      <path d="M-16,52 L-22,80 L-34,82" fill="none" stroke="#18181b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M16,52 L22,80 L34,82" fill="none" stroke="#18181b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Dark Visor Screen inside bot -->
+      <rect x="-30" y="-20" width="60" height="50" rx="12" fill="#09090b" />
 
-      <!-- Bookmark Body -->
-      <path d="M-36,-62 C-36,-72 -28,-78 -18,-78 L18,-78 C28,-78 36,-72 36,-62 L36,56 L0,36 L-36,56 Z" fill="#18181b" />
-      <rect x="-26" y="-66" width="10" height="84" rx="5" fill="#27272a" />
-
-      <!-- Cute Eyes (blinking!) -->
-      <ellipse cx="-12" cy="-28" rx="9" ry="12" fill="#ffffff">
-        <animate attributeName="ry" values="12;12;1;12;12" keyTimes="0;0.88;0.92;0.96;1" dur="4s" repeatCount="indefinite" />
+      <!-- Blinking happy screen eyes -->
+      <ellipse cx="-11" cy="2" rx="6" ry="8" fill="#ffffff">
+        <animate attributeName="ry" values="8;8;1;8;8" keyTimes="0;0.88;0.92;0.96;1" dur="3.8s" repeatCount="indefinite" />
       </ellipse>
-      <ellipse cx="12" cy="-28" rx="9" ry="12" fill="#ffffff">
-        <animate attributeName="ry" values="12;12;1;12;12" keyTimes="0;0.88;0.92;0.96;1" dur="4s" repeatCount="indefinite" />
+      <ellipse cx="11" cy="2" rx="6" ry="8" fill="#ffffff">
+        <animate attributeName="ry" values="8;8;1;8;8" keyTimes="0;0.88;0.92;0.96;1" dur="3.8s" repeatCount="indefinite" />
       </ellipse>
-      <circle cx="-10" cy="-27" r="4" fill="#09090b" />
-      <circle cx="14" cy="-27" r="4" fill="#09090b" />
+      <circle cx="-9.5" cy="3" r="2.5" fill="#09090b" />
+      <circle cx="12.5" cy="3" r="2.5" fill="#09090b" />
 
-      <!-- Happy Smile -->
-      <path d="M-12,-4 Q0,10 12,-4" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-
-      <!-- Mini A+ Tag -->
-      <rect x="18" y="-86" width="38" height="22" rx="7" fill="#ffffff" stroke="#18181b" stroke-width="2" />
-      <text x="37" y="-71" text-anchor="middle" fill="#18181b" font-family="system-ui, sans-serif" font-size="11" font-weight="800">A+ ★</text>
+      <!-- Prompt smile >_ -->
+      <path d="M-8,18 Q0,25 8,18" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" />
     </g>
   </g>
 </svg>

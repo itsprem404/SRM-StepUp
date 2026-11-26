@@ -9,8 +9,15 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { api } from '../api';
-import type { LongQuestionItem, ProgressState, StudyView, TopicItem } from '../types';
+import type {
+  CodeLabChallenge,
+  LongQuestionItem,
+  ProgressState,
+  StudyView,
+  TopicItem,
+} from '../types';
 import AnimatedContent from './ui/AnimatedContent';
+import CodeBlock from './ui/CodeBlock';
 import StarRating from './ui/StarRating';
 
 interface RescueViewProps {
@@ -18,6 +25,8 @@ interface RescueViewProps {
   progress: ProgressState;
   onToggleTopic: (topicId: string) => void;
   onNavigate: (view: StudyView, unit?: number, topicId?: string) => void;
+  resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
+  onTryCodeLab: (challenge: CodeLabChallenge) => void;
 }
 
 export default function RescueView({
@@ -25,6 +34,8 @@ export default function RescueView({
   progress,
   onToggleTopic,
   onNavigate,
+  resolveChallenge,
+  onTryCodeLab,
 }: RescueViewProps) {
   const [longQs, setLongQs] = useState<LongQuestionItem[]>([]);
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
@@ -224,9 +235,12 @@ export default function RescueView({
                             </ul>
 
                             {lq.code && (
-                              <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3.5 font-mono text-xs text-slate-100">
-                                <code>{lq.code}</code>
-                              </pre>
+                              <CodeBlock
+                                title="C Code Ready to Write in Exam"
+                                code={lq.code}
+                                challenge={resolveChallenge(lq.id)}
+                                onTryYourself={onTryCodeLab}
+                              />
                             )}
                           </div>
                         )}

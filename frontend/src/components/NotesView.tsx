@@ -2,16 +2,15 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
-  Check,
-  Copy,
   Lightbulb,
   ScrollText,
   Sparkles,
   X,
 } from 'lucide-react';
 import { api } from '../api';
-import type { StudyView, TopicItem, UnitNote } from '../types';
+import type { CodeLabChallenge, StudyView, TopicItem, UnitNote } from '../types';
 import AnimatedContent from './ui/AnimatedContent';
+import CodeBlock from './ui/CodeBlock';
 
 interface NotesViewProps {
   initialUnit?: number;
@@ -19,6 +18,8 @@ interface NotesViewProps {
   topics: TopicItem[];
   onClearTopicFocus: () => void;
   onNavigate: (view: StudyView, unit?: number, topicId?: string) => void;
+  resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
+  onTryCodeLab: (challenge: CodeLabChallenge) => void;
 }
 
 export default function NotesView({
@@ -27,10 +28,11 @@ export default function NotesView({
   topics,
   onClearTopicFocus,
   onNavigate,
+  resolveChallenge,
+  onTryCodeLab,
 }: NotesViewProps) {
   const [notes, setNotes] = useState<UnitNote[]>([]);
   const [activeUnit, setActiveUnit] = useState<number>(initialUnit);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     setActiveUnit(initialUnit);
@@ -54,12 +56,6 @@ export default function NotesView({
     document
       .getElementById(`note-sec-${secId}`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const copyCode = (id: string, code: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1500);
   };
 
   return (
@@ -251,32 +247,13 @@ export default function NotesView({
               )}
 
               {sec.code && (
-                <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100">
-                  <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs text-slate-400">
-                    <span className="font-mono font-semibold text-slate-300">
-                      {sec.codeTitle || 'C Implementation'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyCode(sec.id, sec.code!)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
-                    >
-                      {copiedId === sec.id ? (
-                        <>
-                          <Check className="h-3 w-3 text-emerald-400" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          Copy C
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed">
-                    <code>{sec.code}</code>
-                  </pre>
+                <div className="mt-5">
+                  <CodeBlock
+                    title={sec.codeTitle || 'C Implementation'}
+                    code={sec.code}
+                    challenge={resolveChallenge(sec.id)}
+                    onTryYourself={onTryCodeLab}
+                  />
                 </div>
               )}
 

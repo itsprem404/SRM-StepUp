@@ -1,5 +1,8 @@
 import type {
   CheatsheetData,
+  CodeLabsResponse,
+  CodeLabTestCase,
+  CodeRunResponse,
   EndgamePaper,
   FlashcardItem,
   KitOverviewResponse,
@@ -59,4 +62,15 @@ export const api = {
     }>(`/api/resources?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}`),
   rescanResources: () =>
     fetchJson<{ ok: boolean }>('/api/extract/rescan', { method: 'POST' }),
+  getCodeLabs: () => fetchJson<CodeLabsResponse>('/api/code-labs'),
+  runCode: (payload: {
+    code: string;
+    stdin?: string;
+    testCases?: CodeLabTestCase[] | null;
+  }) =>
+    fetchJson<CodeRunResponse>('/api/code/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
 };

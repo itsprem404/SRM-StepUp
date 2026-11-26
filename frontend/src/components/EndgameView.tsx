@@ -11,11 +11,19 @@ import {
   XCircle,
 } from 'lucide-react';
 import { api } from '../api';
-import type { EndgameLongPrompt, EndgamePaper, ProgressState } from '../types';
+import type {
+  CodeLabChallenge,
+  EndgameLongPrompt,
+  EndgamePaper,
+  ProgressState,
+} from '../types';
+import CodeBlock from './ui/CodeBlock';
 
 interface EndgameViewProps {
   progress: ProgressState;
   onSaveEndgameAttempt: (paperId: string, score: number, totalMcq: number) => void;
+  resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
+  onTryCodeLab: (challenge: CodeLabChallenge) => void;
 }
 
 function formatClock(secs: number) {
@@ -28,9 +36,13 @@ function formatClock(secs: number) {
 function RichAnswerBlock({
   label,
   data,
+  challenge,
+  onTryCodeLab,
 }: {
   label: string;
   data: EndgameLongPrompt;
+  challenge?: CodeLabChallenge;
+  onTryCodeLab?: (challenge: CodeLabChallenge) => void;
 }) {
   return (
     <div className="space-y-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-xs leading-relaxed text-emerald-950">
@@ -59,9 +71,12 @@ function RichAnswerBlock({
       )}
 
       {data.code && (
-        <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3 font-mono text-[11px] text-slate-100">
-          <code>{data.code}</code>
-        </pre>
+        <CodeBlock
+          title="C Code Solution"
+          code={data.code}
+          challenge={challenge}
+          onTryYourself={onTryCodeLab}
+        />
       )}
     </div>
   );
@@ -70,6 +85,8 @@ function RichAnswerBlock({
 export default function EndgameView({
   progress,
   onSaveEndgameAttempt,
+  resolveChallenge,
+  onTryCodeLab,
 }: EndgameViewProps) {
   const [papers, setPapers] = useState<EndgamePaper[]>([]);
   const [activeId, setActiveId] = useState<string>('set-a');
@@ -361,7 +378,12 @@ export default function EndgameView({
                     {item.a.prompt}
                   </p>
                   {showAllKeys && (
-                    <RichAnswerBlock label="Answer Key (a)" data={item.a} />
+                    <RichAnswerBlock
+                      label="Answer Key (a)"
+                      data={item.a}
+                      challenge={resolveChallenge(`${paper.id}-${item.qNo}a`)}
+                      onTryCodeLab={onTryCodeLab}
+                    />
                   )}
                 </div>
 
@@ -387,7 +409,12 @@ export default function EndgameView({
                     {item.b.prompt}
                   </p>
                   {showAllKeys && (
-                    <RichAnswerBlock label="Answer Key (b)" data={item.b} />
+                    <RichAnswerBlock
+                      label="Answer Key (b)"
+                      data={item.b}
+                      challenge={resolveChallenge(`${paper.id}-${item.qNo}b`)}
+                      onTryCodeLab={onTryCodeLab}
+                    />
                   )}
                 </div>
               </div>
@@ -403,9 +430,9 @@ export default function EndgameView({
 
           <div className="space-y-4">
             {[
-              { label: '26.', data: paper.partC.q26 },
-              { label: '27.', data: paper.partC.q27 },
-            ].map(({ label, data }) => (
+              { label: '26.', qKey: '26', data: paper.partC.q26 },
+              { label: '27.', qKey: '27', data: paper.partC.q27 },
+            ].map(({ label, qKey, data }) => (
               <div
                 key={label}
                 className="space-y-2.5 rounded-2xl border border-slate-200 p-5"
@@ -429,7 +456,12 @@ export default function EndgameView({
                   {data.prompt}
                 </p>
                 {showAllKeys && (
-                  <RichAnswerBlock label={`Full 15-Mark Answer Key (${label})`} data={data} />
+                  <RichAnswerBlock
+                    label={`Full 15-Mark Answer Key (${label})`}
+                    data={data}
+                    challenge={resolveChallenge(`${paper.id}-${qKey}`)}
+                    onTryCodeLab={onTryCodeLab}
+                  />
                 )}
               </div>
             ))}

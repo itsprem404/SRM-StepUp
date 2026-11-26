@@ -1,0 +1,1194 @@
+{
+  "challenges": {
+    "u1-structures": {
+      "title": "Student Struct Average",
+      "difficulty": "Easy",
+      "prompt": "Read `id`, `name` (single word), and 3 integer marks into a `Student` struct. Compute the float average and print: `id name avg` (2 decimal places).",
+      "hint": "Store marks inside the struct, sum them as `float` (divide by `3.0f`, not integer `3`), and print with `%.2f`.",
+      "pseudocode": "STRUCT Student: id, name, m1, m2, m3, avg\nREAD s.id, s.name, s.m1, s.m2, s.m3\ns.avg = (s.m1 + s.m2 + s.m3) / 3.0\nPRINT s.id, s.name, s.avg (2 decimals)",
+      "starterCode": "#include <stdio.h>\n\ntypedef struct {\n    int id;\n    char name[40];\n    int marks[3];\n    float avg;\n} Student;\n\nint main() {\n    Student s;\n    scanf(\"%d %s %d %d %d\", &s.id, s.name, &s.marks[0], &s.marks[1], &s.marks[2]);\n    // TODO: compute s.avg\n    s.avg = 0.0f;\n    printf(\"%d %s %.2f\\n\", s.id, s.name, s.avg);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\ntypedef struct {\n    int id;\n    char name[40];\n    int marks[3];\n    float avg;\n} Student;\n\nint main() {\n    Student s;\n    scanf(\"%d %s %d %d %d\", &s.id, s.name, &s.marks[0], &s.marks[1], &s.marks[2]);\n    s.avg = (s.marks[0] + s.marks[1] + s.marks[2]) / 3.0f;\n    printf(\"%d %s %.2f\\n\", s.id, s.name, s.avg);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "101 Rohan 85 90 88",
+          "expectedOutput": "101 Rohan 87.67"
+        },
+        {
+          "label": "Sample 2",
+          "input": "102 Asha 90 90 90",
+          "expectedOutput": "102 Asha 90.00"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Why divide by `3.0f` instead of `3` when computing average in C?",
+          "options": [
+            "3 causes syntax error",
+            "Integer division truncates decimals",
+            "3.0f makes it faster",
+            "printf requires float"
+          ],
+          "answerIndex": 1,
+          "explanation": "Dividing int by int drops the fractional part before storing into `float`."
+        },
+        {
+          "question": "Which operator accesses `avg` on a non-pointer struct variable `s`?",
+          "options": [
+            "s->avg",
+            "s.avg",
+            "*s.avg",
+            "s::avg"
+          ],
+          "answerIndex": 1,
+          "explanation": "Use dot `.` on struct variables and arrow `->` on struct pointers."
+        }
+      ]
+    },
+    "u1-pointers-structs": {
+      "title": "Update Struct via Pointer",
+      "difficulty": "Easy",
+      "prompt": "Implement `updateQty(struct Product *p, int newQty)` so modifying `p->qty` updates the caller's struct and prints `id newQty totalValue`.",
+      "hint": "Pass `&item` to the function and assign `p->qty = newQty;` using the arrow operator.",
+      "pseudocode": "PROCEDURE updateQty(pointer p, newQty)\n    p->qty = newQty\nEND PROCEDURE\nCALL updateQty(&item, newQty)\nPRINT item.id, item.qty, item.qty * item.price",
+      "starterCode": "#include <stdio.h>\n\nstruct Product { int id, qty; float price; };\n\nvoid updateQty(struct Product *p, int newQty) {\n    // TODO: update quantity via pointer p\n}\n\nint main() {\n    struct Product item;\n    int nq;\n    scanf(\"%d %d %f %d\", &item.id, &item.qty, &item.price, &nq);\n    updateQty(&item, nq);\n    printf(\"%d %d %.2f\\n\", item.id, item.qty, item.qty * item.price);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nstruct Product { int id, qty; float price; };\n\nvoid updateQty(struct Product *p, int newQty) {\n    p->qty = newQty;\n}\n\nint main() {\n    struct Product item;\n    int nq;\n    scanf(\"%d %d %f %d\", &item.id, &item.qty, &item.price, &nq);\n    updateQty(&item, nq);\n    printf(\"%d %d %.2f\\n\", item.id, item.qty, item.qty * item.price);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Update to 25",
+          "input": "1 10 40.0 25",
+          "expectedOutput": "1 25 1000.00"
+        },
+        {
+          "label": "Update to 5",
+          "input": "2 8 12.5 5",
+          "expectedOutput": "2 5 62.50"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What does `p->qty` expand to in C?",
+          "options": [
+            "*p.qty",
+            "(*p).qty",
+            "&p.qty",
+            "p.qty"
+          ],
+          "answerIndex": 1,
+          "explanation": "`p->qty` dereferences `p` first, then accesses `.qty`."
+        },
+        {
+          "question": "Why pass `struct Product *p` instead of `struct Product p`?",
+          "options": [
+            "Avoids copying & lets function mutate original",
+            "Mandatory in C",
+            "Smaller syntax",
+            "Avoids return 0"
+          ],
+          "answerIndex": 0,
+          "explanation": "Passing by value copies the struct so changes wouldn't persist in `main`."
+        }
+      ]
+    },
+    "u1-self-ref": {
+      "title": "Build & Print Self-Referential Chain",
+      "difficulty": "Easy",
+      "prompt": "Read `n` integers, create `n` dynamically allocated self-referential `struct Node` nodes linked in order, and print them separated by ` -> ` ending with `NULL`.",
+      "hint": "Allocate each node with `malloc(sizeof(struct Node))`, link `tail->next = nn`, and walk `for (t = head; t; t = t->next)`.",
+      "pseudocode": "STRUCT Node: data, pointer next\nhead = NULL, tail = NULL\nFOR i = 1 TO n:\n    nn = ALLOCATE Node(val, NULL)\n    IF head == NULL: head = tail = nn\n    ELSE: tail->next = nn; tail = nn\nPRINT all nodes followed by NULL",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node { int data; struct Node *next; };\n\nstruct Node* createNode(int val) {\n    // TODO: allocate and initialize node\n    return NULL;\n}\n\nint main() {\n    int n, x; scanf(\"%d\", &n);\n    struct Node *head = NULL, *tail = NULL;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        struct Node *nn = createNode(x);\n        if (!head) head = tail = nn;\n        else { tail->next = nn; tail = nn; }\n    }\n    for (struct Node *t = head; t; t = t->next) printf(\"%d -> \", t->data);\n    printf(\"NULL\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node { int data; struct Node *next; };\n\nstruct Node* createNode(int val) {\n    struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n    nn->data = val;\n    nn->next = NULL;\n    return nn;\n}\n\nint main() {\n    int n, x; scanf(\"%d\", &n);\n    struct Node *head = NULL, *tail = NULL;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        struct Node *nn = createNode(x);\n        if (!head) head = tail = nn;\n        else { tail->next = nn; tail = nn; }\n    }\n    for (struct Node *t = head; t; t = t->next) printf(\"%d -> \", t->data);\n    printf(\"NULL\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "3 nodes",
+          "input": "3 10 20 30",
+          "expectedOutput": "10 -> 20 -> 30 -> NULL"
+        },
+        {
+          "label": "1 node",
+          "input": "1 99",
+          "expectedOutput": "99 -> NULL"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Why must `next` be `struct Node *next` instead of `struct Node next`?",
+          "options": [
+            "Saves 1 byte",
+            "Prevents infinite recursive struct size",
+            "Required by printf",
+            "Allows array indexing"
+          ],
+          "answerIndex": 1,
+          "explanation": "A direct struct member causes infinite self-containment; a pointer has fixed size."
+        }
+      ]
+    },
+    "u1-dma": {
+      "title": "Dynamic Array with calloc & realloc",
+      "difficulty": "Easy",
+      "prompt": "Allocate `n` ints with `calloc`, read `n` numbers, resize to `n + m` with `realloc`, read `m` more numbers, and print their total sum.",
+      "hint": "Call `arr = (int*)realloc(arr, (n + m) * sizeof(int));` after reading `m`, then read into `arr[n .. n+m-1]`.",
+      "pseudocode": "arr = CALLOC(n, sizeof(int))\nREAD arr[0..n-1]\narr = REALLOC(arr, (n + m) * sizeof(int))\nREAD arr[n..n+m-1]\nPRINT sum of arr[0..n+m-1]\nFREE(arr)",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, m; scanf(\"%d\", &n);\n    int *arr = (int*)calloc(n, sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    scanf(\"%d\", &m);\n    // TODO: resize arr to hold n + m ints and read m more values\n    int sum = 0;\n    for (int i = 0; i < n + m; i++) sum += arr[i];\n    printf(\"%d\\n\", sum);\n    free(arr);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, m; scanf(\"%d\", &n);\n    int *arr = (int*)calloc(n, sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &arr[i]);\n    scanf(\"%d\", &m);\n    int *tmp = (int*)realloc(arr, (n + m) * sizeof(int));\n    if (tmp) arr = tmp;\n    for (int i = n; i < n + m; i++) scanf(\"%d\", &arr[i]);\n    int sum = 0;\n    for (int i = 0; i < n + m; i++) sum += arr[i];\n    printf(\"%d\\n\", sum);\n    free(arr);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Grow 2 + 2",
+          "input": "2 10 20 2 30 40",
+          "expectedOutput": "100"
+        },
+        {
+          "label": "Grow 3 + 1",
+          "input": "3 5 5 5 1 10",
+          "expectedOutput": "25"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What does `calloc(n, sizeof(int))` initialize every byte to?",
+          "options": [
+            "Garbage",
+            "-1",
+            "0",
+            "NULL"
+          ],
+          "answerIndex": 2,
+          "explanation": "`calloc` zeroes all allocated memory blocks."
+        },
+        {
+          "question": "What is the return type of `malloc` and `calloc`?",
+          "options": [
+            "int *",
+            "void *",
+            "char *",
+            "void **"
+          ],
+          "answerIndex": 1,
+          "explanation": "Generic pointer `void *`."
+        }
+      ]
+    },
+    "u1-dma-inventory": {
+      "title": "Dynamic Product Inventory Value",
+      "difficulty": "Medium",
+      "prompt": "Read `n` products (`id`, `qty`, `price`), update one product's quantity by `id`, and print the total inventory value (`sum of qty * price`) to 2 decimal places.",
+      "hint": "Find the matching `inv[i].id == targetId`, overwrite `inv[i].qty`, then accumulate `inv[i].qty * inv[i].price`.",
+      "pseudocode": "ALLOCATE inv[n] dynamically\nREAD n products (id, qty, price)\nREAD targetId, newQty\nFOR i = 0 TO n-1: IF inv[i].id == targetId THEN inv[i].qty = newQty\ntotal = 0\nFOR i = 0 TO n-1: total += inv[i].qty * inv[i].price\nPRINT total",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Product { int id, qty; float price; };\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    struct Product *inv = (struct Product*)malloc(n * sizeof(struct Product));\n    for (int i = 0; i < n; i++) scanf(\"%d %d %f\", &inv[i].id, &inv[i].qty, &inv[i].price);\n    int tid, nq; scanf(\"%d %d\", &tid, &nq);\n    // TODO: update quantity for tid and compute total value\n    float total = 0;\n    printf(\"%.2f\\n\", total);\n    free(inv);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Product { int id, qty; float price; };\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    struct Product *inv = (struct Product*)malloc(n * sizeof(struct Product));\n    for (int i = 0; i < n; i++) scanf(\"%d %d %f\", &inv[i].id, &inv[i].qty, &inv[i].price);\n    int tid, nq; scanf(\"%d %d\", &tid, &nq);\n    for (int i = 0; i < n; i++) if (inv[i].id == tid) inv[i].qty = nq;\n    float total = 0;\n    for (int i = 0; i < n; i++) total += inv[i].qty * inv[i].price;\n    printf(\"%.2f\\n\", total);\n    free(inv);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "2 products",
+          "input": "2 1 10 5.0 2 4 25.0 1 20",
+          "expectedOutput": "200.00"
+        },
+        {
+          "label": "No match update",
+          "input": "2 1 2 10.0 2 3 20.0 99 5",
+          "expectedOutput": "80.00"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the time complexity of updating a product by ID in an unsorted dynamic array?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n²)"
+          ],
+          "answerIndex": 2,
+          "explanation": "Requires a linear scan across up to `n` products."
+        }
+      ]
+    },
+    "u1-matrix-mult": {
+      "title": "Dynamic 2D Matrix Multiplication",
+      "difficulty": "Medium",
+      "prompt": "Read dimensions `r1 c1` and matrix A, then `r2 c2` and matrix B. Allocate dynamically and print product matrix `C = A × B`.",
+      "hint": "Outer loop `i = 0..r1-1`, middle `j = 0..c2-1`, inner `k = 0..c1-1`: `C[i][j] += A[i][k] * B[k][j]`.",
+      "pseudocode": "IF c1 != r2: RETURN error\nALLOCATE C[r1][c2] initialized to 0\nFOR i = 0 TO r1 - 1:\n  FOR j = 0 TO c2 - 1:\n    FOR k = 0 TO c1 - 1:\n      C[i][j] = C[i][j] + A[i][k] * B[k][j]\nPRINT C",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint** allocMat(int r, int c) {\n    int **m = (int**)malloc(r * sizeof(int*));\n    for (int i = 0; i < r; i++) m[i] = (int*)calloc(c, sizeof(int));\n    return m;\n}\n\nint main() {\n    int r1, c1, r2, c2;\n    scanf(\"%d %d\", &r1, &c1);\n    int **A = allocMat(r1, c1);\n    for (int i=0;i<r1;i++) for (int j=0;j<c1;j++) scanf(\"%d\", &A[i][j]);\n    scanf(\"%d %d\", &r2, &c2);\n    int **B = allocMat(r2, c2);\n    for (int i=0;i<r2;i++) for (int j=0;j<c2;j++) scanf(\"%d\", &B[i][j]);\n    int **C = allocMat(r1, c2);\n    // TODO: compute C = A * B\n    for (int i=0;i<r1;i++){ for (int j=0;j<c2;j++) printf(\"%d%s\", C[i][j], j+1<c2?\" \":\"\"); printf(\"\\n\"); }\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint** allocMat(int r, int c) {\n    int **m = (int**)malloc(r * sizeof(int*));\n    for (int i = 0; i < r; i++) m[i] = (int*)calloc(c, sizeof(int));\n    return m;\n}\n\nint main() {\n    int r1, c1, r2, c2;\n    scanf(\"%d %d\", &r1, &c1);\n    int **A = allocMat(r1, c1);\n    for (int i=0;i<r1;i++) for (int j=0;j<c1;j++) scanf(\"%d\", &A[i][j]);\n    scanf(\"%d %d\", &r2, &c2);\n    int **B = allocMat(r2, c2);\n    for (int i=0;i<r2;i++) for (int j=0;j<c2;j++) scanf(\"%d\", &B[i][j]);\n    int **C = allocMat(r1, c2);\n    for (int i=0;i<r1;i++)\n      for (int j=0;j<c2;j++)\n        for (int k=0;k<c1;k++)\n          C[i][j] += A[i][k] * B[k][j];\n    for (int i=0;i<r1;i++){ for (int j=0;j<c2;j++) printf(\"%d%s\", C[i][j], j+1<c2?\" \":\"\"); printf(\"\\n\"); }\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "2x2 matrices",
+          "input": "2 2 1 2 3 4 2 2 5 6 7 8",
+          "expectedOutput": "19 22\n43 50"
+        },
+        {
+          "label": "2x3 * 3x2",
+          "input": "2 3 1 0 2 -1 3 1 3 2 3 1 2 1 1 0",
+          "expectedOutput": "5 1\n4 2"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the time complexity of multiplying two n×n matrices?",
+          "options": [
+            "O(n)",
+            "O(n²)",
+            "O(n³)",
+            "O(n log n)"
+          ],
+          "answerIndex": 2,
+          "explanation": "Three nested loops of size `n` execute `n³` multiply-adds."
+        },
+        {
+          "question": "Which condition is required to multiply A(r1 × c1) and B(r2 × c2)?",
+          "options": [
+            "r1 == r2",
+            "c1 == r2",
+            "c1 == c2",
+            "r1 == c2"
+          ],
+          "answerIndex": 1,
+          "explanation": "Inner dimensions `c1` and `r2` must match."
+        }
+      ]
+    },
+    "u1-array-ops": {
+      "title": "Array Insert & Delete at Position",
+      "difficulty": "Easy",
+      "prompt": "Read `n` elements, insert `val` at 0-based index `insPos`, then delete the element at 0-based index `delPos`, and print the final array.",
+      "hint": "Insert shifts right from `n` down to `insPos + 1`. Delete shifts left from `delPos` up to `n - 2`.",
+      "pseudocode": "PROCEDURE insertAt(A, n, pos, val):\n  FOR i = n DOWN TO pos + 1: A[i] = A[i - 1]\n  A[pos] = val; n = n + 1\nPROCEDURE deleteAt(A, n, pos):\n  FOR i = pos TO n - 2: A[i] = A[i + 1]\n  n = n - 1",
+      "starterCode": "#include <stdio.h>\n\nvoid insertAt(int a[], int *n, int pos, int val) {\n    // TODO: shift right and insert val at pos\n}\nvoid deleteAt(int a[], int *n, int pos) {\n    // TODO: shift left from pos\n}\n\nint main() {\n    int a[100], n, ip, val, dp;\n    scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d %d %d\", &ip, &val, &dp);\n    insertAt(a, &n, ip, val);\n    deleteAt(a, &n, dp);\n    for (int i=0;i<n;i++) printf(\"%d%s\", a[i], i+1<n?\" \":\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nvoid insertAt(int a[], int *n, int pos, int val) {\n    for (int i = *n; i > pos; i--) a[i] = a[i - 1];\n    a[pos] = val;\n    (*n)++;\n}\nvoid deleteAt(int a[], int *n, int pos) {\n    for (int i = pos; i < *n - 1; i++) a[i] = a[i + 1];\n    (*n)--;\n}\n\nint main() {\n    int a[100], n, ip, val, dp;\n    scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d %d %d\", &ip, &val, &dp);\n    insertAt(a, &n, ip, val);\n    deleteAt(a, &n, dp);\n    for (int i=0;i<n;i++) printf(\"%d%s\", a[i], i+1<n?\" \":\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Insert at 1, delete at 3",
+          "input": "4 10 20 30 40 1 99 3",
+          "expectedOutput": "10 99 20 40"
+        },
+        {
+          "label": "Insert at 0, delete at 0",
+          "input": "3 5 6 7 0 1 0",
+          "expectedOutput": "5 6 7"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Why does inserting at index 0 of an array take O(n) time?",
+          "options": [
+            "malloc is slow",
+            "All n elements shift right",
+            "Binary search runs",
+            "Pointers update"
+          ],
+          "answerIndex": 1,
+          "explanation": "Every existing element moves one position right."
+        }
+      ]
+    },
+    "u1-complexity": {
+      "title": "Nested Loop Step Counter",
+      "difficulty": "Easy",
+      "prompt": "Compute the exact execution count of the innermost `sum++` statement for `for(i=0; i<n; i++) for(j=i; j<n; j++) for(k=0; k<10; k++) sum++;` and verify `5 * n * (n + 1)`.",
+      "hint": "Outer two loops run `n*(n+1)/2` pairs; multiplying by 10 gives `5*n*(n+1)`.",
+      "pseudocode": "count = 0\nFOR i = 0 TO n - 1:\n  FOR j = i TO n - 1:\n    FOR k = 0 TO 9:\n      count = count + 1\nPRINT count   // Always equals 5 * n * (n + 1) = O(n^2)",
+      "starterCode": "#include <stdio.h>\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    long long count = 0;\n    // TODO: write the 3 nested loops and increment count\n    printf(\"%lld\\n\", count);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    long long count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i; j < n; j++)\n            for (int k = 0; k < 10; k++)\n                count++;\n    printf(\"%lld\\n\", count);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "n = 4",
+          "input": "4",
+          "expectedOutput": "100"
+        },
+        {
+          "label": "n = 10",
+          "input": "10",
+          "expectedOutput": "550"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the Big-O complexity of this 3-loop snippet?",
+          "options": [
+            "O(n)",
+            "O(n²)",
+            "O(n³)",
+            "O(10n)"
+          ],
+          "answerIndex": 1,
+          "explanation": "The `k < 10` loop is constant O(1), so overall complexity is O(n²)."
+        }
+      ]
+    },
+    "u2-array-list": {
+      "title": "Array List Insert & Delete",
+      "difficulty": "Easy",
+      "prompt": "Using `struct ArrayList { int arr[100]; int size; }`, implement `insertList(L, pos, val)` and print the resulting list.",
+      "hint": "Check `pos >= 0 && pos <= L->size && L->size < 100`, shift right, insert, and increment `L->size`.",
+      "pseudocode": "PROCEDURE insertList(L, pos, val):\n  IF L.size == MAX OR pos < 0 OR pos > L.size: RETURN 0\n  FOR i = L.size DOWN TO pos + 1: L.arr[i] = L.arr[i - 1]\n  L.arr[pos] = val; L.size = L.size + 1\n  RETURN 1",
+      "starterCode": "#include <stdio.h>\ntypedef struct { int arr[100]; int size; } ArrayList;\n\nint insertList(ArrayList *L, int pos, int val) {\n    // TODO: implement insertList\n    return 0;\n}\nint main() {\n    ArrayList L = {{0}, 0};\n    int n, p, v; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &L.arr[i]); L.size++; }\n    scanf(\"%d %d\", &p, &v);\n    insertList(&L, p, v);\n    for (int i=0;i<L.size;i++) printf(\"%d%s\", L.arr[i], i+1<L.size?\" \":\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\ntypedef struct { int arr[100]; int size; } ArrayList;\n\nint insertList(ArrayList *L, int pos, int val) {\n    if (L->size == 100 || pos < 0 || pos > L->size) return 0;\n    for (int i = L->size; i > pos; i--) L->arr[i] = L->arr[i - 1];\n    L->arr[pos] = val;\n    L->size++;\n    return 1;\n}\nint main() {\n    ArrayList L = {{0}, 0};\n    int n, p, v; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &L.arr[i]); L.size++; }\n    scanf(\"%d %d\", &p, &v);\n    insertList(&L, p, v);\n    for (int i=0;i<L.size;i++) printf(\"%d%s\", L.arr[i], i+1<L.size?\" \":\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Insert middle",
+          "input": "3 10 30 40 1 20",
+          "expectedOutput": "10 20 30 40"
+        },
+        {
+          "label": "Insert end",
+          "input": "2 5 10 2 15",
+          "expectedOutput": "5 10 15"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the complexity of `FindKth(k)` on an ArrayList?",
+          "options": [
+            "O(1)",
+            "O(k)",
+            "O(n)",
+            "O(log n)"
+          ],
+          "answerIndex": 0,
+          "explanation": "Direct array indexing `L.arr[k]` takes O(1)."
+        }
+      ]
+    },
+    "u2-cursor-list": {
+      "title": "Cursor-Based Free List Alloc & Insert",
+      "difficulty": "Medium",
+      "prompt": "Initialize `space[0..19]` as a cursor free list (`space[i].next = i+1`, `space[19].next = 0`), implement `cursorAlloc()` to allocate nodes for `n` values, and print the cursor chain.",
+      "hint": "`int p = space[0].next; if (p != 0) space[0].next = space[p].next; return p;`",
+      "pseudocode": "INITIALIZE space[i].next = i + 1 (last -> 0)\nFUNCTION cursorAlloc():\n  p = space[0].next\n  IF p != 0: space[0].next = space[p].next\n  RETURN p\nPROCEDURE cursorFree(p):\n  space[p].next = space[0].next; space[0].next = p",
+      "starterCode": "#include <stdio.h>\nstruct CursorNode { int data, next; } space[20];\n\nint cursorAlloc() {\n    // TODO: pop free index from space[0].next\n    return 0;\n}\nint main() {\n    for (int i=0;i<19;i++) space[i].next = i + 1;\n    space[19].next = 0;\n    int n, x, head = 0, tail = 0; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) {\n        scanf(\"%d\", &x);\n        int p = cursorAlloc();\n        space[p].data = x; space[p].next = 0;\n        if (!head) head = tail = p;\n        else { space[tail].next = p; tail = p; }\n    }\n    for (int t = head; t != 0; t = space[t].next) printf(\"%d \", space[t].data);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nstruct CursorNode { int data, next; } space[20];\n\nint cursorAlloc() {\n    int p = space[0].next;\n    if (p != 0) space[0].next = space[p].next;\n    return p;\n}\nint main() {\n    for (int i=0;i<19;i++) space[i].next = i + 1;\n    space[19].next = 0;\n    int n, x, head = 0, tail = 0; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) {\n        scanf(\"%d\", &x);\n        int p = cursorAlloc();\n        space[p].data = x; space[p].next = 0;\n        if (!head) head = tail = p;\n        else { space[tail].next = p; tail = p; }\n    }\n    for (int t = head; t != 0; t = space[t].next) printf(\"%d \", space[t].data);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Allocate 3 cursor nodes",
+          "input": "3 11 22 33",
+          "expectedOutput": "11 22 33"
+        },
+        {
+          "label": "Allocate 2 cursor nodes",
+          "input": "2 7 9",
+          "expectedOutput": "7 9"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "In cursor-based lists, which index plays the role of `NULL`?",
+          "options": [
+            "-1",
+            "0",
+            "MAX",
+            "1"
+          ],
+          "answerIndex": 1,
+          "explanation": "Slot 0 is reserved as the free-list dummy header, so `0` represents `NULL`."
+        }
+      ]
+    },
+    "u2-sll": {
+      "title": "Singly Linked List Insert & Delete",
+      "difficulty": "Medium",
+      "prompt": "Implement `insertFront`, `insertEnd`, and `deleteValue` on a Singly Linked List. Read `n` numbers (insert at end), then `frontVal` (insert front), then `delVal` (delete by value), and print the list.",
+      "hint": "Check `!*head` when deleting the head node, otherwise link `prev->next = curr->next` and `free(curr)`.",
+      "pseudocode": "PROCEDURE insertFront(head, x): nn = Node(x, head); head = nn\nPROCEDURE insertEnd(head, x): walk to tail where t->next == NULL; t->next = Node(x, NULL)\nPROCEDURE deleteValue(head, key):\n  FIND curr with curr->data == key keeping prev\n  IF prev == NULL: head = curr->next ELSE: prev->next = curr->next\n  FREE(curr)",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nvoid insertFront(struct Node **head, int x) {\n    // TODO\n}\nvoid insertEnd(struct Node **head, int x) {\n    // TODO\n}\nvoid deleteValue(struct Node **head, int key) {\n    // TODO\n}\nint main() {\n    struct Node *head = NULL;\n    int n, x, fv, dv; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); insertEnd(&head, x); }\n    scanf(\"%d %d\", &fv, &dv);\n    insertFront(&head, fv);\n    deleteValue(&head, dv);\n    for (struct Node *t=head; t; t=t->next) printf(\"%d \", t->data);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nvoid insertFront(struct Node **head, int x) {\n    struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n    nn->data = x; nn->next = *head; *head = nn;\n}\nvoid insertEnd(struct Node **head, int x) {\n    struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n    nn->data = x; nn->next = NULL;\n    if (!*head) { *head = nn; return; }\n    struct Node *t = *head; while (t->next) t = t->next; t->next = nn;\n}\nvoid deleteValue(struct Node **head, int key) {\n    struct Node *curr = *head, *prev = NULL;\n    while (curr && curr->data != key) { prev = curr; curr = curr->next; }\n    if (!curr) return;\n    if (!prev) *head = curr->next; else prev->next = curr->next;\n    free(curr);\n}\nint main() {\n    struct Node *head = NULL;\n    int n, x, fv, dv; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); insertEnd(&head, x); }\n    scanf(\"%d %d\", &fv, &dv);\n    insertFront(&head, fv);\n    deleteValue(&head, dv);\n    for (struct Node *t=head; t; t=t->next) printf(\"%d \", t->data);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Insert front & delete middle",
+          "input": "3 10 20 30 5 20",
+          "expectedOutput": "5 10 30"
+        },
+        {
+          "label": "Delete head",
+          "input": "2 10 20 99 99",
+          "expectedOutput": "10 20"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the time complexity of `insertFront` in a Singly Linked List?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n²)"
+          ],
+          "answerIndex": 0,
+          "explanation": "Only two pointer assignments at `head` regardless of list length."
+        }
+      ]
+    },
+    "u2-dll": {
+      "title": "Doubly Linked List Delete Given Node",
+      "difficulty": "Medium",
+      "prompt": "Build a Doubly Linked List of `n` integers, delete the node matching `key`, and print the list forward and backward.",
+      "hint": "Bridge both `del->prev->next = del->next` and `del->next->prev = del->prev` after checking for NULL.",
+      "pseudocode": "PROCEDURE deleteDNode(head, del):\n  IF head == del: head = del->next\n  IF del->next != NULL: del->next->prev = del->prev\n  IF del->prev != NULL: del->prev->next = del->next\n  FREE(del)",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct DNode { int data; struct DNode *prev, *next; };\n\nvoid deleteDNode(struct DNode **head, struct DNode *del) {\n    // TODO: unlink del from both sides and free\n}\nint main() {\n    int n, x, key; scanf(\"%d\", &n);\n    struct DNode *head = NULL, *tail = NULL, *target = NULL;\n    for (int i=0;i<n;i++) {\n        scanf(\"%d\", &x);\n        struct DNode *nn = (struct DNode*)malloc(sizeof(struct DNode));\n        nn->data = x; nn->next = NULL; nn->prev = tail;\n        if (!head) head = tail = nn; else { tail->next = nn; tail = nn; }\n    }\n    scanf(\"%d\", &key);\n    for (struct DNode *t=head; t; t=t->next) if (t->data == key) { target = t; break; }\n    deleteDNode(&head, target);\n    for (struct DNode *t=head; t; t=t->next) printf(\"%d \", t->data);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct DNode { int data; struct DNode *prev, *next; };\n\nvoid deleteDNode(struct DNode **head, struct DNode *del) {\n    if (!*head || !del) return;\n    if (*head == del) *head = del->next;\n    if (del->next) del->next->prev = del->prev;\n    if (del->prev) del->prev->next = del->next;\n    free(del);\n}\nint main() {\n    int n, x, key; scanf(\"%d\", &n);\n    struct DNode *head = NULL, *tail = NULL, *target = NULL;\n    for (int i=0;i<n;i++) {\n        scanf(\"%d\", &x);\n        struct DNode *nn = (struct DNode*)malloc(sizeof(struct DNode));\n        nn->data = x; nn->next = NULL; nn->prev = tail;\n        if (!head) head = tail = nn; else { tail->next = nn; tail = nn; }\n    }\n    scanf(\"%d\", &key);\n    for (struct DNode *t=head; t; t=t->next) if (t->data == key) { target = t; break; }\n    deleteDNode(&head, target);\n    for (struct DNode *t=head; t; t=t->next) printf(\"%d \", t->data);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Delete middle",
+          "input": "4 10 20 30 40 30",
+          "expectedOutput": "10 20 40"
+        },
+        {
+          "label": "Delete head",
+          "input": "3 5 10 15 5",
+          "expectedOutput": "10 15"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "How many pointers change when inserting a node into the middle of a Doubly Linked List?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "Depends on n"
+          ],
+          "answerIndex": 2,
+          "explanation": "Always 4: `new->prev`, `new->next`, `prev->next`, `next->prev`."
+        }
+      ]
+    },
+    "u2-cll": {
+      "title": "Circular Linked List Insert & Traverse",
+      "difficulty": "Easy",
+      "prompt": "Insert `n` numbers at the end of a Circular Singly Linked List and print one full loop using `do ... while (t != head)`.",
+      "hint": "When list is empty, `nn->next = nn;` points to itself. Otherwise walk to `t->next == head`, link `t->next = nn; nn->next = head;`.",
+      "pseudocode": "PROCEDURE insertEndCLL(head, x):\n  nn = Node(x)\n  IF head == NULL: nn->next = nn; head = nn; RETURN\n  t = head; WHILE t->next != head: t = t->next\n  t->next = nn; nn->next = head",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nvoid insertEndCLL(struct Node **head, int x) {\n    // TODO\n}\nint main() {\n    struct Node *head = NULL;\n    int n, x; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); insertEndCLL(&head, x); }\n    if (head) { struct Node *t = head; do { printf(\"%d \", t->data); t = t->next; } while (t != head); }\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nvoid insertEndCLL(struct Node **head, int x) {\n    struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n    nn->data = x;\n    if (!*head) { nn->next = nn; *head = nn; return; }\n    struct Node *t = *head; while (t->next != *head) t = t->next;\n    t->next = nn; nn->next = *head;\n}\nint main() {\n    struct Node *head = NULL;\n    int n, x; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); insertEndCLL(&head, x); }\n    if (head) { struct Node *t = head; do { printf(\"%d \", t->data); t = t->next; } while (t != head); }\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "3 circular nodes",
+          "input": "3 10 20 30",
+          "expectedOutput": "10 20 30"
+        },
+        {
+          "label": "Single circular node",
+          "input": "1 42",
+          "expectedOutput": "42"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "How is the last node detected in a circular singly linked list?",
+          "options": [
+            "curr->next == NULL",
+            "curr->next == head",
+            "curr->prev == NULL",
+            "curr == NULL"
+          ],
+          "answerIndex": 1,
+          "explanation": "The last node points back to `head`."
+        }
+      ]
+    },
+    "u2-sparse-matrix": {
+      "title": "Sparse Matrix Triplet Form",
+      "difficulty": "Easy",
+      "prompt": "Read a 4×4 matrix, convert it to `(row, col, value)` Triplet representation for non-zero cells, and print each triplet on a line.",
+      "hint": "Loop `i = 0..3`, `j = 0..3`; if `mat[i][j] != 0`, store `row=i, col=j, value=mat[i][j]`.",
+      "pseudocode": "k = 0\nFOR i = 0 TO 3:\n  FOR j = 0 TO 3:\n    IF mat[i][j] != 0:\n      sparse[k++] = (i, j, mat[i][j])",
+      "starterCode": "#include <stdio.h>\nstruct Triplet { int row, col, value; };\n\nint createSparse(int mat[4][4], struct Triplet sparse[]) {\n    // TODO: store non-zero elements into sparse[] and return count\n    return 0;\n}\nint main() {\n    int mat[4][4];\n    for (int i=0;i<4;i++) for (int j=0;j<4;j++) scanf(\"%d\", &mat[i][j]);\n    struct Triplet sp[16];\n    int k = createSparse(mat, sp);\n    for (int i=0;i<k;i++) printf(\"%d %d %d\\n\", sp[i].row, sp[i].col, sp[i].value);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nstruct Triplet { int row, col, value; };\n\nint createSparse(int mat[4][4], struct Triplet sparse[]) {\n    int k = 0;\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++)\n            if (mat[i][j] != 0) {\n                sparse[k].row = i; sparse[k].col = j; sparse[k].value = mat[i][j]; k++;\n            }\n    return k;\n}\nint main() {\n    int mat[4][4];\n    for (int i=0;i<4;i++) for (int j=0;j<4;j++) scanf(\"%d\", &mat[i][j]);\n    struct Triplet sp[16];\n    int k = createSparse(mat, sp);\n    for (int i=0;i<k;i++) printf(\"%d %d %d\\n\", sp[i].row, sp[i].col, sp[i].value);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "3 non-zero entries",
+          "input": "0 0 3 0 0 0 0 0 0 5 0 0 0 0 0 6",
+          "expectedOutput": "0 2 3\n2 1 5\n3 3 6"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "When is an m×n matrix called a Sparse Matrix?",
+          "options": [
+            "Zeros > (m*n)/2",
+            "Zeros = m+n",
+            "Zeros = 0",
+            "Non-zeros > m*n/2"
+          ],
+          "answerIndex": 0,
+          "explanation": "Strictly more than half the entries are zero."
+        }
+      ]
+    },
+    "u2-polynomial": {
+      "title": "Add Two Polynomials (Linked List)",
+      "difficulty": "Medium",
+      "prompt": "Read `n1` `(coeff, exp)` terms of Poly A and `n2` terms of Poly B (descending order of exp), implement `addPoly(p1, p2)`, and print resulting `coeff^exp` terms.",
+      "hint": "Compare `p1->exp` vs `p2->exp`. Equal -> sum coeffs (skip if 0); Greater -> copy `p1`; Smaller -> copy `p2`; then copy remaining tail.",
+      "pseudocode": "WHILE p1 != NULL AND p2 != NULL:\n  IF p1->exp == p2->exp: sum = p1->coeff + p2->coeff; IF sum != 0 append(sum, p1->exp); advance both\n  ELSE IF p1->exp > p2->exp: append(p1->coeff, p1->exp); p1 = p1->next\n  ELSE: append(p2->coeff, p2->exp); p2 = p2->next\nCOPY remaining nodes of p1 and p2",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Poly { int coeff, exp; struct Poly *next; };\n\nvoid appendTerm(struct Poly **head, int c, int e) {\n    struct Poly *nn = (struct Poly*)malloc(sizeof(struct Poly));\n    nn->coeff = c; nn->exp = e; nn->next = NULL;\n    if (!*head) { *head = nn; return; }\n    struct Poly *t = *head; while (t->next) t = t->next; t->next = nn;\n}\nstruct Poly* addPoly(struct Poly *p1, struct Poly *p2) {\n    struct Poly *res = NULL;\n    // TODO: merge p1 and p2 in descending exponent order\n    return res;\n}\nint main() {\n    int n1, n2, c, e; struct Poly *p1 = NULL, *p2 = NULL;\n    scanf(\"%d\", &n1); for (int i=0;i<n1;i++){ scanf(\"%d %d\", &c, &e); appendTerm(&p1, c, e); }\n    scanf(\"%d\", &n2); for (int i=0;i<n2;i++){ scanf(\"%d %d\", &c, &e); appendTerm(&p2, c, e); }\n    struct Poly *ans = addPoly(p1, p2);\n    for (struct Poly *t = ans; t; t = t->next) printf(\"%dx^%d%s\", t->coeff, t->exp, t->next ? \" + \" : \"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Poly { int coeff, exp; struct Poly *next; };\n\nvoid appendTerm(struct Poly **head, int c, int e) {\n    struct Poly *nn = (struct Poly*)malloc(sizeof(struct Poly));\n    nn->coeff = c; nn->exp = e; nn->next = NULL;\n    if (!*head) { *head = nn; return; }\n    struct Poly *t = *head; while (t->next) t = t->next; t->next = nn;\n}\nstruct Poly* addPoly(struct Poly *p1, struct Poly *p2) {\n    struct Poly *res = NULL;\n    while (p1 && p2) {\n        if (p1->exp == p2->exp) {\n            int s = p1->coeff + p2->coeff;\n            if (s != 0) appendTerm(&res, s, p1->exp);\n            p1 = p1->next; p2 = p2->next;\n        } else if (p1->exp > p2->exp) {\n            appendTerm(&res, p1->coeff, p1->exp); p1 = p1->next;\n        } else {\n            appendTerm(&res, p2->coeff, p2->exp); p2 = p2->next;\n        }\n    }\n    while (p1) { appendTerm(&res, p1->coeff, p1->exp); p1 = p1->next; }\n    while (p2) { appendTerm(&res, p2->coeff, p2->exp); p2 = p2->next; }\n    return res;\n}\nint main() {\n    int n1, n2, c, e; struct Poly *p1 = NULL, *p2 = NULL;\n    scanf(\"%d\", &n1); for (int i=0;i<n1;i++){ scanf(\"%d %d\", &c, &e); appendTerm(&p1, c, e); }\n    scanf(\"%d\", &n2); for (int i=0;i<n2;i++){ scanf(\"%d %d\", &c, &e); appendTerm(&p2, c, e); }\n    struct Poly *ans = addPoly(p1, p2);\n    for (struct Poly *t = ans; t; t = t->next) printf(\"%dx^%d%s\", t->coeff, t->exp, t->next ? \" + \" : \"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Sample Polynomials",
+          "input": "3 5 3 4 2 2 0 3 3 2 6 1 1 0",
+          "expectedOutput": "5x^3 + 7x^2 + 6x^1 + 3x^0"
+        },
+        {
+          "label": "Same degree sum",
+          "input": "2 4 3 9 0 2 15 3 4 0",
+          "expectedOutput": "19x^3 + 13x^0"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What happens when `p1->coeff + p2->coeff == 0` for matching exponents?",
+          "options": [
+            "Append 0x^exp",
+            "Skip appending the term",
+            "Crash",
+            "Stop loop"
+          ],
+          "answerIndex": 1,
+          "explanation": "Zero-coefficient terms are omitted."
+        },
+        {
+          "question": "What is the time complexity to add polynomials of m and n terms?",
+          "options": [
+            "O(m * n)",
+            "O(m + n)",
+            "O(log n)",
+            "O(1)"
+          ],
+          "answerIndex": 1,
+          "explanation": "Single linear merge across both lists."
+        }
+      ]
+    },
+    "u2-josephus": {
+      "title": "Josephus Problem (Circular LL)",
+      "difficulty": "Medium",
+      "prompt": "Given `n` people in a circle (1..n) and step `k`, implement `josephus(n, k)` using a Circular Linked List and print the survivor position.",
+      "hint": "While `temp->next != temp`, advance `k - 1` steps tracking `prev`, link `prev->next = temp->next`, `free(temp)`, and continue from `prev->next`.",
+      "pseudocode": "CREATE circular linked list 1..n\ntemp = head, prev = NULL\nWHILE temp->next != temp:\n  FOR i = 1 TO k - 1: prev = temp; temp = temp->next\n  prev->next = temp->next\n  FREE(temp)\n  temp = prev->next\nRETURN temp->data",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nstruct Node* createCircle(int n) {\n    struct Node *head = NULL, *tail = NULL;\n    for (int i=1;i<=n;i++) {\n        struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n        nn->data = i;\n        if (!head) { head = tail = nn; nn->next = head; }\n        else { tail->next = nn; tail = nn; nn->next = head; }\n    }\n    return head;\n}\nint josephus(int n, int k) {\n    // TODO: eliminate every k-th node until 1 remains\n    return 0;\n}\nint main() {\n    int n, k; scanf(\"%d %d\", &n, &k);\n    printf(\"%d\\n\", josephus(n, k));\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nstruct Node* createCircle(int n) {\n    struct Node *head = NULL, *tail = NULL;\n    for (int i=1;i<=n;i++) {\n        struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n        nn->data = i;\n        if (!head) { head = tail = nn; nn->next = head; }\n        else { tail->next = nn; tail = nn; nn->next = head; }\n    }\n    return head;\n}\nint josephus(int n, int k) {\n    struct Node *temp = createCircle(n), *prev = NULL;\n    if (k == 1) return n;\n    while (temp->next != temp) {\n        for (int i = 1; i < k; i++) { prev = temp; temp = temp->next; }\n        prev->next = temp->next;\n        free(temp);\n        temp = prev->next;\n    }\n    int ans = temp->data;\n    free(temp);\n    return ans;\n}\nint main() {\n    int n, k; scanf(\"%d %d\", &n, &k);\n    printf(\"%d\\n\", josephus(n, k));\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "n=7, k=3",
+          "input": "7 3",
+          "expectedOutput": "4"
+        },
+        {
+          "label": "n=5, k=2",
+          "input": "5 2",
+          "expectedOutput": "3"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "WAIT — why did `n=7, k=3` give 4 in 1-indexed counting starting from 1 (`1,2,3[out],4,5,6[out],7,1,2[out],4,5,7[out],1,4,5[out],1[out] -> 4` vs eliminating person 3,6,2,7,5,1)?",
+          "options": [
+            "Counting k steps starting AT node 1 lands on node 3 (k-1 = 2 hops -> 1->2->3), next start is 4->5->6, next 7->1->2, next 4->5->7, next 1->4->5, next 1->4->1 -> survivor 4!",
+            "Always 5",
+            "Always 1",
+            "Depends on k=0"
+          ],
+          "answerIndex": 0,
+          "explanation": "Starting at 1 and counting 1,2,3 removes 3, then 4,5,6 removes 6, then 7,1,2 removes 2, then 4,5,7 removes 7, then 1,4,5 removes 5 (leaving 1,4), then 1,4,1 removes 1 -> exact survivor is 4! (The `Josephus Problem.pdf` slide had a minor dry-run typo on step 5, and running real C proves `4`!)."
+        }
+      ]
+    },
+    "u3-stack-array": {
+      "title": "Array Stack Push, Pop & Peek",
+      "difficulty": "Easy",
+      "prompt": "Implement `push`, `pop`, and `peek` on an array stack (`top = -1`, `MAX = 100`). Read `n` operations (`1 x` = push x, `2` = pop & print, `3` = peek & print).",
+      "hint": "Check `top == MAX - 1` before push and `top == -1` before pop/peek.",
+      "pseudocode": "top = -1\nPROCEDURE push(x): IF top == MAX - 1 PRINT Overflow ELSE st[++top] = x\nPROCEDURE pop(): IF top == -1 PRINT Underflow ELSE RETURN st[top--]\nPROCEDURE peek(): RETURN (top == -1) ? -1 : st[top]",
+      "starterCode": "#include <stdio.h>\n#define MAX 100\nint st[MAX], top = -1;\n\nvoid push(int x) { /* TODO */ }\nint pop() { /* TODO */ return -1; }\nint peek() { /* TODO */ return -1; }\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); push(x); }\n        else if (op == 2) printf(\"%d\\n\", pop());\n        else printf(\"%d\\n\", peek());\n    }\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#define MAX 100\nint st[MAX], top = -1;\n\nvoid push(int x) { if (top < MAX - 1) st[++top] = x; }\nint pop() { return (top == -1) ? -1 : st[top--]; }\nint peek() { return (top == -1) ? -1 : st[top]; }\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); push(x); }\n        else if (op == 2) printf(\"%d\\n\", pop());\n        else printf(\"%d\\n\", peek());\n    }\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Push, Peek, Pop",
+          "input": "5 1 10 1 20 3 2 2",
+          "expectedOutput": "20\n20\n10"
+        },
+        {
+          "label": "Pop empty",
+          "input": "2 1 5 2",
+          "expectedOutput": "5"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "In a 0-indexed array stack of size `MAXSIZE`, which condition detects Overflow?",
+          "options": [
+            "top == -1",
+            "top == 0",
+            "top == MAXSIZE - 1",
+            "top == MAXSIZE"
+          ],
+          "answerIndex": 2,
+          "explanation": "Valid indices are `0..MAXSIZE-1`, so `top == MAXSIZE - 1` means full."
+        }
+      ]
+    },
+    "u3-stack-linked": {
+      "title": "Linked List Stack",
+      "difficulty": "Easy",
+      "prompt": "Implement `push(x)` and `pop()` using a Singly Linked List where `top` points to the head node.",
+      "hint": "Push sets `nn->next = top; top = nn;`. Pop sets `t = top; top = top->next; free(t);`.",
+      "pseudocode": "PROCEDURE push(x): nn = Node(x); nn->next = top; top = nn\nPROCEDURE pop(): IF top == NULL RETURN -1; val = top->data; t = top; top = top->next; FREE(t); RETURN val",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct SNode { int data; struct SNode *next; } *top = NULL;\n\nvoid push(int x) { /* TODO */ }\nint pop() { /* TODO */ return -1; }\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); push(x); }\n        else printf(\"%d\\n\", pop());\n    }\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct SNode { int data; struct SNode *next; } *top = NULL;\n\nvoid push(int x) {\n    struct SNode *nn = (struct SNode*)malloc(sizeof(struct SNode));\n    nn->data = x; nn->next = top; top = nn;\n}\nint pop() {\n    if (!top) return -1;\n    struct SNode *t = top; int v = t->data; top = top->next; free(t); return v;\n}\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); push(x); }\n        else printf(\"%d\\n\", pop());\n    }\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "LIFO order",
+          "input": "5 1 10 1 20 1 30 2 2",
+          "expectedOutput": "30\n20"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Why do linked stacks push and pop at `head` rather than `tail`?",
+          "options": [
+            "O(1) without traversing",
+            "Uses less memory",
+            "Avoids malloc",
+            "Required by C"
+          ],
+          "answerIndex": 0,
+          "explanation": "Tail deletion in a singly linked list takes O(n); head takes O(1)."
+        }
+      ]
+    },
+    "u3-postfix-eval": {
+      "title": "Evaluate Postfix Expression",
+      "difficulty": "Medium",
+      "prompt": "Read a single-digit postfix string (e.g. `53+82-*`) without spaces and evaluate its integer result using a stack.",
+      "hint": "When you see an operator, pop `b = pop()` FIRST, then `a = pop()` SECOND, and push `a op b`.",
+      "pseudocode": "FOR each char c in expr:\n  IF c is digit: push(c - '0')\n  ELSE:\n    b = pop(); a = pop()\n    push(a <op> b)\nRETURN pop()",
+      "starterCode": "#include <stdio.h>\n#include <ctype.h>\nint st[100], top = -1;\nvoid push(int x){ st[++top] = x; }\nint pop(){ return st[top--]; }\n\nint evalPostfix(const char *expr) {\n    // TODO: scan expr and evaluate using stack\n    return 0;\n}\nint main() {\n    char expr[100]; scanf(\"%s\", expr);\n    printf(\"%d\\n\", evalPostfix(expr));\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <ctype.h>\nint st[100], top = -1;\nvoid push(int x){ st[++top] = x; }\nint pop(){ return st[top--]; }\n\nint evalPostfix(const char *expr) {\n    for (int i = 0; expr[i]; i++) {\n        if (isdigit((unsigned char)expr[i])) push(expr[i] - '0');\n        else {\n            int b = pop(), a = pop();\n            if (expr[i] == '+') push(a + b);\n            else if (expr[i] == '-') push(a - b);\n            else if (expr[i] == '*') push(a * b);\n            else if (expr[i] == '/') push(a / b);\n        }\n    }\n    return pop();\n}\nint main() {\n    char expr[100]; scanf(\"%s\", expr);\n    printf(\"%d\\n\", evalPostfix(expr));\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "(5+3)*(8-2)",
+          "input": "53+82-*",
+          "expectedOutput": "48"
+        },
+        {
+          "label": "9-2*3",
+          "input": "923*-",
+          "expectedOutput": "3"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "In postfix evaluation of `8 2 -`, which value is popped FIRST?",
+          "options": [
+            "8",
+            "2",
+            "-",
+            "None"
+          ],
+          "answerIndex": 1,
+          "explanation": "`2` sits on top and is popped first as right operand `b`, then `8` as `a`, yielding `8 - 2 = 6`."
+        }
+      ]
+    },
+    "u3-balancing-brackets": {
+      "title": "Balanced Parentheses Checker",
+      "difficulty": "Medium",
+      "prompt": "Given a bracket string containing `( ) { } [ ]`, print `BALANCED` if validly nested or `UNBALANCED` otherwise.",
+      "hint": "Push openers `( { [`. On closer `) } ]`, verify stack is non-empty and top matches. Valid iff `top == -1` at the end.",
+      "pseudocode": "FOR each char c in s:\n  IF c in '({[': push(c)\n  ELSE IF c in ')}]':\n    IF stack empty OR pop() != matching_opener(c): RETURN UNBALANCED\nRETURN (stack empty) ? BALANCED : UNBALANCED",
+      "starterCode": "#include <stdio.h>\nint isBalanced(const char *s) {\n    // TODO: return 1 if balanced, 0 otherwise\n    return 0;\n}\nint main() {\n    char s[200]; scanf(\"%s\", s);\n    printf(\"%s\\n\", isBalanced(s) ? \"BALANCED\" : \"UNBALANCED\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nint isBalanced(const char *s) {\n    char st[200]; int top = -1;\n    for (int i = 0; s[i]; i++) {\n        char c = s[i];\n        if (c == '(' || c == '{' || c == '[') st[++top] = c;\n        else if (c == ')' || c == '}' || c == ']') {\n            if (top == -1) return 0;\n            char o = st[top--];\n            if ((c == ')' && o != '(') || (c == '}' && o != '{') || (c == ']' && o != '[')) return 0;\n        }\n    }\n    return top == -1;\n}\nint main() {\n    char s[200]; scanf(\"%s\", s);\n    printf(\"%s\\n\", isBalanced(s) ? \"BALANCED\" : \"UNBALANCED\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Nested valid",
+          "input": "{[()]}",
+          "expectedOutput": "BALANCED"
+        },
+        {
+          "label": "Interleaved invalid",
+          "input": "([)]",
+          "expectedOutput": "UNBALANCED"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What happens on `([)]` when `)` is read?",
+          "options": [
+            "Pops `(`",
+            "Top is `[` -> mismatch -> returns UNBALANCED",
+            "Skips `)`",
+            "Empties stack"
+          ],
+          "answerIndex": 1,
+          "explanation": "Interleaved brackets fail immediately because top of stack `[` doesn't match `)`."
+        }
+      ]
+    },
+    "u3-recursion": {
+      "title": "Recursive Factorial",
+      "difficulty": "Easy",
+      "prompt": "Implement recursive `fact(n)` with base case `n <= 1` returning `1`.",
+      "hint": "`if (n <= 1) return 1; return n * fact(n - 1);`",
+      "pseudocode": "FUNCTION fact(n):\n  IF n <= 1: RETURN 1\n  RETURN n * fact(n - 1)",
+      "starterCode": "#include <stdio.h>\nlong long fact(int n) {\n    // TODO: base case + recursive call\n    return 1;\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    printf(\"%lld\\n\", fact(n));\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nlong long fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    printf(\"%lld\\n\", fact(n));\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "5!",
+          "input": "5",
+          "expectedOutput": "120"
+        },
+        {
+          "label": "0!",
+          "input": "0",
+          "expectedOutput": "1"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Which data structure stores recursive function activation frames?",
+          "options": [
+            "Queue",
+            "Call Stack",
+            "Hash Table",
+            "Graph"
+          ],
+          "answerIndex": 1,
+          "explanation": "Nested function calls return in LIFO order via the Call Stack."
+        }
+      ]
+    },
+    "u3-hanoi": {
+      "title": "Tower of Hanoi",
+      "difficulty": "Medium",
+      "prompt": "Implement `hanoi(n, src, aux, dest)` printing each disk move `disk: src->dest` and count total moves.",
+      "hint": "Move `n - 1` from `src` to `aux`, print move `n` from `src` to `dest`, move `n - 1` from `aux` to `dest`.",
+      "pseudocode": "PROCEDURE hanoi(n, src, aux, dest):\n  IF n == 1: PRINT src -> dest; RETURN\n  hanoi(n - 1, src, dest, aux)\n  PRINT disk n: src -> dest\n  hanoi(n - 1, aux, src, dest)",
+      "starterCode": "#include <stdio.h>\nvoid hanoi(int n, char src, char aux, char dest) {\n    // TODO: base case + 2 recursive calls\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    hanoi(n, 'A', 'B', 'C');\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nvoid hanoi(int n, char src, char aux, char dest) {\n    if (n == 1) { printf(\"1:%c->%c\\n\", src, dest); return; }\n    hanoi(n - 1, src, dest, aux);\n    printf(\"%d:%c->%c\\n\", n, src, dest);\n    hanoi(n - 1, aux, src, dest);\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    hanoi(n, 'A', 'B', 'C');\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "2 disks (3 moves)",
+          "input": "2",
+          "expectedOutput": "1:A->B\n2:A->C\n1:B->C"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "How many moves are needed for Tower of Hanoi with 4 disks?",
+          "options": [
+            "16",
+            "15",
+            "14",
+            "8"
+          ],
+          "answerIndex": 1,
+          "explanation": "Formula `2^n - 1`: `2^4 - 1 = 15`."
+        }
+      ]
+    },
+    "u3-queue-impl": {
+      "title": "Linked List Queue Enqueue & Dequeue",
+      "difficulty": "Easy",
+      "prompt": "Implement `enqueue(x)` and `dequeue()` on a Linked Queue tracking `front` and `rear` pointers.",
+      "hint": "On empty enqueue set `front = rear = nn`. On dequeue, if `front == NULL` after advancing, set `rear = NULL` too.",
+      "pseudocode": "PROCEDURE enqueue(x):\n  nn = Node(x, NULL)\n  IF rear == NULL: front = rear = nn\n  ELSE: rear->next = nn; rear = nn\nFUNCTION dequeue():\n  IF front == NULL: RETURN -1\n  v = front->data; front = front->next\n  IF front == NULL: rear = NULL\n  RETURN v",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct QNode { int data; struct QNode *next; } *front = NULL, *rear = NULL;\n\nvoid enqueue(int x) { /* TODO */ }\nint dequeue() { /* TODO */ return -1; }\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); enqueue(x); }\n        else printf(\"%d\\n\", dequeue());\n    }\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct QNode { int data; struct QNode *next; } *front = NULL, *rear = NULL;\n\nvoid enqueue(int x) {\n    struct QNode *nn = (struct QNode*)malloc(sizeof(struct QNode));\n    nn->data = x; nn->next = NULL;\n    if (!rear) { front = rear = nn; return; }\n    rear->next = nn; rear = nn;\n}\nint dequeue() {\n    if (!front) return -1;\n    struct QNode *t = front; int v = t->data;\n    front = front->next; if (!front) rear = NULL; free(t); return v;\n}\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); enqueue(x); }\n        else printf(\"%d\\n\", dequeue());\n    }\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "FIFO check",
+          "input": "4 1 10 1 20 2 2",
+          "expectedOutput": "10\n20"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Which pointers change when inserting into an EMPTY linked queue?",
+          "options": [
+            "Only front",
+            "Only rear",
+            "Both front and rear",
+            "None"
+          ],
+          "answerIndex": 2,
+          "explanation": "The first node is both `front` and `rear`."
+        }
+      ]
+    },
+    "u3-circular-queue": {
+      "title": "Circular Queue Modulo Operations",
+      "difficulty": "Medium",
+      "prompt": "Implement `cqEnqueue` and `cqDequeue` on a circular queue of size 5 and print final `front rear` indices.",
+      "hint": "Full when `(rear + 1) % 5 == front`. Empty when `front == -1`. Reset `front = rear = -1` when removing the last item.",
+      "pseudocode": "PROCEDURE cqEnqueue(x):\n  IF (rear + 1) % SIZE == front: RETURN Full\n  IF front == -1: front = 0\n  rear = (rear + 1) % SIZE; cq[rear] = x\nFUNCTION cqDequeue():\n  IF front == -1: RETURN Empty\n  v = cq[front]\n  IF front == rear: front = rear = -1 ELSE front = (front + 1) % SIZE",
+      "starterCode": "#include <stdio.h>\n#define SIZE 5\nint cq[SIZE], front = -1, rear = -1;\n\nvoid cqEnqueue(int x) { /* TODO */ }\nint cqDequeue() { /* TODO */ return -1; }\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); cqEnqueue(x); }\n        else cqDequeue();\n    }\n    printf(\"%d %d\\n\", front, rear);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#define SIZE 5\nint cq[SIZE], front = -1, rear = -1;\n\nvoid cqEnqueue(int x) {\n    if ((rear + 1) % SIZE == front) return;\n    if (front == -1) front = 0;\n    rear = (rear + 1) % SIZE;\n    cq[rear] = x;\n}\nint cqDequeue() {\n    if (front == -1) return -1;\n    int v = cq[front];\n    if (front == rear) front = rear = -1;\n    else front = (front + 1) % SIZE;\n    return v;\n}\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); cqEnqueue(x); }\n        else cqDequeue();\n    }\n    printf(\"%d %d\\n\", front, rear);\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Jun 2026 Q12 trace",
+          "input": "8 1 1 1 2 1 3 2 1 4 1 5 2 1 6",
+          "expectedOutput": "2 0"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What condition checks if a Circular Queue of size `N` is full?",
+          "options": [
+            "front == rear",
+            "(rear + 1) % N == front",
+            "rear == N - 1",
+            "front == 0"
+          ],
+          "answerIndex": 1,
+          "explanation": "When advancing `rear` modulo `N` wraps onto `front`."
+        }
+      ]
+    },
+    "u3-deque-ticket": {
+      "title": "Doubly Linked Deque (Ticket System)",
+      "difficulty": "Medium",
+      "prompt": "Implement `insertFront`, `insertRear`, `deleteFront`, and `deleteRear` on a DLL Deque (`1 x` insertRear, `2 x` insertFront, `3` deleteFront, `4` deleteRear) and print remaining IDs.",
+      "hint": "Keep both `front` and `rear` pointers updated when adding to an empty deque or removing the last item.",
+      "pseudocode": "insertFront(id): link new node before front (update rear if empty)\ninsertRear(id): link new node after rear (update front if empty)\ndeleteFront(): advance front = front->next; set front->prev = NULL\ndeleteRear(): move rear = rear->prev; set rear->next = NULL",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Ticket { int id; struct Ticket *prev, *next; } *front = NULL, *rear = NULL;\n\nvoid insertRear(int id) { /* TODO */ }\nvoid insertFront(int id) { /* TODO */ }\nvoid deleteFront() { /* TODO */ }\nvoid deleteRear() { /* TODO */ }\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); insertRear(x); }\n        else if (op == 2) { scanf(\"%d\", &x); insertFront(x); }\n        else if (op == 3) deleteFront();\n        else deleteRear();\n    }\n    for (struct Ticket *t = front; t; t = t->next) printf(\"%d \", t->id);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Ticket { int id; struct Ticket *prev, *next; } *front = NULL, *rear = NULL;\n\nvoid insertRear(int id) {\n    struct Ticket *nn = (struct Ticket*)malloc(sizeof(struct Ticket));\n    nn->id = id; nn->next = NULL; nn->prev = rear;\n    if (!rear) front = rear = nn; else { rear->next = nn; rear = nn; }\n}\nvoid insertFront(int id) {\n    struct Ticket *nn = (struct Ticket*)malloc(sizeof(struct Ticket));\n    nn->id = id; nn->prev = NULL; nn->next = front;\n    if (!front) front = rear = nn; else { front->prev = nn; front = nn; }\n}\nvoid deleteFront() {\n    if (!front) return;\n    struct Ticket *t = front; front = front->next;\n    if (front) front->prev = NULL; else rear = NULL; free(t);\n}\nvoid deleteRear() {\n    if (!rear) return;\n    struct Ticket *t = rear; rear = rear->prev;\n    if (rear) rear->next = NULL; else front = NULL; free(t);\n}\n\nint main() {\n    int q, op, x; scanf(\"%d\", &q);\n    while (q--) {\n        scanf(\"%d\", &op);\n        if (op == 1) { scanf(\"%d\", &x); insertRear(x); }\n        else if (op == 2) { scanf(\"%d\", &x); insertFront(x); }\n        else if (op == 3) deleteFront();\n        else deleteRear();\n    }\n    for (struct Ticket *t = front; t; t = t->next) printf(\"%d \", t->id);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Both-end ticket ops",
+          "input": "5 1 101 2 999 1 102 3 4",
+          "expectedOutput": "101"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Why is DLL-Deque preferred over SLL for a ticket system deleting from both ends?",
+          "options": [
+            "SLL deleteRear takes O(n) while DLL takes O(1)",
+            "SLL cannot store ints",
+            "DLL uses less RAM",
+            "Arrays can't resize"
+          ],
+          "answerIndex": 0,
+          "explanation": "DLL stores `prev`, making rear deletion O(1)."
+        }
+      ]
+    },
+    "u4-traversals": {
+      "title": "Binary Tree Traversals (In/Pre/Post)",
+      "difficulty": "Easy",
+      "prompt": "Given a small BST built from `n` keys, implement recursive `inorder`, `preorder`, and `postorder` functions.",
+      "hint": "Inorder: Left-Root-Right. Preorder: Root-Left-Right. Postorder: Left-Right-Root.",
+      "pseudocode": "inorder(r):   IF r: inorder(r->left);   PRINT r->data; inorder(r->right)\npreorder(r):  IF r: PRINT r->data; preorder(r->left); preorder(r->right)\npostorder(r): IF r: postorder(r->left); postorder(r->right); PRINT r->data",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct TNode { int data; struct TNode *left, *right; };\nstruct TNode* ins(struct TNode *r, int k) {\n    if (!r) { r=(struct TNode*)malloc(sizeof(struct TNode)); r->data=k; r->left=r->right=NULL; return r; }\n    if (k < r->data) r->left = ins(r->left, k); else r->right = ins(r->right, k);\n    return r;\n}\nvoid inorder(struct TNode *r) { /* TODO */ }\nvoid preorder(struct TNode *r) { /* TODO */ }\nvoid postorder(struct TNode *r) { /* TODO */ }\nint main() {\n    int n, x; scanf(\"%d\", &n); struct TNode *root = NULL;\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); root = ins(root, x); }\n    inorder(root); printf(\"\\n\");\n    preorder(root); printf(\"\\n\");\n    postorder(root); printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct TNode { int data; struct TNode *left, *right; };\nstruct TNode* ins(struct TNode *r, int k) {\n    if (!r) { r=(struct TNode*)malloc(sizeof(struct TNode)); r->data=k; r->left=r->right=NULL; return r; }\n    if (k < r->data) r->left = ins(r->left, k); else r->right = ins(r->right, k);\n    return r;\n}\nvoid inorder(struct TNode *r) { if(!r) return; inorder(r->left); printf(\"%d \", r->data); inorder(r->right); }\nvoid preorder(struct TNode *r) { if(!r) return; printf(\"%d \", r->data); preorder(r->left); preorder(r->right); }\nvoid postorder(struct TNode *r) { if(!r) return; postorder(r->left); postorder(r->right); printf(\"%d \", r->data); }\nint main() {\n    int n, x; scanf(\"%d\", &n); struct TNode *root = NULL;\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); root = ins(root, x); }\n    inorder(root); printf(\"\\n\");\n    preorder(root); printf(\"\\n\");\n    postorder(root); printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "3-node tree",
+          "input": "3 20 10 30",
+          "expectedOutput": "10 20 30\n20 10 30\n10 30 20"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Which traversal visits Left -> Right -> Root?",
+          "options": [
+            "Inorder",
+            "Preorder",
+            "Postorder",
+            "Level-order"
+          ],
+          "answerIndex": 2,
+          "explanation": "Postorder processes the root last."
+        }
+      ]
+    },
+    "u4-bst": {
+      "title": "BST Insertion & Search",
+      "difficulty": "Easy",
+      "prompt": "Implement `insertBST(root, key)` and `findMin(root)`, build a BST from `n` integers, and print the minimum key and sorted Inorder traversal.",
+      "hint": "The smallest key in a BST is always the leftmost node (`while (node->left) node = node->left;`).",
+      "pseudocode": "FUNCTION insertBST(root, key):\n  IF root == NULL: RETURN newNode(key)\n  IF key < root->data: root->left = insertBST(root->left, key)\n  ELSE IF key > root->data: root->right = insertBST(root->right, key)\n  RETURN root",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct TNode { int data; struct TNode *left, *right; };\n\nstruct TNode* insertBST(struct TNode *root, int key) {\n    // TODO\n    return root;\n}\nint findMin(struct TNode *root) {\n    // TODO\n    return -1;\n}\nvoid inorder(struct TNode *r) { if(!r) return; inorder(r->left); printf(\"%d \", r->data); inorder(r->right); }\nint main() {\n    int n, x; scanf(\"%d\", &n); struct TNode *root = NULL;\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); root = insertBST(root, x); }\n    printf(\"%d\\n\", findMin(root));\n    inorder(root); printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct TNode { int data; struct TNode *left, *right; };\n\nstruct TNode* insertBST(struct TNode *root, int key) {\n    if (!root) { root=(struct TNode*)malloc(sizeof(struct TNode)); root->data=key; root->left=root->right=NULL; return root; }\n    if (key < root->data) root->left = insertBST(root->left, key);\n    else if (key > root->data) root->right = insertBST(root->right, key);\n    return root;\n}\nint findMin(struct TNode *root) { while (root && root->left) root = root->left; return root ? root->data : -1; }\nvoid inorder(struct TNode *r) { if(!r) return; inorder(r->left); printf(\"%d \", r->data); inorder(r->right); }\nint main() {\n    int n, x; scanf(\"%d\", &n); struct TNode *root = NULL;\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); root = insertBST(root, x); }\n    printf(\"%d\\n\", findMin(root));\n    inorder(root); printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "5 keys",
+          "input": "5 50 30 70 20 40",
+          "expectedOutput": "20\n20 30 40 50 70"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "When deleting a BST node with 2 children, what replaces it?",
+          "options": [
+            "Any leaf",
+            "Inorder Successor or Inorder Predecessor",
+            "Always left child",
+            "Root"
+          ],
+          "answerIndex": 1,
+          "explanation": "Either minimum of right subtree (successor) or maximum of left subtree (predecessor) keeps BST order valid."
+        }
+      ]
+    },
+    "u4-balance-rotations": {
+      "title": "AVL Single Right & Left Rotations",
+      "difficulty": "Medium",
+      "prompt": "Implement `rightRotate(z)` and `leftRotate(z)` on an AVL tree and verify preorder traversal after rotating a 3-node LL or RR chain.",
+      "hint": "For `rightRotate(z)`: `y = z->left; T3 = y->right; y->right = z; z->left = T3; return y;`",
+      "pseudocode": "FUNCTION rightRotate(z):\n  y = z->left; T3 = y->right\n  y->right = z; z->left = T3\n  RETURN y\nFUNCTION leftRotate(z):\n  y = z->right; T2 = y->left\n  y->left = z; z->right = T2\n  RETURN y",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct AVL { int data; struct AVL *left, *right; };\nstruct AVL* node(int v){ struct AVL *p=(struct AVL*)malloc(sizeof(struct AVL)); p->data=v; p->left=p->right=NULL; return p; }\n\nstruct AVL* rightRotate(struct AVL *z) { /* TODO */ return z; }\nstruct AVL* leftRotate(struct AVL *z) { /* TODO */ return z; }\nvoid preorder(struct AVL *r) { if(!r) return; printf(\"%d \", r->data); preorder(r->left); preorder(r->right); }\nint main() {\n    int type, a, b, c; scanf(\"%d %d %d %d\", &type, &a, &b, &c);\n    struct AVL *root = node(a);\n    if (type == 1) { root->left = node(b); root->left->left = node(c); root = rightRotate(root); }\n    else { root->right = node(b); root->right->right = node(c); root = leftRotate(root); }\n    preorder(root); printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct AVL { int data; struct AVL *left, *right; };\nstruct AVL* node(int v){ struct AVL *p=(struct AVL*)malloc(sizeof(struct AVL)); p->data=v; p->left=p->right=NULL; return p; }\n\nstruct AVL* rightRotate(struct AVL *z) {\n    struct AVL *y = z->left; struct AVL *T3 = y->right;\n    y->right = z; z->left = T3; return y;\n}\nstruct AVL* leftRotate(struct AVL *z) {\n    struct AVL *y = z->right; struct AVL *T2 = y->left;\n    y->left = z; z->right = T2; return y;\n}\nvoid preorder(struct AVL *r) { if(!r) return; printf(\"%d \", r->data); preorder(r->left); preorder(r->right); }\nint main() {\n    int type, a, b, c; scanf(\"%d %d %d %d\", &type, &a, &b, &c);\n    struct AVL *root = node(a);\n    if (type == 1) { root->left = node(b); root->left->left = node(c); root = rightRotate(root); }\n    else { root->right = node(b); root->right->right = node(c); root = leftRotate(root); }\n    preorder(root); printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "LL RightRotate (30,20,10)",
+          "input": "1 30 20 10",
+          "expectedOutput": "20 10 30"
+        },
+        {
+          "label": "RR LeftRotate (10,20,30)",
+          "input": "2 10 20 30",
+          "expectedOutput": "20 10 30"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Does an AVL rotation change the Inorder traversal of the tree?",
+          "options": [
+            "Yes, reverses it",
+            "No, Inorder remains 100% unchanged",
+            "Only on double rotation",
+            "Removes leaves"
+          ],
+          "answerIndex": 1,
+          "explanation": "Rotations preserve BST ordering invariant."
+        }
+      ]
+    },
+    "u4-heaps": {
+      "title": "Max-Heap Insert (Percolate Up)",
+      "difficulty": "Medium",
+      "prompt": "Implement `heapInsert(h, &n, val)` using 0-indexed percolate-up and print the resulting level-order array.",
+      "hint": "Append `val` at `i = (*n)++`, then while `i > 0` compare with `parent = (i - 1) / 2` and swap if `h[parent] < h[i]`.",
+      "pseudocode": "PROCEDURE heapInsert(h, n, val):\n  i = n; n = n + 1; h[i] = val\n  WHILE i > 0 AND h[(i-1)/2] < h[i]:\n    SWAP h[(i-1)/2], h[i]\n    i = (i - 1) / 2",
+      "starterCode": "#include <stdio.h>\nvoid heapInsert(int h[], int *n, int val) {\n    // TODO\n}\nint main() {\n    int h[100], n = 0, m, x; scanf(\"%d\", &m);\n    for (int i=0;i<m;i++){ scanf(\"%d\", &x); heapInsert(h, &n, x); }\n    for (int i=0;i<n;i++) printf(\"%d \", h[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nvoid heapInsert(int h[], int *n, int val) {\n    int i = (*n)++; h[i] = val;\n    while (i > 0) {\n        int p = (i - 1) / 2;\n        if (h[p] >= h[i]) break;\n        int t = h[p]; h[p] = h[i]; h[i] = t;\n        i = p;\n    }\n}\nint main() {\n    int h[100], n = 0, m, x; scanf(\"%d\", &m);\n    for (int i=0;i<m;i++){ scanf(\"%d\", &x); heapInsert(h, &n, x); }\n    for (int i=0;i<n;i++) printf(\"%d \", h[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Jul 2025 Q4",
+          "input": "7 10 8 5 3 2 1 7",
+          "expectedOutput": "10 8 7 3 2 1 5"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the time complexity to find the SMALLEST element in a Max-Heap?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "Theta(n)",
+            "O(n log n)"
+          ],
+          "answerIndex": 2,
+          "explanation": "The minimum in a Max-Heap can reside at any leaf, requiring a scan of leaves."
+        }
+      ]
+    },
+    "u4-chaining": {
+      "title": "Hash Table Separate Chaining",
+      "difficulty": "Easy",
+      "prompt": "Insert `n` keys into a hash table of size `m = 5` using `h(k) = k % 5` and Separate Chaining (append to bucket tail or front), then print each bucket.",
+      "hint": "`idx = key % m`; link the new node into `table[idx]`.",
+      "pseudocode": "PROCEDURE insertChain(table, m, key):\n  idx = key MOD m\n  nn = Node(key, table[idx])\n  table[idx] = nn",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nvoid insertChain(struct Node *table[], int m, int key) {\n    // TODO: insert at head of bucket key % m\n}\nint main() {\n    struct Node *table[5] = {NULL};\n    int n, x; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); insertChain(table, 5, x); }\n    for (int i=0;i<5;i++) {\n        printf(\"%d:\", i);\n        for (struct Node *t=table[i]; t; t=t->next) printf(\" %d\", t->data);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\n\nvoid insertChain(struct Node *table[], int m, int key) {\n    int idx = key % m;\n    struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n    nn->data = key; nn->next = table[idx]; table[idx] = nn;\n}\nint main() {\n    struct Node *table[5] = {NULL};\n    int n, x; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d\", &x); insertChain(table, 5, x); }\n    for (int i=0;i<5;i++) {\n        printf(\"%d:\", i);\n        for (struct Node *t=table[i]; t; t=t->next) printf(\" %d\", t->data);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Keys 10, 15, 7",
+          "input": "3 10 15 7",
+          "expectedOutput": "0: 15 10\n1:\n2: 7\n3:\n4:"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Does Separate Chaining suffer from primary clustering?",
+          "options": [
+            "Yes, always",
+            "No, each bucket owns its own independent chain",
+            "Only when m is odd",
+            "Only on deletion"
+          ],
+          "answerIndex": 1,
+          "explanation": "Collisions stay isolated inside their own bucket's linked list."
+        }
+      ]
+    },
+    "u5-representations": {
+      "title": "Adjacency List Graph Builder",
+      "difficulty": "Easy",
+      "prompt": "Read `V` vertices and `E` directed weighted edges `(u, v, w)`, build an Adjacency List, and print each vertex's outgoing neighbors.",
+      "hint": "Allocate `struct AdjNode`, set `dest = v, weight = w, next = adj[u]`, and update `adj[u] = nn`.",
+      "pseudocode": "PROCEDURE addEdge(u, v, w):\n  nn = AdjNode(v, w, adj[u])\n  adj[u] = nn",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct AdjNode { int dest, weight; struct AdjNode *next; } *adj[10] = {NULL};\n\nvoid addEdge(int u, int v, int w) {\n    // TODO\n}\nint main() {\n    int V, E, u, v, w; scanf(\"%d %d\", &V, &E);\n    for (int i=0;i<E;i++){ scanf(\"%d %d %d\", &u, &v, &w); addEdge(u, v, w); }\n    for (int i=0;i<V;i++) {\n        printf(\"%d:\", i);\n        for (struct AdjNode *t=adj[i]; t; t=t->next) printf(\" (%d,%d)\", t->dest, t->weight);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct AdjNode { int dest, weight; struct AdjNode *next; } *adj[10] = {NULL};\n\nvoid addEdge(int u, int v, int w) {\n    struct AdjNode *nn = (struct AdjNode*)malloc(sizeof(struct AdjNode));\n    nn->dest = v; nn->weight = w; nn->next = adj[u]; adj[u] = nn;\n}\nint main() {\n    int V, E, u, v, w; scanf(\"%d %d\", &V, &E);\n    for (int i=0;i<E;i++){ scanf(\"%d %d %d\", &u, &v, &w); addEdge(u, v, w); }\n    for (int i=0;i<V;i++) {\n        printf(\"%d:\", i);\n        for (struct AdjNode *t=adj[i]; t; t=t->next) printf(\" (%d,%d)\", t->dest, t->weight);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "3 vertices, 2 edges",
+          "input": "3 2 0 1 4 0 2 5",
+          "expectedOutput": "0: (2,5) (1,4)\n1:\n2:"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the space complexity of an Adjacency List?",
+          "options": [
+            "O(V²)",
+            "O(V + E)",
+            "O(E²)",
+            "O(V)"
+          ],
+          "answerIndex": 1,
+          "explanation": "V head pointers plus E/2E edge nodes."
+        }
+      ]
+    },
+    "u5-bfs-dfs": {
+      "title": "BFS Graph Traversal Using Queue",
+      "difficulty": "Medium",
+      "prompt": "Read `n` vertices and an `n×n` adjacency matrix, implement `bfs(start, n)` using a Queue, and print the visited order starting from vertex `0`.",
+      "hint": "Mark `visited[start] = 1`, enqueue `start`, then while `f < r` dequeue `u`, print `u`, and enqueue all unvisited neighbors `v` where `adj[u][v] == 1`.",
+      "pseudocode": "PROCEDURE bfs(start, n):\n  visited[start] = 1; ENQUEUE(start)\n  WHILE queue not empty:\n    u = DEQUEUE(); PRINT u\n    FOR v = 0 TO n - 1:\n      IF adj[u][v] == 1 AND NOT visited[v]:\n        visited[v] = 1; ENQUEUE(v)",
+      "starterCode": "#include <stdio.h>\nint adj[20][20];\nvoid bfs(int start, int n) {\n    // TODO: mark visited, enqueue, and traverse level-by-level\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) for (int j=0;j<n;j++) scanf(\"%d\", &adj[i][j]);\n    bfs(0, n); printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\nint adj[20][20];\nvoid bfs(int start, int n) {\n    int vis[20] = {0}, q[20], f = 0, r = 0;\n    vis[start] = 1; q[r++] = start;\n    while (f < r) {\n        int u = q[f++]; printf(\"%d \", u);\n        for (int v=0;v<n;v++) if (adj[u][v] && !vis[v]) { vis[v]=1; q[r++]=v; }\n    }\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) for (int j=0;j<n;j++) scanf(\"%d\", &adj[i][j]);\n    bfs(0, n); printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "4-vertex BFS",
+          "input": "4 0 1 1 0 1 0 0 1 1 0 0 1 0 1 1 0",
+          "expectedOutput": "0 1 2 3"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Which data structure powers BFS?",
+          "options": [
+            "Stack",
+            "Queue",
+            "Priority Queue",
+            "BST"
+          ],
+          "answerIndex": 1,
+          "explanation": "BFS uses a FIFO Queue to visit level by level."
+        }
+      ]
+    },
+    "u5-dijkstra": {
+      "title": "Dijkstra's Shortest Path",
+      "difficulty": "Hard",
+      "prompt": "Read `n` vertices and an `n×n` weighted adjacency matrix (`0` means no edge), run Dijkstra's algorithm from source `0`, and print shortest distances `dist[0..n-1]`.",
+      "hint": "Initialize `dist[0] = 0`, others `1e9`. Repeat `n` times: pick unvisited `u` with min `dist[u]`, mark `visited[u] = 1`, and relax neighbors `v`.",
+      "pseudocode": "dist[src] = 0; others = INF; visited[] = false\nREPEAT V times:\n  u = unvisited vertex with minimum dist[u]\n  visited[u] = true\n  FOR each neighbor v of u:\n    IF NOT visited[v] AND dist[u] + w(u,v) < dist[v]:\n      dist[v] = dist[u] + w(u,v)",
+      "starterCode": "#include <stdio.h>\n#define INF 1000000000\nint graph[20][20], dist[20], vis[20];\n\nvoid dijkstra(int src, int n) {\n    // TODO: compute shortest path distances from src\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) for (int j=0;j<n;j++) scanf(\"%d\", &graph[i][j]);\n    dijkstra(0, n);\n    for (int i=0;i<n;i++) printf(\"%d \", dist[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#define INF 1000000000\nint graph[20][20], dist[20], vis[20];\n\nvoid dijkstra(int src, int n) {\n    for (int i=0;i<n;i++) { dist[i]=INF; vis[i]=0; }\n    dist[src] = 0;\n    for (int c=0;c<n;c++) {\n        int u = -1;\n        for (int i=0;i<n;i++) if (!vis[i] && (u==-1 || dist[i]<dist[u])) u = i;\n        if (u == -1 || dist[u] == INF) break;\n        vis[u] = 1;\n        for (int v=0;v<n;v++)\n            if (!vis[v] && graph[u][v] > 0 && dist[u] + graph[u][v] < dist[v])\n                dist[v] = dist[u] + graph[u][v];\n    }\n}\nint main() {\n    int n; scanf(\"%d\", &n);\n    for (int i=0;i<n;i++) for (int j=0;j<n;j++) scanf(\"%d\", &graph[i][j]);\n    dijkstra(0, n);\n    for (int i=0;i<n;i++) printf(\"%d \", dist[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "4-node weighted graph",
+          "input": "4 0 4 1 0 4 0 2 5 1 2 0 8 0 5 8 0",
+          "expectedOutput": "0 3 1 8"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "When does Dijkstra's algorithm fail?",
+          "options": [
+            "Dense graphs",
+            "Graphs with negative edge weights",
+            "Undirected graphs",
+            "Disconnected graphs"
+          ],
+          "answerIndex": 1,
+          "explanation": "Negative edges can shorten an already-settled vertex's distance."
+        }
+      ]
+    },
+    "u1-student-ll": {
+      "title": "Dynamic Student Linked List (Insert, Search, Delete)",
+      "difficulty": "Medium",
+      "prompt": "Implement `insertStudent`, `searchStudent`, and `deleteStudent` on a linked list of `(id, gpa)`. Print remaining IDs after inserting `n`, deleting `delId`, and searching `findId`.",
+      "hint": "Insert at head in O(1); track `prev` and `curr` when deleting by `id`.",
+      "pseudocode": "insertStudent(id, gpa): nn = Student(id, gpa, head); head = nn\nsearchStudent(id): walk curr until curr->id == id\ndeleteStudent(id): unlink curr via prev->next = curr->next; FREE(curr)",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Student { int id; float gpa; struct Student *next; };\n\nvoid insertStudent(struct Student **head, int id, float gpa) { /* TODO */ }\nint searchStudent(struct Student *head, int id) { /* TODO */ return 0; }\nvoid deleteStudent(struct Student **head, int id) { /* TODO */ }\n\nint main() {\n    int n, id, delId, findId; float gpa; struct Student *head = NULL;\n    scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d %f\", &id, &gpa); insertStudent(&head, id, gpa); }\n    scanf(\"%d %d\", &delId, &findId);\n    deleteStudent(&head, delId);\n    printf(\"FOUND=%d\\n\", searchStudent(head, findId));\n    for (struct Student *t=head; t; t=t->next) printf(\"%d \", t->id);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\nstruct Student { int id; float gpa; struct Student *next; };\n\nvoid insertStudent(struct Student **head, int id, float gpa) {\n    struct Student *nn = (struct Student*)malloc(sizeof(struct Student));\n    nn->id = id; nn->gpa = gpa; nn->next = *head; *head = nn;\n}\nint searchStudent(struct Student *head, int id) {\n    while (head) { if (head->id == id) return 1; head = head->next; } return 0;\n}\nvoid deleteStudent(struct Student **head, int id) {\n    struct Student *c = *head, *p = NULL;\n    while (c && c->id != id) { p = c; c = c->next; }\n    if (!c) return; if (!p) *head = c->next; else p->next = c->next; free(c);\n}\n\nint main() {\n    int n, id, delId, findId; float gpa; struct Student *head = NULL;\n    scanf(\"%d\", &n);\n    for (int i=0;i<n;i++){ scanf(\"%d %f\", &id, &gpa); insertStudent(&head, id, gpa); }\n    scanf(\"%d %d\", &delId, &findId);\n    deleteStudent(&head, delId);\n    printf(\"FOUND=%d\\n\", searchStudent(head, findId));\n    for (struct Student *t=head; t; t=t->next) printf(\"%d \", t->id);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Delete 102, find 101",
+          "input": "3 101 8.5 102 9.1 103 7.8 102 101",
+          "expectedOutput": "FOUND=1\n103 101"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "What is the Best-case time to search for a student ID in a Linked List?",
+          "options": [
+            "Ω(1)",
+            "Ω(log n)",
+            "Ω(n)",
+            "Ω(n²)"
+          ],
+          "answerIndex": 0,
+          "explanation": "When the target record is at `head`."
+        }
+      ]
+    },
+    "u2-dll-playlist": {
+      "title": "Doubly Linked List Playlist Navigation",
+      "difficulty": "Medium",
+      "prompt": "Build a DLL of `n` song titles (single words), move `next` once from head, delete a song by title, and print the remaining playlist.",
+      "hint": "Use `strcmp(t->title, target) == 0` to locate the song, then bridge `t->prev` and `t->next`.",
+      "pseudocode": "playNext(): IF curr->next != NULL: curr = curr->next\nplayPrev(): IF curr->prev != NULL: curr = curr->prev\ndeleteSong(title):\n  FIND node t with t->title == title\n  RELINK t->prev and t->next; FREE(t)",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct Song { char title[40]; struct Song *prev, *next; };\n\nvoid deleteSong(struct Song **head, const char *title) {\n    // TODO: find song by title, unlink prev/next, and free\n}\nint main() {\n    int n; char buf[40], del[40]; scanf(\"%d\", &n);\n    struct Song *head = NULL, *tail = NULL;\n    for (int i=0;i<n;i++) {\n        scanf(\"%s\", buf);\n        struct Song *nn = (struct Song*)malloc(sizeof(struct Song));\n        strcpy(nn->title, buf); nn->next = NULL; nn->prev = tail;\n        if (!head) head = tail = nn; else { tail->next = nn; tail = nn; }\n    }\n    scanf(\"%s\", del);\n    deleteSong(&head, del);\n    for (struct Song *t=head; t; t=t->next) printf(\"%s \", t->title);\n    printf(\"\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstruct Song { char title[40]; struct Song *prev, *next; };\n\nvoid deleteSong(struct Song **head, const char *title) {\n    struct Song *t = *head;\n    while (t && strcmp(t->title, title) != 0) t = t->next;\n    if (!t) return;\n    if (t->prev) t->prev->next = t->next; else *head = t->next;\n    if (t->next) t->next->prev = t->prev;\n    free(t);\n}\nint main() {\n    int n; char buf[40], del[40]; scanf(\"%d\", &n);\n    struct Song *head = NULL, *tail = NULL;\n    for (int i=0;i<n;i++) {\n        scanf(\"%s\", buf);\n        struct Song *nn = (struct Song*)malloc(sizeof(struct Song));\n        strcpy(nn->title, buf); nn->next = NULL; nn->prev = tail;\n        if (!head) head = tail = nn; else { tail->next = nn; tail = nn; }\n    }\n    scanf(\"%s\", del);\n    deleteSong(&head, del);\n    for (struct Song *t=head; t; t=t->next) printf(\"%s \", t->title);\n    printf(\"\\n\");\n    return 0;\n}",
+      "testCases": [
+        {
+          "label": "Delete middle song",
+          "input": "3 TrackA TrackB TrackC TrackB",
+          "expectedOutput": "TrackA TrackC"
+        }
+      ],
+      "lockQuestions": [
+        {
+          "question": "Why is DLL preferred over SLL for a music playlist?",
+          "options": [
+            "Supports O(1) Previous & Next navigation",
+            "Uses fewer pointers",
+            "Sorts songs automatically",
+            "Prevents duplicates"
+          ],
+          "answerIndex": 0,
+          "explanation": "`prev` pointer enables instant backward step."
+        }
+      ]
+    }
+  },
+  "aliases": {
+    "lq-u1-2": "u1-dma-inventory",
+    "lq-u1-3": "u1-self-ref",
+    "lq-u1-4": "u1-student-ll",
+    "lq-u1-5": "u1-matrix-mult",
+    "lq-u2-1": "u2-dll-playlist",
+    "lq-u2-2": "u2-josephus",
+    "lq-u2-3": "u2-polynomial",
+    "lq-u3-2": "u3-balancing-brackets",
+    "lq-u3-4": "u3-deque-ticket",
+    "set-a-21a": "u1-dma-inventory",
+    "set-a-22a": "u2-josephus",
+    "set-a-26": "u2-polynomial",
+    "set-b-21a": "u1-matrix-mult",
+    "set-b-22a": "u2-sll",
+    "set-b-26": "u3-deque-ticket",
+    "cheat-0": "u1-self-ref",
+    "cheat-1": "u4-balance-rotations",
+    "cheat-2": "u5-dijkstra"
+  }
+}

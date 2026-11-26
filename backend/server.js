@@ -3,6 +3,7 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const { runExtraction, RESOURCE_ROOT } = require('./extractors/resourceScanner');
+const { runCCode } = require('./runner/cRunner');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -207,6 +208,20 @@ app.get('/api/endgame', (_req, res) => {
     return res.json([...setsAB, ...setsCDE]);
   }
   res.json(readJson('endgamePapers.json', []));
+});
+
+app.get('/api/code-labs', (_req, res) => {
+  res.json(readJson('codeLabs.json', { challenges: {}, aliases: {} }));
+});
+
+app.post('/api/code/run', async (req, res) => {
+  try {
+    const { code, stdin, testCases } = req.body || {};
+    const result = await runCCode({ code, stdin, testCases });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ ok: false, compileError: err.message });
+  }
 });
 
 app.get('/api/progress', (_req, res) => {

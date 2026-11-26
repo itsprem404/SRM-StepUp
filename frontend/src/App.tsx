@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import CheatsheetView from './components/CheatsheetView';
+import CodePlaygroundModal from './components/CodePlaygroundModal';
 import EndgameView from './components/EndgameView';
 import FlashcardsView from './components/FlashcardsView';
 import Header from './components/Header';
@@ -12,10 +13,18 @@ import PyqsView from './components/PyqsView';
 import RescueView from './components/RescueView';
 import ResourcesView from './components/ResourcesView';
 import SubjectsHomeView from './components/SubjectsHomeView';
-import type { KitOverviewResponse, ProgressState, StudyView } from './types';
+import type {
+  CodeLabChallenge,
+  CodeLabsResponse,
+  KitOverviewResponse,
+  ProgressState,
+  StudyView,
+} from './types';
 
 export default function App() {
   const [overview, setOverview] = useState<KitOverviewResponse | null>(null);
+  const [codeLabs, setCodeLabs] = useState<CodeLabsResponse | null>(null);
+  const [activeChallenge, setActiveChallenge] = useState<CodeLabChallenge | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<StudyView>('subjects');
   const [selectedUnit, setSelectedUnit] = useState<number | 'all'>('all');
@@ -29,7 +38,15 @@ export default function App() {
       .getOverview()
       .then(setOverview)
       .catch((err) => setError(err.message));
+    api.getCodeLabs().then(setCodeLabs).catch(console.error);
   }, []);
+
+  const resolveChallenge = (id?: string): CodeLabChallenge | undefined => {
+    if (!id || !codeLabs) return undefined;
+    const targetId = codeLabs.aliases[id] || id;
+    const found = codeLabs.challenges[targetId];
+    return found ? { ...found, id: targetId } : undefined;
+  };
 
   const persistProgress = async (patch: Partial<ProgressState>) => {
     if (!overview) return;
@@ -190,6 +207,8 @@ export default function App() {
             progress={overview.progress}
             onToggleTopic={handleToggleTopic}
             onNavigate={navigate}
+            resolveChallenge={resolveChallenge}
+            onTryCodeLab={setActiveChallenge}
           />
         )}
         {activeView === 'notes' && (
@@ -199,6 +218,8 @@ export default function App() {
             topics={overview.topics}
             onClearTopicFocus={() => setNotesFocusTopicId(undefined)}
             onNavigate={navigate}
+            resolveChallenge={resolveChallenge}
+            onTryCodeLab={setActiveChallenge}
           />
         )}
         {activeView === 'pyqs' && (
@@ -208,6 +229,8 @@ export default function App() {
             topics={overview.topics}
             onClearTopic={() => setPyqTopicId(undefined)}
             onNavigate={navigate}
+            resolveChallenge={resolveChallenge}
+            onTryCodeLab={setActiveChallenge}
           />
         )}
         {activeView === 'mock' && (
@@ -222,15 +245,29 @@ export default function App() {
             onToggleMastered={handleToggleMastered}
           />
         )}
-        {activeView === 'cheatsheet' && <CheatsheetView />}
+        {activeView === 'cheatsheet' && (
+          <CheatsheetView
+            resolveChallenge={resolveChallenge}
+            onTryCodeLab={setActiveChallenge}
+          />
+        )}
         {activeView === 'endgame' && (
           <EndgameView
             progress={overview.progress}
             onSaveEndgameAttempt={handleSaveEndgameAttempt}
+            resolveChallenge={resolveChallenge}
+            onTryCodeLab={setActiveChallenge}
           />
         )}
         {activeView === 'resources' && <ResourcesView />}
       </main>
+
+      {activeChallenge && (
+        <CodePlaygroundModal
+          challenge={activeChallenge}
+          onClose={() => setActiveChallenge(null)}
+        />
+      )}
     </div>
   );
 }

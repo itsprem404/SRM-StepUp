@@ -218,3 +218,54 @@ export interface KitOverviewResponse {
   };
   progress: ProgressState;
 }
+
+export interface CodeLabTestCase {
+  label: string;
+  input: string;
+  expectedOutput: string;
+}
+
+export interface CodeLabLockQuestion {
+  q: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+export interface CodeLabChallenge {
+  id: string;
+  title: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  prompt: string;
+  hint: string;
+  pseudocode: string;
+  starterCode: string;
+  solutionCode: string;
+  testCases: CodeLabTestCase[];
+  lockQuestions: CodeLabLockQuestion[];
+}
+
+export interface CodeLabsResponse {
+  challenges: Record<string, CodeLabChallenge>;
+  aliases: Record<string, string>;
+}
+
+export interface CodeRunTestResult {
+  label: string;
+  input: string;
+  expectedOutput: string;
+  actualOutput: string;
+  passed: boolean;
+  runtimeMs?: number;
+  stderr?: string;
+}
+
+export interface CodeRunResponse {
+  ok: boolean;
+  engine?: string;
+  compileError: string | null;
+  stdout?: string;
+  stderr?: string;
+  runtimeMs?: number;
+  results?: CodeRunTestResult[];
+}

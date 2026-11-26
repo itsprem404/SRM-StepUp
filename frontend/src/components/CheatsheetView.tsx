@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Printer, ScrollText } from 'lucide-react';
 import { api } from '../api';
-import type { CheatsheetData } from '../types';
+import type { CheatsheetData, CodeLabChallenge } from '../types';
+import CodeBlock from './ui/CodeBlock';
 
-export default function CheatsheetView() {
+interface CheatsheetViewProps {
+  resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
+  onTryCodeLab: (challenge: CodeLabChallenge) => void;
+}
+
+export default function CheatsheetView({
+  resolveChallenge,
+  onTryCodeLab,
+}: CheatsheetViewProps) {
   const [sheet, setSheet] = useState<CheatsheetData | null>(null);
 
   useEffect(() => {
@@ -129,16 +138,15 @@ export default function CheatsheetView() {
             5. High-Yield Code Snippets
           </h3>
           <div className="mt-2 grid gap-3 md:grid-cols-3">
-            {sheet.codeSnippets.map((snip) => (
-              <div
+            {sheet.codeSnippets.map((snip, idx) => (
+              <CodeBlock
                 key={snip.title}
-                className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-3 text-slate-100"
-              >
-                <div className="text-[11px] font-bold text-zinc-300">{snip.title}</div>
-                <pre className="mt-1.5 overflow-x-auto font-mono text-[11px] leading-relaxed">
-                  <code>{snip.code}</code>
-                </pre>
-              </div>
+                compact
+                title={snip.title}
+                code={snip.code}
+                challenge={resolveChallenge(`cheat-${idx}`)}
+                onTryYourself={onTryCodeLab}
+              />
             ))}
           </div>
         </section>

@@ -4,7 +4,7 @@
 
 # SRM-StepUp
 
-**Semester-wise Exam Prep Studio for SRMIST (Regulations 2021)**
+**Semester-wise Exam Prep Studio for SRMIST**
 
 [![Stack](https://img.shields.io/badge/Frontend-React_%2B_Vite_%2B_Tailwind-18181b?style=flat-square)](./frontend)
 [![Backend](https://img.shields.io/badge/Backend-Node_%2B_Express-27272a?style=flat-square)](./backend)
@@ -30,25 +30,29 @@ Built for last-minute revision and structured semester prep without guessing wha
 - **Timed 20-MCQ OMR Simulator** — 40-minute full-syllabus mode (4 MCQs per unit) or unit-wise drills with instant scoring and step-by-step explanations.
 - **Flashcards & Printable Cheatsheet** — Keyboard-friendly flip cards + one-page print-to-PDF night-before summary.
 - **ENDGAME Mock Papers (`Sets A–E`)** — 5 full 75-mark / 3-hour papers (`20 MCQs + 5 × 8M either/or + 1 × 15M either/or`) with source paper/`NEW` badges and complete answer keys.
+- **Try Yourself C Playground & Pseudocode Mode** — Every C code block has a plain-English **Pseudocode** toggle (for students who struggle to memorize C syntax) plus a **Try Yourself** full-screen LeetCode-style editor (`CodeMirror`) with hidden hints, hidden solutions, concept-lock MCQs, and real C compilation/test grading.
 - **Progress Persistence** — Topic checkboxes, flashcard mastery, and mock scores save automatically to local `backend/data/progress.json`.
 
 ---
 
 ## Quick Start (Localhost)
 
-### Prerequisites
-- **Node.js 18+** ([nodejs.org](https://nodejs.org/))
+### Option 1 — Full Prerequisites Setup (Recommended First Time on Windows)
+Double-click **`setup-prerequisites.bat`** first (or whenever setting up a fresh PC):
+- Automatically checks and installs **Node.js LTS** (via `winget` or the official Node.js `.msi` installer) if missing.
+- Installs all **`npm` dependencies** (`root`, `backend/`, and `frontend/`).
+- Installs **MinGW-w64 GCC** (`BrechtSanders.WinLibs.POSIX.UCRT`) if available so C code in **Try Yourself** can also run offline.
 
-### Option 1 — One-Click Windows Launch
-1. Clone the repository:
+### Option 2 — One-Click Windows Launch (`start-kit.bat`)
+1. Clone or download the repository:
    ```bash
    git clone https://github.com/itsprem404/SRM-StepUp.git
    cd SRM-StepUp
    ```
 2. Double-click **`start-kit.bat`**.  
-   It automatically installs root, `backend/`, and `frontend/` dependencies on first run, starts the Express API (`http://localhost:4000`) and Vite frontend (`http://localhost:5173`), and opens your browser.
+   If Node.js or `node_modules` are missing, `start-kit.bat` automatically runs the first-time prerequisite installer (`setup-prerequisites.bat --from-start`), starts the Express API (`http://localhost:4000`) and Vite frontend (`http://localhost:5173`), and opens your browser.
 
-### Option 2 — Terminal (Windows / macOS / Linux)
+### Option 3 — Terminal (Windows / macOS / Linux)
 ```bash
 git clone https://github.com/itsprem404/SRM-StepUp.git
 cd SRM-StepUp
@@ -61,21 +65,26 @@ npm run dev
 ```
 Then open **`http://localhost:5173`**.
 
+### Note on Windows Antivirus & C Runner
+When running **Try Yourself** locally, Windows Defender Real-Time Protection / Smart App Control briefly scans newly compiled `.exe` files written in `%TEMP%`, which can momentarily lock the executable (`spawn UNKNOWN`). SRM-StepUp automatically detects this lock and switches your session seamlessly to the open-source **Wandbox Online GCC** sandbox (`wandbox.org`) with zero manual setup needed.
+
 ---
 
 ## Project Structure
 
 ```text
 SRM-StepUp/
-├── assets/                   # Animated SRM logo & banner SVGs
+├── assets/                    # Animated SRM logo & banner SVGs
 ├── backend/
-│   ├── data/                 # Verified syllabus, 55-topic notes, PYQs, flashcards, cheatsheet, ENDGAME sets
-│   ├── extractors/           # PDF / PPTX / DOCX resource scanner
-│   └── server.js             # Express REST API (port 4000)
+│   ├── data/                  # Verified syllabus, 55-topic notes, PYQs, flashcards, cheatsheet, codeLabs, ENDGAME sets
+│   ├── extractors/            # PDF / PPTX / DOCX resource scanner
+│   ├── runner/                # Local GCC + Wandbox Online C compiler runner
+│   └── server.js              # Express REST API (port 4000)
 ├── frontend/
-│   └── src/components/       # SubjectsHome, KitHub, Priority, Rescue, Notes, PYQs, MockTest, Flashcards, Cheatsheet, ENDGAME, Vault
-├── package.json              # Concurrent API + Web dev scripts
-└── start-kit.bat             # One-click Windows launcher
+│   └── src/components/        # Study views, CodeBlock, CodePlaygroundModal, SubjectsHome
+├── package.json               # Concurrent API + Web dev scripts
+├── setup-prerequisites.bat    # Standalone Windows installer for Node.js, npm deps & GCC
+└── start-kit.bat              # Auto-bootstrapping one-click Windows launcher
 ```
 
 ---
