@@ -1,0 +1,223 @@
+{
+  "unit": 1,
+  "title": "C Programming Review, Data Structures and Complexity",
+  "subtitle": "The C features every data structure is built on (structures, pointers, dynamic memory), what a data structure and an ADT are, and how to measure an algorithm's speed with Big O.",
+  "paperFrequencyNote": "Asymptotic notation and dynamic memory appeared in 8–9 of 9 analyzed SRM papers.",
+  "sections": [
+    {
+      "id": "u1-primitive",
+      "topicId": "u1-ds-adt-matrix",
+      "heading": "Primitive Data Types in C",
+      "simpleIntuition": "Primitive types are the basic, built-in building blocks in C (numbers, single characters, decimals). Every bigger data structure like an array, linked list, or tree is ultimately made out of these.",
+      "summary": "Built-in atomic types provided directly by C whose size and operations are defined by the language and compiler.",
+      "keyPoints": [
+        "int (typically 4 bytes): stores whole numbers (signed/unsigned). Format specifier: %d.",
+        "char (1 byte): stores a single ASCII character or small integer (-128 to 127). Format specifier: %c.",
+        "float (4 bytes, ~6 decimal digits) & double (8 bytes, ~15 decimal digits): store floating-point numbers (%f, %lf).",
+        "void: represents 'no value' (used for functions returning nothing or generic void* pointers returned by malloc/calloc)."
+      ],
+      "table": {
+        "headers": ["Type", "Typical Size (32/64-bit)", "Format Specifier", "Example"],
+        "rows": [
+          ["char", "1 byte", "%c", "char grade = 'A';"],
+          ["int", "4 bytes", "%d", "int count = 42;"],
+          ["float", "4 bytes", "%f", "float gpa = 8.75f;"],
+          ["double", "8 bytes", "%lf", "double pi = 3.14159265;"],
+          ["void*", "4 bytes (32-bit) / 8 bytes (64-bit)", "%p", "void *p = malloc(20);"]
+        ]
+      },
+      "examTip": "MCQs love asking 'Which of these is non-primitive?' Remember: int, char, float, double are primitive; strings, arrays, structs, lists, trees, and graphs are non-primitive."
+    },
+    {
+      "id": "u1-structures",
+      "topicId": "u1-structures",
+      "heading": "Structures",
+      "simpleIntuition": "An array can only hold items of the SAME type (all ints, or all chars). When you need to group DIFFERENT types together into one record — like a student's roll number (int), name (char array), and GPA (float) — you use a struct.",
+      "summary": "A user-defined composite data type in C that groups variables of different data types under a single name.",
+      "keyPoints": [
+        "Declaration defines the blueprint (no memory is allocated until a variable is created).",
+        "Initialization can be done at declaration: struct Student s1 = {101, \"Ananya\", 9.1};",
+        "Member access for a normal struct variable uses the dot operator (s1.id, s1.gpa).",
+        "typedef creates a cleaner alias so you don't have to type 'struct' repeatedly."
+      ],
+      "codeTitle": "Struct Declaration, Initialization & Array of Structs (C)",
+      "code": "#include <stdio.h>\n\ntypedef struct {\n    int id;\n    char name[40];\n    float marks[3];\n    float avg;\n} Student;\n\nint main() {\n    Student s1 = {101, \"Rohan\", {85, 90, 88}, 0};\n    s1.avg = (s1.marks[0] + s1.marks[1] + s1.marks[2]) / 3.0f;\n    printf(\"%d %s Avg=%.2f\\n\", s1.id, s1.name, s1.avg);\n    return 0;\n}",
+      "examTip": "Unlike arrays, two variables of the same struct type can be assigned directly (s2 = s1;), copying all members."
+    },
+    {
+      "id": "u1-pointers-structs",
+      "topicId": "u1-structures",
+      "heading": "Pointers and Pointers to Structures",
+      "simpleIntuition": "A normal variable stores a value (like 10). A pointer variable stores the memory ADDRESS of another variable. When a pointer points to a struct, we use the arrow (->) instead of a dot (.) to reach inside it.",
+      "summary": "Pointers store memory addresses; structure pointers pass large records to functions efficiently by reference without copying.",
+      "keyPoints": [
+        "& (address-of) gets the memory address of a variable; * (dereference) reads/modifies the value stored at that address.",
+        "If p is an int* pointing to array a, p = &a[0] or p = a sets p to the first element; p++ advances by sizeof(int) bytes.",
+        "For struct Student *ptr = &s1;, ptr->id is shorthand for (*ptr).id.",
+        "Trap from May 2023 MCQ: Declaring struct student *s; and immediately writing s->c = \"HELLO\" without malloc() or pointing s to a valid struct causes a Segmentation Fault!"
+      ],
+      "codeTitle": "Pointer to Structure & Function Pass-by-Pointer (C)",
+      "code": "struct Product {\n    int id;\n    int qty;\n    float price;\n};\n\nvoid updateQty(struct Product *p, int newQty) {\n    // Arrow operator modifies the original struct in caller's memory\n    p->qty = newQty;\n}\n\nint main() {\n    struct Product item = {1, 10, 49.5};\n    struct Product *ptr = &item;\n    updateQty(ptr, 25);\n    printf(\"Updated qty = %d\\n\", ptr->qty); // prints 25\n    return 0;\n}",
+      "examTip": "On a 32-bit processor, sizeof(any_pointer) is always 4 bytes (and 8 bytes on 64-bit), regardless of how many bytes malloc() allocated."
+    },
+    {
+      "id": "u1-self-ref",
+      "topicId": "u1-structures",
+      "heading": "Self-Referential Structures",
+      "simpleIntuition": "Imagine train compartments: each compartment holds passengers (data) AND a coupling hook pointing to the NEXT compartment. A self-referential struct is a node that holds data plus a pointer hook to another struct of the exact same kind.",
+      "summary": "A structure that contains one or more pointer members pointing to a structure of the same type, forming the backbone of linked lists and trees.",
+      "keyPoints": [
+        "Syntax: struct Node { int data; struct Node *next; }; (or with prev & next for doubly linked lists / left & right for trees).",
+        "Why it MUST be a pointer: Embedding `struct Node next;` directly makes the struct contain itself infinitely, so the compiler cannot compute its size. A pointer always has a fixed size (4 or 8 bytes).",
+        "Used whenever data size is unknown at compile time and grows dynamically node-by-node."
+      ],
+      "codeTitle": "Self-Referential Node Linking Two Nodes (C)",
+      "code": "struct Node {\n    int data;\n    struct Node *next;\n};\n\nstruct Node *head = (struct Node*)malloc(sizeof(struct Node));\nstruct Node *second = (struct Node*)malloc(sizeof(struct Node));\nhead->data = 10;\nhead->next = second;\nsecond->data = 20;\nsecond->next = NULL;",
+      "examTip": "Jun 2026 Q1 tested this directly: self-referential structs use pointers 'to avoid infinite recursive expansion of the structure size'."
+    },
+    {
+      "id": "u1-dma",
+      "topicId": "u1-dma-pointers",
+      "heading": "Dynamic Memory Allocation",
+      "simpleIntuition": "Normal arrays (`int a[100]`) lock in a fixed size before the program runs — wasting space if you only use 5 slots, or crashing if you need 105. Dynamic Memory Allocation (DMA) asks the heap for exact memory AT RUNTIME and lets you grow, shrink, or release it.",
+      "summary": "Runtime heap memory management in <stdlib.h> using malloc(), calloc(), realloc(), and free().",
+      "keyPoints": [
+        "malloc(size_in_bytes): allocates 1 contiguous block, leaves garbage values, returns void* (or NULL if out of memory).",
+        "calloc(num_elements, size_each): allocates n blocks, initializes ALL bytes to 0, returns void*.",
+        "realloc(ptr, new_size): resizes an existing heap block while preserving old values up to min(old, new).",
+        "free(ptr): returns heap memory to the OS to prevent memory leaks; always follow with ptr = NULL to avoid dangling pointers."
+      ],
+      "table": {
+        "headers": ["Function", "Arguments", "Initial Contents", "Common Exam Trap"],
+        "rows": [
+          ["malloc(sz)", "Total bytes (n * sizeof(T))", "Garbage", "Forgetting sizeof(struct Node) vs sizeof(struct Node*)"],
+          ["calloc(n, sz)", "Count n, element size", "Zero-initialized", "Missing <stdlib.h> header"],
+          ["realloc(p, sz)", "Old pointer, new total bytes", "Old data preserved", "Overwriting p directly if realloc returns NULL"],
+          ["free(p)", "Heap pointer", "Released to heap", "Using p after free(p) (dangling pointer)"]
+        ]
+      },
+      "codeTitle": "Dynamic Inventory Array with malloc, realloc & free (C)",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 2;\n    int *arr = (int*)calloc(n, sizeof(int)); // [0, 0]\n    if (!arr) return 1;\n    arr[0] = 10; arr[1] = 20;\n\n    // Grow to hold 4 integers\n    int *tmp = (int*)realloc(arr, 4 * sizeof(int));\n    if (tmp) arr = tmp;\n    arr[2] = 30; arr[3] = 40;\n\n    free(arr);\n    arr = NULL;\n    return 0;\n}",
+      "examTip": "When asked 'compare static vs dynamic allocation': static uses Stack memory with fixed compile-time size; dynamic uses Heap memory via <stdlib.h> with runtime flexibility."
+    },
+    {
+      "id": "u1-matrix-mult",
+      "topicId": "u1-ds-adt-matrix",
+      "heading": "Matrix Multiplication",
+      "simpleIntuition": "To multiply matrix A (r1 × c1) and matrix B (r2 × c2), the inner dimensions MUST match (c1 == r2). Each cell C[i][j] is the dot product of Row i of A and Column j of B.",
+      "summary": "2D array (and dynamically allocated 2D pointer-to-pointer) multiplication of two compatible matrices in O(r1 · c1 · c2) time.",
+      "keyPoints": [
+        "Compatibility rule: Matrix A (r1 × c1) × Matrix B (r2 × c2) is valid only if c1 == r2; result C has dimension r1 × c2.",
+        "Algebraic properties (Jun 2025 MCQ): Matrix multiplication is Associative and Distributive over addition, but NOT Commutative (AB != BA).",
+        "Dynamic 2D matrix uses int **mat = (int**)malloc(r * sizeof(int*)); followed by a loop allocating c ints per row."
+      ],
+      "codeTitle": "Dynamic 2D Matrix Multiplication (C)",
+      "code": "int** createMatrix(int r, int c) {\n    int **m = (int**)malloc(r * sizeof(int*));\n    for (int i = 0; i < r; i++)\n        m[i] = (int*)calloc(c, sizeof(int));\n    return m;\n}\n\nvoid multiplyMatrix(int **A, int **B, int **C, int r1, int c1, int c2) {\n    for (int i = 0; i < r1; i++) {\n        for (int j = 0; j < c2; j++) {\n            C[i][j] = 0;\n            for (int k = 0; k < c1; k++)\n                C[i][j] += A[i][k] * B[k][j];\n        }\n    }\n}",
+      "examTip": "Time complexity of multiplying two n×n matrices is O(n³) due to the three nested loops; space is O(n²)."
+    },
+    {
+      "id": "u1-ds-types",
+      "topicId": "u1-ds-adt-matrix",
+      "heading": "Data Structures: Definition and Types",
+      "simpleIntuition": "Books piled randomly on a desk vs books arranged alphabetically on a shelf — the data is the same, but organizing it well makes searching and updating 100x faster. A data structure is simply a disciplined way to organize data in memory.",
+      "summary": "Classification of data structures into Primitive vs Non-Primitive, Linear vs Non-Linear, and Static vs Dynamic.",
+      "keyPoints": [
+        "Primitive: int, char, float, double, pointer.",
+        "Non-Primitive Linear (elements arranged sequentially, one predecessor/successor): Arrays, Linked Lists, Stacks, Queues.",
+        "Non-Primitive Non-Linear (hierarchical or networked relationships): Trees (BST, AVL, Heap), Graphs.",
+        "Static (fixed size at compile time, e.g., Array) vs Dynamic (grows/shrinks at runtime, e.g., Linked List)."
+      ],
+      "table": {
+        "headers": ["Category", "Examples", "Relationship", "Memory Allocation"],
+        "rows": [
+          ["Linear & Static", "Array", "1-to-1 sequential", "Contiguous fixed block"],
+          ["Linear & Dynamic", "Linked List, Linked Stack/Queue", "1-to-1 sequential", "Non-contiguous heap nodes"],
+          ["Non-Linear", "Binary Tree, BST, Graph", "1-to-many or many-to-many", "Usually dynamic pointers / adjacency matrix"]
+        ]
+      },
+      "examTip": "Remember: Trees and Graphs are non-linear; Arrays, Linked Lists, Stacks, and Queues are linear."
+    },
+    {
+      "id": "u1-adt",
+      "topicId": "u1-ds-adt-matrix",
+      "heading": "Abstract Data Type (ADT) and Operations",
+      "simpleIntuition": "Think of a car's steering wheel and pedals: you know WHAT they do (steer, accelerate, brake) without needing to know HOW the engine or hydraulics work inside. An ADT gives you the operations while hiding the internal code/memory layout.",
+      "summary": "A mathematical model of a data type defined solely by its logical behavior and supported operations, independent of concrete implementation.",
+      "keyPoints": [
+        "Abstraction / Information Hiding: Users call push(x), pop(), or insert(x) without caring whether arrays or linked lists are used underneath.",
+        "Core DS Operations: Create, Insert, Delete, Search, Traverse (visit every element), Sort, Merge.",
+        "Examples: List ADT, Stack ADT, Queue ADT, Priority Queue ADT."
+      ],
+      "examTip": "Nov 2024 Q1 definition verbatim: 'Abstract Data Types are the set of definitions that allow us to use functions while hiding the implementation.'"
+    },
+    {
+      "id": "u1-array-ops",
+      "topicId": "u1-ds-adt-matrix",
+      "heading": "Array Operations",
+      "simpleIntuition": "An array is a row of numbered lockers sitting side-by-side in memory. Because they are numbered 0, 1, 2..., you can jump straight to locker #47 in 1 step — but squeezing a new item at locker #0 forces every item to shift down.",
+      "summary": "Contiguous homogeneous collection supporting O(1) random access, linear/binary search, traversal, insertion, and deletion.",
+      "keyPoints": [
+        "Random Access: Address of A[i] = Base + i × sizeof(element) -> O(1).",
+        "Traversal: Loop i = 0..n-1 -> O(n).",
+        "Insertion at index pos: Shift A[n-1..pos] one step right, write A[pos] = val, n++ -> O(n) worst case (pos=0), O(1) at end.",
+        "Deletion at index pos: Shift A[pos+1..n-1] one step left, n-- -> O(n) worst case.",
+        "Linear Search: Best case O(1) (at index 0), Worst case O(n). Binary Search (sorted array only): Worst case O(log n)."
+      ],
+      "codeTitle": "Array Insert & Delete at Position (C)",
+      "code": "void insertAt(int a[], int *n, int pos, int val) {\n    for (int i = *n; i > pos; i--)\n        a[i] = a[i - 1];\n    a[pos] = val;\n    (*n)++;\n}\n\nvoid deleteAt(int a[], int *n, int pos) {\n    for (int i = pos; i < *n - 1; i++)\n        a[i] = a[i + 1];\n    (*n)--;\n}",
+      "examTip": "Notice the array index shift directions: Insert shifts RIGHT from the back (i = n down to pos+1); Delete shifts LEFT from the front (i = pos up to n-2)."
+    },
+    {
+      "id": "u1-asymptotic",
+      "topicId": "u1-complexity",
+      "heading": "Asymptotic Notations: Big O, Omega and Theta",
+      "simpleIntuition": "Running the same code on a fast laptop vs a slow phone gives different millisecond timings. Asymptotic notation ignores machine speed and counts how fast the number of steps GROWS as input size n gets huge.",
+      "summary": "Mathematical bounds (O, Ω, Θ) describing the limiting growth rate of an algorithm's runtime f(n) as n -> infinity.",
+      "keyPoints": [
+        "Big-O — O(g(n)) [Upper Bound]: f(n) <= c · g(n) for all n >= n0 (c > 0). Guarantees algorithm never runs slower than g(n). Models Worst Case.",
+        "Omega — Ω(g(n)) [Lower Bound]: f(n) >= c · g(n) for all n >= n0 (c > 0). Guarantees algorithm takes at least g(n) steps. Models Best Case.",
+        "Theta — Θ(g(n)) [Tight Bound]: c1 · g(n) <= f(n) <= c2 · g(n) for all n >= n0. Exact asymptotic growth rate.",
+        "Rule of thumb: Drop constants and lower-order terms! E.g. 7n log n + 3n + 20 = Θ(n log n) and O(n log n)."
+      ],
+      "table": {
+        "headers": ["Order", "Name", "For n = 1,000,000", "Typical Example"],
+        "rows": [
+          ["O(1)", "Constant", "1 step", "Array index lookup, Stack push"],
+          ["O(log n)", "Logarithmic", "~20 steps", "Binary search, AVL search"],
+          ["O(n)", "Linear", "1,000,000 steps", "Linear search, Linked list traversal"],
+          ["O(n log n)", "Linearithmic", "~20,000,000 steps", "Merge sort, Kruskal's MST"],
+          ["O(n²)", "Quadratic", "10^12 steps", "Nested i/j loops, Bubble/Insertion sort"],
+          ["O(2^n)", "Exponential", "Astronomical", "Tower of Hanoi, naive recursive Fibonacci"]
+        ]
+      },
+      "examTip": "In 'Prove 2n³ + 3n + 6 = Θ(n³)': pick c1 = 2 (since 2n³ <= 2n³+3n+6 for n>=1) and c2 = 2+3+6 = 11 (since 3n <= 3n³ and 6 <= 6n³ for n>=1)."
+    },
+    {
+      "id": "u1-complexity",
+      "topicId": "u1-complexity",
+      "heading": "Time and Space Complexity",
+      "simpleIntuition": "Time complexity asks 'How many steps does my code take as n grows?'. Space complexity asks 'How much extra RAM does my code grab as n grows?'.",
+      "summary": "Quantitative measurement of CPU steps (Best/Average/Worst cases) and memory usage (fixed + variable/stack space) using step-count / tabular analysis.",
+      "keyPoints": [
+        "Three Cases: Best Case (minimum work, e.g., Linear search finds target at index 0 -> Ω(1)), Average Case (expected work over typical inputs), Worst Case (maximum work -> O(n)). Note: 'Base case' is NOT a complexity case!",
+        "Space Complexity S(P) = Fixed part (code, simple variables) + Variable part (dynamic arrays, recursion call stack).",
+        "Loop shortcuts: Single loop 0..n -> O(n). Loop multiplying i *= 2 -> O(log n). Dependent nested loop j = i..n -> n(n+1)/2 = O(n²). Constant bound loop k < 10 -> O(1)."
+      ],
+      "codeTitle": "Tabular Method Step-Count Example",
+      "code": "// Analyze worst-case time complexity:\nint sum = 0;                 // 1 step\nfor (int i = 0; i < n; i++)  // n + 1 checks\n  for (int j = i; j < n; j++)// n(n+1)/2 + n checks\n    for (int k = 0; k < 10; k++) // 10 * n(n+1)/2\n      sum += arr[j];         // 10 * n(n+1)/2\n// Total T(n) = a*n^2 + b*n + c  ==>  O(n^2), Space = O(1)",
+      "examTip": "Always state BOTH Time Complexity and Space Complexity at the end of every 8-mark or 15-mark code answer — examiners reserve 1–2 marks specifically for it."
+    },
+    {
+      "id": "u1-tradeoff",
+      "topicId": "u1-complexity",
+      "heading": "Time-Space Trade-off",
+      "simpleIntuition": "You can often make a program much FASTER if you are willing to spend a bit more RAM (like keeping a cheat-index or cache), or save RAM by doing extra computation on the fly.",
+      "summary": "Design principle balancing execution speed (time) against memory consumption (space) to satisfy system constraints.",
+      "keyPoints": [
+        "Spend Space to Save Time: Hash tables use extra empty buckets to reach O(1) lookup instead of O(n) scanning; Doubly Linked Lists store an extra `prev` pointer per node to enable O(1) deletion and reverse traversal.",
+        "Spend Time to Save Space: Sparse Matrix Triplet/Linked list avoids storing zeros by scanning coordinates; Binary search on a compact sorted array avoids pointer overhead while keeping O(log n) search."
+      ],
+      "examTip": "In scenario questions (like Jun 2026 Q3 or Q26), explicitly justify your data structure choice using the Time-Space Trade-off."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "unit": 3,
+  "title": "Stacks and Queues",
+  "subtitle": "Two of the most used data structures: the stack (last in, first out) and the queue (first in, first out), their array and linked implementations, and their applications.",
+  "paperFrequencyNote": "Stack/Queue ADTs and Circular Queue appeared in 9 of 9 papers; Infix-to-Postfix & evaluation in 8 of 9.",
+  "sections": [
+    {
+      "id": "u3-stack-adt",
+      "topicId": "u3-stack-adt",
+      "heading": "Stack ADT and Operations",
+      "simpleIntuition": "Think of a vertical stack of dinner plates: you always put a new plate on the TOP, and you always take a plate from the TOP. The last plate placed on top is the first one removed (LIFO).",
+      "summary": "LIFO (Last-In, First-Out) linear ADT where all insertions and deletions occur strictly at one end called `top`.",
+      "keyPoints": [
+        "Core Operations (all O(1)): Push(x) adds to top; Pop() removes and returns top; Peek()/Top() reads top without removing; isEmpty() / isFull().",
+        "Underflow: Attempting Pop() or Peek() when stack is empty.",
+        "Overflow: Attempting Push(x) when a fixed-size stack is full."
+      ],
+      "examTip": "Two queues are needed to implement a Stack using only enqueue/dequeue operations (Jul 2023 MCQ Q12)."
+    },
+    {
+      "id": "u3-stack-array",
+      "topicId": "u3-stack-adt",
+      "heading": "Array Implementation of a Stack",
+      "simpleIntuition": "An integer `top` starts at `-1` (empty). Each `push` increments `top` and stores the value; each `pop` reads `arr[top]` and decrements `top`.",
+      "summary": "Static array `stack[MAX]` with index cursor `top` initialized to -1.",
+      "keyPoints": [
+        "Empty check: `top == -1`.",
+        "Full (Overflow) check: `top == MAX - 1` (because 0-indexed array stops at MAX - 1).",
+        "Time complexity: O(1) for Push, Pop, Peek; Space: O(MAX) fixed."
+      ],
+      "codeTitle": "Array Stack Push, Pop & Peek (C)",
+      "code": "#define MAX 100\nint st[MAX], top = -1;\n\nvoid push(int x) {\n    if (top == MAX - 1) { printf(\"Stack Overflow\\n\"); return; }\n    st[++top] = x;\n}\nint pop() {\n    if (top == -1) { printf(\"Stack Underflow\\n\"); return -1; }\n    return st[top--];\n}\nint peek() { return (top == -1) ? -1 : st[top]; }",
+      "examTip": "Watch out in MCQs: `top == MAXSIZE - 1` is overflow for 0-indexed arrays, NOT `top == MAXSIZE`."
+    },
+    {
+      "id": "u3-stack-linked",
+      "topicId": "u3-stack-adt",
+      "heading": "Linked Implementation of a Stack",
+      "simpleIntuition": "Instead of a fixed array that can overflow, use a singly linked list where `top` is simply `head`! Pushing inserts a new node at the front; popping deletes the front node.",
+      "summary": "Dynamic stack built on a singly linked list with `top` pointing to the most recently pushed node.",
+      "keyPoints": [
+        "Push(x): Allocate node, `nn->next = top`, `top = nn` -> O(1), no fixed capacity limit.",
+        "Pop(): Check `top == NULL` (underflow), save `temp = top`, advance `top = top->next`, `free(temp)` -> O(1).",
+        "Why insert/delete at head instead of tail? Head operations are O(1) without traversing."
+      ],
+      "codeTitle": "Linked List Stack (C)",
+      "code": "struct SNode { int data; struct SNode *next; };\nstruct SNode *top = NULL;\n\nvoid push(int x) {\n    struct SNode *nn = (struct SNode*)malloc(sizeof(struct SNode));\n    if (!nn) return;\n    nn->data = x; nn->next = top; top = nn;\n}\nint pop() {\n    if (!top) { printf(\"Underflow\\n\"); return -1; }\n    struct SNode *t = top;\n    int val = t->data;\n    top = top->next;\n    free(t);\n    return val;\n}",
+      "examTip": "Always draw 3 diagrams for linked stack: initial stack -> new node pointing to top -> top pointer updated."
+    },
+    {
+      "id": "u3-infix-postfix",
+      "topicId": "u3-infix-postfix",
+      "heading": "Application: Infix to Postfix Conversion",
+      "simpleIntuition": "Humans write `A + B * C` (infix), which needs parentheses and precedence rules. Postfix (`A B C * +`) puts the operator AFTER its two numbers so a computer can evaluate it left-to-right with zero parentheses.",
+      "summary": "Stack-driven conversion using operator precedence (`^` > `*/%` > `+-`) and associativity rules.",
+      "keyPoints": [
+        "Precedence & Associativity: `^` (highest, Right-to-Left) > `*`, `/` (Left-to-Right) > `+`, `-` (lowest, Left-to-Right).",
+        "Algorithm: (1) Operand -> append to output. (2) `(` -> push onto stack. (3) `)` -> pop to output until `(` is popped and discarded. (4) Operator `op` -> while stack non-empty and top != `(` and `(prec(top) > prec(op) OR (prec(top) == prec(op) && op is left-assoc))`, pop top to output; then push `op`. (5) End -> pop all remaining operators.",
+        "Example Trace `A + B * C - (D * E) + F`: Output becomes `A B C * + D E * - F +`."
+      ],
+      "table": {
+        "headers": ["Step", "Symbol", "Stack", "Postfix Output"],
+        "rows": [
+          ["1", "A", "(empty)", "A"],
+          ["2", "+", "+", "A"],
+          ["3", "B", "+", "A B"],
+          ["4", "*", "+ *", "A B"],
+          ["5", "C", "+ *", "A B C"],
+          ["6", "-", "-", "A B C * +"],
+          ["7", "( D * E )", "- ( *", "A B C * + D E"],
+          ["8", "+ F", "+", "A B C * + D E * - F +"]
+        ]
+      },
+      "examTip": "Always write the 3-column trace table (Symbol | Stack | Output) in 8-mark questions — it makes grading effortless."
+    },
+    {
+      "id": "u3-postfix-eval",
+      "topicId": "u3-infix-postfix",
+      "heading": "Application: Postfix Evaluation",
+      "simpleIntuition": "Walk left-to-right: every number goes onto the stack. Whenever you see an operator like `-` or `/`, pop the TOP TWO numbers (remember: the FIRST popped is the RIGHT operand B, the SECOND popped is the LEFT operand A!), calculate `A op B`, and push the answer back.",
+      "summary": "Single-pass O(n) stack evaluation of Reverse Polish Notation expressions.",
+      "keyPoints": [
+        "Operand -> push numeric value onto stack.",
+        "Operator `op` -> `B = pop()`, `A = pop()`, `push(A op B)`.",
+        "Crucial order trap: For `10 3 -`, `B = 3` and `A = 10`, so result is `10 - 3 = 7` (NOT `3 - 10`!).",
+        "Trace `12 + 3 * 14 - (5 * 16) + 7` (Postfix `12 3 14 * + 5 16 * - 7 +`): 3*14=42 -> 12+42=54 -> 5*16=80 -> 54-80=-26 -> -26+7=-19."
+      ],
+      "codeTitle": "Postfix Evaluation Loop (C)",
+      "code": "for (int i = 0; expr[i] != '\\0'; i++) {\n    if (isdigit(expr[i])) push(expr[i] - '0');\n    else {\n        int b = pop(), a = pop();\n        switch (expr[i]) {\n            case '+': push(a + b); break;\n            case '-': push(a - b); break;\n            case '*': push(a * b); break;\n            case '/': push(a / b); break;\n        }\n    }\n}\nreturn pop();",
+      "examTip": "Multi-digit numbers in exam traces (like 12, 14, 16 in May 2024 Q23a) must be separated by spaces when written in postfix."
+    },
+    {
+      "id": "u3-balancing",
+      "topicId": "u3-stack-adt",
+      "heading": "Application: Balancing Symbols",
+      "simpleIntuition": "Compilers verify nested brackets `({[]})` by pushing every opening bracket on a stack and popping whenever a closing bracket arrives — the newest unclosed opener must match the incoming closer.",
+      "summary": "O(n) time & space delimiter-matching algorithm using a character stack.",
+      "keyPoints": [
+        "Push `(`, `{`, `[` whenever seen.",
+        "On `)`, `}`, `]`: if stack is empty (extra closer) OR `pop()` is not the matching opener (mismatched/interleaved like `([)]`), report INVALID.",
+        "After scanning the full expression: VALID if and only if the stack is empty (no unclosed openers left)."
+      ],
+      "examTip": "Jun 2026 Q23a asked specifically how this handles interleaved brackets like `([)]`: when `)` arrives, top is `[`, mismatch detected immediately in O(1)."
+    },
+    {
+      "id": "u3-recursion",
+      "topicId": "u3-stack-adt",
+      "heading": "Application: Function Calls and Recursion",
+      "simpleIntuition": "When function A calls B, and B calls C, the CPU has to finish C first, return to B, and finally return to A — that's pure LIFO! The OS stores each active call's local variables and return address on the Call Stack.",
+      "summary": "Runtime activation records (stack frames) managing nested calls and recursive self-invocation.",
+      "keyPoints": [
+        "Every recursive function needs TWO parts: (1) Base case (stops recursion) and (2) Recursive step (moves toward base case).",
+        "Missing base case triggers infinite calls until Stack Overflow occurs.",
+        "Converting recursion to iteration explicitly uses a user-managed Stack."
+      ],
+      "codeTitle": "Recursive Factorial & Call Stack Depth (C)",
+      "code": "long fact(int n) {\n    if (n <= 1) return 1;      // Base case\n    return n * fact(n - 1);    // Recursive case: O(n) stack frames\n}",
+      "examTip": "Remember: Base case belongs to recursion, NOT asymptotic complexity cases (May 2024 MCQ Q1)."
+    },
+    {
+      "id": "u3-hanoi",
+      "topicId": "u3-stack-adt",
+      "heading": "Application: Tower of Hanoi",
+      "simpleIntuition": "To move n disks from Peg A to Peg C using helper Peg B without ever putting a bigger disk on a smaller one: (1) move top n-1 disks A->B, (2) move largest disk A->C, (3) move n-1 disks B->C.",
+      "summary": "Classic recursive (and 3-stack robotic arm) puzzle requiring exactly 2^n - 1 moves for n disks.",
+      "keyPoints": [
+        "Rules: Move 1 disk at a time; only top disk of a peg can move; no larger disk may sit on top of a smaller disk.",
+        "Recurrence: T(n) = 2·T(n - 1) + 1, T(1) = 1  ==>  Exact moves = 2^n - 1.",
+        "Values to memorize: n=3 -> 7 moves, n=4 -> 15 moves (Jun 2025 Q11), n=5 -> 31 moves. Time O(2^n), Space O(n)."
+      ],
+      "codeTitle": "Tower of Hanoi Recursive Function (C)",
+      "code": "void hanoi(int n, char src, char aux, char dest) {\n    if (n == 1) {\n        printf(\"Move disk 1 from %c to %c\\n\", src, dest);\n        return;\n    }\n    hanoi(n - 1, src, dest, aux);\n    printf(\"Move disk %d from %c to %c\\n\", n, src, dest);\n    hanoi(n - 1, aux, src, dest);\n}",
+      "examTip": "In Jun 2026 Q22a ('robotic arm moving disks on 3 pegs'), represent each peg as a Stack (push/pop) and enforce `top(dest) > disk` before moving!"
+    },
+    {
+      "id": "u3-queue-adt",
+      "topicId": "u3-queue-circular",
+      "heading": "Queue ADT and Operations",
+      "simpleIntuition": "Like a ticket counter line: the first person who joins at the back (REAR) is the first person served at the front (FRONT) — FIFO.",
+      "summary": "FIFO (First-In, First-Out) linear ADT inserting at `rear` (Enqueue) and removing from `front` (Dequeue).",
+      "keyPoints": [
+        "Enqueue(x): Insert element at `rear` -> O(1).",
+        "Dequeue(): Remove and return element from `front` -> O(1).",
+        "Front() / Peek(), isEmpty(), isFull().",
+        "MCQ rule: Insert at REAR, Delete at FRONT (Jul 2023 Q11)."
+      ]
+    },
+    {
+      "id": "u3-queue-impl",
+      "topicId": "u3-queue-circular",
+      "heading": "Array and Linked Implementation of a Queue",
+      "simpleIntuition": "In an array queue, `front` and `rear` march rightwards. Once `rear` hits the end, an empty space at index 0 is wasted (false overflow) — which Linked Queues avoid completely because nodes allocate dynamically.",
+      "summary": "Linear array queue (`front`, `rear`) vs dynamic linked queue (`front*`, `rear*`).",
+      "keyPoints": [
+        "Linear Array Queue: Empty when `front == -1 || front > rear`. False overflow when `rear == MAX - 1` even if `front > 0`.",
+        "Linked Queue: Enqueue appends at `rear` (`rear->next = nn; rear = nn;`); Dequeue removes `front` (`front = front->next`).",
+        "Critical Linked Queue rule (Nov 2025 Q12): Inserting into an EMPTY queue updates BOTH `front` and `rear` pointers!"
+      ],
+      "codeTitle": "Linked List Queue Enqueue & Dequeue (C)",
+      "code": "struct QNode { int data; struct QNode *next; };\nstruct QNode *front = NULL, *rear = NULL;\n\nvoid enqueue(int x) {\n    struct QNode *nn = (struct QNode*)malloc(sizeof(struct QNode));\n    nn->data = x; nn->next = NULL;\n    if (rear == NULL) { front = rear = nn; return; } // Empty queue: BOTH update\n    rear->next = nn;\n    rear = nn;\n}\n\nint dequeue() {\n    if (front == NULL) return -1;\n    struct QNode *t = front;\n    int val = t->data;\n    front = front->next;\n    if (front == NULL) rear = NULL; // Queue became empty\n    free(t);\n    return val;\n}",
+      "examTip": "Don't forget `if (front == NULL) rear = NULL;` after deleting the last element of a linked queue!"
+    },
+    {
+      "id": "u3-circular-queue",
+      "topicId": "u3-queue-circular",
+      "heading": "Circular Queue",
+      "simpleIntuition": "Bend the linear array into a clock face! After index `MAX - 1`, the next slot wraps around to `0` using `% MAX`, so freed front slots are never wasted.",
+      "summary": "Fixed-capacity ring buffer reusing freed array slots via modulo arithmetic.",
+      "keyPoints": [
+        "Empty Condition: `front == -1`.",
+        "Full Condition: `(rear + 1) % SIZE == front`.",
+        "Enqueue: If empty, `front = 0`; then `rear = (rear + 1) % SIZE`; `cq[rear] = x`.",
+        "Dequeue: Read `cq[front]`; if `front == rear` (last item), reset `front = rear = -1`; else `front = (front + 1) % SIZE`."
+      ],
+      "codeTitle": "Circular Queue Modulo Operations (C)",
+      "code": "void cqEnqueue(int x) {\n    if ((rear + 1) % SIZE == front) { printf(\"Full\\n\"); return; }\n    if (front == -1) front = 0;\n    rear = (rear + 1) % SIZE;\n    cq[rear] = x;\n}\nint cqDequeue() {\n    if (front == -1) { printf(\"Empty\\n\"); return -1; }\n    int val = cq[front];\n    if (front == rear) front = rear = -1;\n    else front = (front + 1) % SIZE;\n    return val;\n}",
+      "examTip": "Trace Jun 2026 Q12 carefully: Size 5, Enq(1,2,3) -> F=0,R=2; Deq() -> F=1,R=2; Enq(4,5) -> F=1,R=4; Deq() -> F=2,R=4; Enq(6) -> R=(4+1)%5 = 0 -> Front=2, Rear=0."
+    },
+    {
+      "id": "u3-deque",
+      "topicId": "u3-deque-priority",
+      "heading": "Double-Ended Queue (Deque)",
+      "simpleIntuition": "A line where people can enter or leave from EITHER the front OR the back (like an express VIP ticket desk), but never jump into the middle.",
+      "summary": "Generalized linear ADT supporting insertion and deletion at both `front` and `rear` ends in O(1) using a circular array or doubly linked list.",
+      "keyPoints": [
+        "4 Core Operations: insertFront, insertRear, deleteFront, deleteRear.",
+        "Two restricted variants: Input-Restricted Deque (insert at 1 end only, delete at both) and Output-Restricted Deque (insert at both, delete at 1 end only).",
+        "Best backing structure for 15-mark Ticket System (Nov 2024 Q26): Doubly Linked List (O(1) at both ends without overflow)."
+      ],
+      "examTip": "Deque combines the capabilities of both Stack and Queue in one structure."
+    },
+    {
+      "id": "u3-priority-queue",
+      "topicId": "u3-deque-priority",
+      "heading": "Priority Queue",
+      "simpleIntuition": "Like an emergency room: patients aren't treated strictly by arrival time — the highest-urgency case goes next, even if they arrived last.",
+      "summary": "Abstract data type where every element carries a priority key and the highest (or lowest) priority item is always dequeued first.",
+      "keyPoints": [
+        "Max-Priority Queue deletes maximum key; Min-Priority Queue deletes minimum key (used in Dijkstra's & Prim's).",
+        "Sorted Linked List implementation (Jun 2025 Q23a): Insert in priority order O(n), Delete highest priority at head O(1).",
+        "Binary Heap implementation: Both Insert and DeleteMin/Max run in O(log n)."
+      ],
+      "table": {
+        "headers": ["Implementation", "Insert (Enqueue)", "Delete Highest Priority"],
+        "rows": [
+          ["Unsorted Array / LL", "O(1)", "O(n)"],
+          ["Sorted Linked List", "O(n)", "O(1)"],
+          ["Binary Heap", "O(log n)", "O(log n)"]
+        ]
+      },
+      "examTip": "In Jun 2025 Q23a, contrast Sorted Linked List Priority Queue (ordered by priority field) vs standard FIFO Queue (ordered by arrival)."
+    },
+    {
+      "id": "u3-scheduling",
+      "topicId": "u3-deque-priority",
+      "heading": "Applications of Queues: Scheduling",
+      "simpleIntuition": "Operating systems, printers, and web servers receive requests faster than they can finish them — queues line them up fairly or by priority so nothing gets lost.",
+      "summary": "Real-world queuing in OS CPU scheduling, I/O spooling, and network buffers.",
+      "keyPoints": [
+        "FCFS (First-Come First-Served) Scheduling & Printer Spooling: Standard FIFO Queue.",
+        "Round-Robin CPU Time-Sharing: Circular Queue / Circular Linked List cycles fixed time quanta among ready processes.",
+        "Priority / Real-Time Scheduling & Dijkstra/Prim: Priority Queue (Min/Max Heap).",
+        "BFS & Level-Order Traversal: Queue ensures vertices/nodes are visited level by level."
+      ],
+      "examTip": "Remember the classic MCQ split: Function calls/recursion = Stack; CPU/Printer/Disk I/O scheduling = Queue."
+    }
+  ]
+}

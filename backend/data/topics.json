@@ -1,0 +1,233 @@
+[
+  {
+    "id": "u1-complexity",
+    "unit": 1,
+    "title": "Asymptotic Notations & Complexity Analysis",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Big-O, Omega (Ω), Theta (Θ) definitions, loop frequency/tabular complexity counting, best/average/worst cases, and time-space trade-off."
+  },
+  {
+    "id": "u1-dma-pointers",
+    "unit": 1,
+    "title": "Dynamic Memory Allocation & Pointers",
+    "stars": 5,
+    "paperCount": 8,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "malloc(), calloc(), realloc(), free(), void* return types, pointer arithmetic, and dynamic 2D array allocation for matrix operations."
+  },
+  {
+    "id": "u1-structures",
+    "unit": 1,
+    "title": "C Structures & Self-Referential Structures",
+    "stars": 4,
+    "paperCount": 8,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "struct declaration, arrow (->) vs dot (.) access via pointers, self-referential node syntax, and inventory/student record management."
+  },
+  {
+    "id": "u1-ds-adt-matrix",
+    "unit": 1,
+    "title": "Data Structure Types, ADT & Matrix Multiplication",
+    "stars": 4,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Linear vs non-linear classification, Abstract Data Types (ADT), primitive vs non-primitive types, and matrix addition/multiplication."
+  },
+  {
+    "id": "u2-sll-dll",
+    "unit": 2,
+    "title": "Singly & Doubly Linked List Operations",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Node creation, insert/delete at beginning, middle, end, bidirectional DLL traversal, playlist/train compartment scenarios, and array vs LL comparison."
+  },
+  {
+    "id": "u2-circular-josephus",
+    "unit": 2,
+    "title": "Circular Linked List & Josephus Problem",
+    "stars": 4,
+    "paperCount": 7,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "May 2024", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Tail-to-head circular links, end-of-list detection (curr->next == head), pointer modification count, and circular-list Josephus elimination."
+  },
+  {
+    "id": "u2-poly-sparse",
+    "unit": 2,
+    "title": "Polynomial Arithmetic & Sparse Matrix",
+    "stars": 4,
+    "paperCount": 7,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Nov 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Representing polynomials with (coeff, exp, next) nodes, adding/subtracting two polynomials, and 3-tuple / linked sparse matrix representation."
+  },
+  {
+    "id": "u2-array-list",
+    "unit": 2,
+    "title": "Array-Based List ADT & Cursor Implementation",
+    "stars": 3,
+    "paperCount": 6,
+    "totalPapers": 9,
+    "papers": ["Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Static array list insert/delete shifting cost O(n), row-sum problems, minimum-shift insertion, and cursor-based linked lists."
+  },
+  {
+    "id": "u3-infix-postfix",
+    "unit": 3,
+    "title": "Infix to Postfix/Prefix & Expression Evaluation",
+    "stars": 5,
+    "paperCount": 8,
+    "totalPapers": 9,
+    "papers": ["Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Operator precedence & associativity, stack-based infix-to-postfix algorithm with full trace table, prefix conversion, and postfix evaluation."
+  },
+  {
+    "id": "u3-stack-adt",
+    "unit": 3,
+    "title": "Stack ADT, Balanced Brackets & Tower of Hanoi",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Push/Pop/Top in array & linked stack, overflow/underflow checks, nested parenthesis balancing, recursion call stack, and Tower of Hanoi (2^n - 1 moves)."
+  },
+  {
+    "id": "u3-queue-circular",
+    "unit": 3,
+    "title": "Queue ADT & Circular Queue Operations",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "FIFO enqueue/dequeue on array & linked list, front=rear=-1 empty-to-first-insert rule, circular modulo (rear+1)%size == front, and call-log simulation."
+  },
+  {
+    "id": "u3-deque-priority",
+    "unit": 3,
+    "title": "Deque, Priority Queue & Scheduling",
+    "stars": 3,
+    "paperCount": 5,
+    "totalPapers": 9,
+    "papers": ["Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Double-ended queue (ticket desk / input & output restricted), priority queue via linked list or heap, and CPU/job scheduling."
+  },
+  {
+    "id": "u4-hashing",
+    "unit": 4,
+    "title": "Hashing & Collision Resolution Techniques",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Division hash h(k) = k mod m, separate chaining, open addressing (linear probing, quadratic probing, double hashing), primary/secondary clustering."
+  },
+  {
+    "id": "u4-bst",
+    "unit": 4,
+    "title": "Binary Search Tree Construction & Deletion",
+    "stars": 5,
+    "paperCount": 8,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "BST invariant (left < root < right), constructing BST from key sequence, 3 deletion cases (leaf, 1 child, 2 children via inorder successor), and sorted inorder."
+  },
+  {
+    "id": "u4-avl-trees",
+    "unit": 4,
+    "title": "AVL Trees & Rotations (LL, RR, LR, RL)",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Need for balance, balance factor {-1, 0, +1}, single (LL/RR) and double (LR/RL) rotations with step-by-step insertion diagrams, and max height O(log n)."
+  },
+  {
+    "id": "u4-traversals-bt",
+    "unit": 4,
+    "title": "Binary Tree Properties & Traversals",
+    "stars": 4,
+    "paperCount": 9,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Inorder/Preorder/Postorder/Level-order traversals, reconstructing postorder from preorder+inorder, full vs complete binary tree node bounds, array vs linked tree."
+  },
+  {
+    "id": "u4-btrees-heaps",
+    "unit": 4,
+    "title": "B-Trees, Red-Black Trees & Binary Heaps",
+    "stars": 3,
+    "paperCount": 5,
+    "totalPapers": 9,
+    "papers": ["Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Multiway B-tree insertion & key limits, Red-Black Tree 5 properties & 2*log(n+1) height bound, and Max-Heap insertion / array representation."
+  },
+  {
+    "id": "u5-mst",
+    "unit": 5,
+    "title": "Minimum Spanning Trees (Prim's & Kruskal's)",
+    "stars": 5,
+    "paperCount": 8,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Greedy MST edge selection: Prim's (cut/priority queue from start vertex) vs Kruskal's (sort edges + Disjoint Set cycle check), total cost trace."
+  },
+  {
+    "id": "u5-dijkstra",
+    "unit": 5,
+    "title": "Dijkstra's Shortest Path Algorithm",
+    "stars": 5,
+    "paperCount": 7,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Single-source shortest path on non-negative weighted graphs, relaxation step d[v] = min(d[v], d[u]+w(u,v)), distance table trace, and Min-Heap complexity."
+  },
+  {
+    "id": "u5-traversals-topo",
+    "unit": 5,
+    "title": "Graph Traversals (BFS, DFS) & Topological Sort",
+    "stars": 4,
+    "paperCount": 8,
+    "totalPapers": 9,
+    "papers": ["Jun 2026", "Nov 2025", "Jul 2025", "Jun 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "BFS (Queue, unweighted shortest path), DFS (Stack/Recursion, tree/back/forward/cross edges), and Kahn's indegree-0 Topological Sort on DAGs."
+  },
+  {
+    "id": "u5-representations",
+    "unit": 5,
+    "title": "Graph Terminology & Representations",
+    "stars": 3,
+    "paperCount": 7,
+    "totalPapers": 9,
+    "papers": ["Nov 2025", "Jul 2025", "Nov 2024", "May 2024", "Dec 2023", "Jul 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Degree/indegree/outdegree, complete/regular/acyclic graphs, handshaking lemma, V^2 Adjacency Matrix vs O(V+E) Adjacency List."
+  }
+]

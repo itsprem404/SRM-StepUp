@@ -1,0 +1,213 @@
+{
+  "unit": 4,
+  "title": "Trees and Hashing",
+  "subtitle": "Trees store data in a hierarchy for fast searching, and hashing finds data almost instantly by computing where it lives.",
+  "paperFrequencyNote": "Hashing & collision resolution appeared in 9 of 9 papers; BST and AVL trees in 8–9 of 9.",
+  "sections": [
+    {
+      "id": "u4-intro-trees",
+      "topicId": "u4-traversals-bt",
+      "heading": "Introduction to Trees",
+      "simpleIntuition": "Unlike arrays or linked lists that sit in one straight line, a Tree branches downward like a folder directory or family tree: one Root at the top, parents branching to children, and Leaves at the bottom.",
+      "summary": "Non-linear hierarchical data structure consisting of nodes connected by directed parent-child edges without cycles.",
+      "keyPoints": [
+        "Key Terminology: Root (top node, no parent), Leaf (external node, 0 children), Siblings (same parent), Degree of node (number of children), Depth (edges from root down to node), Height (edges from node down to deepest leaf; single-node tree has height 0, or 1 if counting levels).",
+        "Binary Tree: Every node has AT MOST 2 children (left and right).",
+        "Full (Strict) Binary Tree: Every node has either 0 or 2 children (Jul 2023 Q15).",
+        "Expression Tree: Internal nodes are operators; leaves are operands."
+      ],
+      "examTip": "Remember: Height of a tree = number of edges on longest root-to-leaf path (when single node height = 0), OR number of levels (when root is at level 1). Read the MCQ wording carefully!"
+    },
+    {
+      "id": "u4-traversals",
+      "topicId": "u4-traversals-bt",
+      "heading": "Tree Traversals",
+      "simpleIntuition": "Because a tree isn't a straight line, there are 4 systematic ways to visit every node: Inorder (Left, Root, Right), Preorder (Root, Left, Right), Postorder (Left, Right, Root), and Level-order (top row to bottom row).",
+      "summary": "O(n) recursive and queue-based algorithms for visiting all nodes of a binary tree.",
+      "keyPoints": [
+        "Inorder (L -> Root -> R): Produces sorted ascending order for a BST!",
+        "Preorder (Root -> L -> R): Produces Prefix expression; used to copy/serialize a tree.",
+        "Postorder (L -> R -> Root): Produces Postfix expression; used to delete/free a tree bottom-up.",
+        "Level-Order (BFS with Queue): Visits depth 1, then depth 2, etc.",
+        "Reconstruction Rule (Jun 2026 Q16): Preorder gives the Root first; locate Root in Inorder to split Left and Right subtrees recursively."
+      ],
+      "codeTitle": "Inorder, Preorder & Postorder Recursive C Functions",
+      "code": "struct TNode { int data; struct TNode *left, *right; };\n\nvoid inorder(struct TNode *r)   { if (!r) return; inorder(r->left); printf(\"%d \", r->data); inorder(r->right); }\nvoid preorder(struct TNode *r)  { if (!r) return; printf(\"%d \", r->data); preorder(r->left); preorder(r->right); }\nvoid postorder(struct TNode *r) { if (!r) return; postorder(r->left); postorder(r->right); printf(\"%d \", r->data); }",
+      "examTip": "Quick trick for Inorder + Preorder reconstruction: Circle the first element of Preorder -> split Inorder around it -> recurse left then right."
+    },
+    {
+      "id": "u4-complete-bt",
+      "topicId": "u4-traversals-bt",
+      "heading": "Complete Binary Tree and Its Height",
+      "simpleIntuition": "A Complete Binary Tree packs every level completely full from left to right with zero gaps in the middle, making it fit inside a simple array with zero wasted slots!",
+      "summary": "Binary tree where all levels except possibly the last are completely filled, and the last level is filled strictly from left to right.",
+      "keyPoints": [
+        "Max nodes at level L (root at level 1) = 2^(L - 1) (Jun 2025 Q13).",
+        "Max total nodes in binary tree of height h (root at level 1) = 2^h - 1 (e.g., h = 5 -> 31 nodes, Jun 2026 Q13).",
+        "Minimum height of a binary tree with n nodes = floor(log2(n)) (0-based edge height) or ceil(log2(n + 1)) levels.",
+        "Complete Binary Tree array mapping (1-indexed): Parent(i) = i / 2, Left(i) = 2i, Right(i) = 2i + 1."
+      ],
+      "examTip": "Do NOT confuse Full Binary Tree (0 or 2 children per node) with Complete Binary Tree (filled level-by-level left-to-right)."
+    },
+    {
+      "id": "u4-bst",
+      "topicId": "u4-bst",
+      "heading": "Binary Search Trees (BST)",
+      "simpleIntuition": "At every node in a BST, everything SMALLER goes to the LEFT subtree and everything LARGER goes to the RIGHT subtree. Searching works like Binary Search: every comparison cuts the remaining tree.",
+      "summary": "Ordered binary tree supporting search, insertion, min/max lookup, and 3-case deletion in O(h) time.",
+      "keyPoints": [
+        "BST Property: For every node X, all keys in X->left < X->key < all keys in X->right.",
+        "Search & Insert: Compare with root and recurse left or right until found or NULL.",
+        "Deletion (3 Cases): (1) Leaf (0 children) -> free directly. (2) 1 child -> replace node with its single child. (3) 2 children -> replace key with Inorder Successor (minimum key in right subtree) or Inorder Predecessor (maximum key in left subtree), then delete that successor/predecessor.",
+        "Complexity: Average O(log n); Worst-case O(n) when inserted in sorted order (skewed chain!)."
+      ],
+      "codeTitle": "BST Search, Insert & FindMin (C)",
+      "code": "struct TNode* insertBST(struct TNode *root, int key) {\n    if (!root) return newTNode(key);\n    if (key < root->data) root->left = insertBST(root->left, key);\n    else if (key > root->data) root->right = insertBST(root->right, key);\n    return root;\n}\n\nstruct TNode* findMin(struct TNode *node) {\n    while (node && node->left) node = node->left;\n    return node;\n}",
+      "examTip": "When deleting the root (like May 2024 Q24a), always clearly state: 'Replace root 45 with Inorder Successor 54 (leftmost node of right subtree), then delete leaf 54.'"
+    },
+    {
+      "id": "u4-balance-rotations",
+      "topicId": "u4-avl-trees",
+      "heading": "Need for Balance and Rotations",
+      "simpleIntuition": "If you insert {11, 22, 33, 44, 55} into a plain BST, every number goes to the right child — turning your tree into a tall linked list of height n where search degrades from O(log n) to O(n). Rotations locally twist 2–3 nodes to restore shallow height while preserving BST order!",
+      "summary": "Preventing O(n) worst-case BST skewness via local pointer rotations that preserve inorder sequence.",
+      "keyPoints": [
+        "Why balance matters (Nov 2024 Q27): Sorted input makes BST height = n - 1 -> O(n) search; balanced height <= O(log n) keeps search fast.",
+        "Balance Factor: BF(node) = height(left subtree) - height(right subtree). Allowed values in AVL: {-1, 0, +1}.",
+        "Right Rotation (fixes LL): Left child `y` becomes new root; old root `z` becomes `y->right`; `y->right` subtree transfers to `z->left`.",
+        "Left Rotation (fixes RR): Right child `y` becomes new root; old root `z` becomes `y->left`; `y->left` subtree transfers to `z->right`."
+      ],
+      "codeTitle": "Single Right & Left Rotation Routines (C)",
+      "code": "struct AVL* rightRotate(struct AVL *z) {\n    struct AVL *y = z->left;\n    struct AVL *T3 = y->right;\n    y->right = z;\n    z->left = T3;\n    // update heights of z then y\n    return y;\n}\n\nstruct AVL* leftRotate(struct AVL *z) {\n    struct AVL *y = z->right;\n    struct AVL *T2 = y->left;\n    y->left = z;\n    z->right = T2;\n    // update heights of z then y\n    return y;\n}",
+      "examTip": "Notice that rotating NEVER breaks BST sorted order — Inorder traversal before and after any rotation is 100% identical!"
+    },
+    {
+      "id": "u4-avl",
+      "topicId": "u4-avl-trees",
+      "heading": "AVL Trees",
+      "simpleIntuition": "An AVL tree is a strict self-balancing BST: after every insert or delete, it checks Balance Factors upward and immediately applies one of 4 rotations (LL, RR, LR, RL) at the first unbalanced ancestor.",
+      "summary": "Height-balanced BST guaranteeing |height(L) - height(R)| <= 1 at every node and O(log n) worst-case operations.",
+      "keyPoints": [
+        "4 Imbalance Cases (check BF at unbalanced node z and its heavy child):",
+        "1. LL (BF(z) = +2, inserted in Left of Left): Single Right Rotation on z.",
+        "2. RR (BF(z) = -2, inserted in Right of Right): Single Left Rotation on z.",
+        "3. LR (BF(z) = +2, inserted in Right of Left, e.g. 30, 10, 20): Left Rotate z->left, then Right Rotate z (Double Rotation).",
+        "4. RL (BF(z) = -2, inserted in Left of Right, e.g. 10, 30, 20): Right Rotate z->right, then Left Rotate z (Double Rotation).",
+        "Height Bound: Minimum nodes N(h) = N(h-1) + N(h-2) + 1 -> max height of 7-node AVL tree is 3 (Nov 2025 Q15)."
+      ],
+      "table": {
+        "headers": ["Sequence", "Imbalance Type", "Rotations Required", "Final Root"],
+        "rows": [
+          ["10, 20, 30", "RR", "Single Left on 10", "20"],
+          ["30, 20, 10", "LL", "Single Right on 30", "20"],
+          ["30, 10, 20", "LR", "Left(10) + Right(30)", "20"],
+          ["10, 30, 20", "RL", "Right(30) + Left(10)", "20"]
+        ]
+      },
+      "examTip": "In AVL construction traces (Jul 2025 Q24a, May 2024 Q23b), always draw the intermediate tree BEFORE rotation, label the rotation name (LL/RR/LR/RL), and draw the tree AFTER rotation."
+    },
+    {
+      "id": "u4-btrees",
+      "topicId": "u4-btrees-heaps",
+      "heading": "B-Trees",
+      "simpleIntuition": "Binary trees store just 1 key per node, which is bad for databases on disk because reading each node costs a slow disk seek. A B-Tree packs MANY sorted keys into each wide node so the tree stays super flat (height 2–3 for millions of keys).",
+      "summary": "Balanced multiway search tree of order m optimized for disk/database indexing where all leaves lie at the same depth.",
+      "keyPoints": [
+        "B-Tree of order m: Every node has at most m children and (m - 1) keys.",
+        "Minimum children: Root >= 2 (if non-leaf); every other internal node >= ceil(m / 2) children.",
+        "All leaves appear at the exact same level.",
+        "Insertion: Insert into sorted leaf; if keys reach m (overflow), split the node around the median key, push the median UP into the parent, and split parent if it overflows.",
+        "Max keys in B-tree of order m and height h (0-indexed root -> h+1 levels) = m^(h+1) - 1 (Nov 2024 Q14: order 4, height 3 -> 4^4 - 1 = 255)."
+      ],
+      "examTip": "For a 3-way B-Tree (order 3, Nov 2025 Q24b): each node holds 1 or 2 keys max. On the 3rd key, split and promote the middle key upward!"
+    },
+    {
+      "id": "u4-heaps",
+      "topicId": "u4-btrees-heaps",
+      "heading": "Heaps",
+      "simpleIntuition": "A Heap is a Complete Binary Tree stored inside an array where every parent dominates its children (Max-Heap: parent >= children; Min-Heap: parent <= children). The top winner is always at index 0/1 in O(1)!",
+      "summary": "Array-backed complete binary tree satisfying the heap-order property, used to implement Priority Queues in O(log n).",
+      "keyPoints": [
+        "Max-Heap: Root holds maximum. Min-Heap: Root holds minimum.",
+        "Insert (Percolate Up): Append element at end of array (keeps tree complete), repeatedly swap with parent while heap property is violated -> O(log n).",
+        "Delete Max/Min (Percolate Down): Replace root with last array element, shrink size by 1, swap down with larger (Max-Heap) or smaller (Min-Heap) child -> O(log n).",
+        "Finding the SMALLEST element in a Max-Heap takes Theta(n) time because it can live at ANY leaf!"
+      ],
+      "codeTitle": "Max-Heap Insert (Percolate Up, 0-indexed)",
+      "code": "void heapInsert(int h[], int *n, int val) {\n    int i = (*n)++;\n    h[i] = val;\n    while (i > 0) {\n        int parent = (i - 1) / 2;\n        if (h[parent] >= h[i]) break;\n        int tmp = h[parent]; h[parent] = h[i]; h[i] = tmp;\n        i = parent;\n    }\n}",
+      "examTip": "Trace Jul 2025 Q4: Max-Heap [10,8,5,3,2] -> insert 1 -> [10,8,5,3,2,1] -> insert 7 at right child of 5 -> 7 > 5 so swap -> [10,8,7,3,2,1,5]."
+    },
+    {
+      "id": "u4-tree-array-apps",
+      "topicId": "u4-traversals-bt",
+      "heading": "Tree and Array Implementations and Applications",
+      "simpleIntuition": "Trees can live in memory as dynamic pointer nodes OR packed inside a flat 1D array. Pointers work cleanly for any tree shape; arrays shine for Complete Binary Trees and Heaps.",
+      "summary": "Comparison of Linked vs Array binary tree memory representations and core applications of trees.",
+      "table": {
+        "headers": ["Aspect", "Linked Representation", "Array Representation (1-indexed)"],
+        "rows": [
+          ["Node Structure", "struct { data, *left, *right }", "array[1..MAX] with Parent=i/2, L=2i, R=2i+1"],
+          ["Skewed Tree Memory", "Exact O(n) nodes", "Exponentially wasteful O(2^n) empty gaps"],
+          ["Complete Tree / Heap", "Extra 2 pointers per node", "Zero pointer overhead, cache-friendly"],
+          ["Insert / Delete", "Flexible dynamic nodes", "Fixed array capacity"]
+        ]
+      },
+      "keyPoints": [
+        "Applications of Trees: File system directories (Jun 2026 Q24a), Database indexing (B-Trees / AVL), Expression parsing (Expression Trees), Priority Queues & Heap Sort (Heaps), Routing tables & Decision trees."
+      ],
+      "examTip": "In Jun 2025 Q24a ('compare array vs linked binary tree'), always write the 2i and 2i+1 index formulas alongside the skewed-tree memory waste point."
+    },
+    {
+      "id": "u4-hashing-intro",
+      "topicId": "u4-hashing",
+      "heading": "Hashing: Introduction and Hash Functions",
+      "simpleIntuition": "Searching an array takes O(n) and a BST takes O(log n). Hashing computes the exact array bucket directly from the key using a formula like `key % tableSize`, giving O(1) average lookup!",
+      "summary": "Key-to-index mapping via hash functions h(k) into an array hash table, plus handling collisions when two keys map to the same slot.",
+      "keyPoints": [
+        "Direct Addressing: Key k goes directly to T[k] (needs distinct slot for every possible key — impractical when key universe is huge).",
+        "Hash Function h(k): Maps large key space into [0, m - 1]. Common method: Division Method `h(k) = k mod m` (choose m prime for uniform spread).",
+        "Other methods: Mid-square, Folding, Multiplication method.",
+        "Collision: Occurs when two distinct keys k1 != k2 satisfy h(k1) == h(k2). Load factor alpha = n / m."
+      ],
+      "examTip": "Remember: A Hash Table uses an ARRAY as its underlying storage organization (May 2024 Q16)."
+    },
+    {
+      "id": "u4-chaining",
+      "topicId": "u4-hashing",
+      "heading": "Collision Resolution: Separate Chaining",
+      "simpleIntuition": "Instead of holding just 1 item per bucket, each bucket points to a mini Linked List! If keys 13 and 23 both land on bucket 3, both live happily in bucket 3's linked list.",
+      "summary": "Open hashing technique storing colliding keys in linked lists anchored at each hash table slot.",
+      "keyPoints": [
+        "Insert: Compute idx = h(k), insert at front of list table[idx] -> O(1).",
+        "Search / Delete: Traverse the short list at table[h(k)] -> O(1 + alpha) average, O(n) worst case if all keys collide.",
+        "Advantages: Never fills up (alpha can exceed 1), trivial deletion without tombstones, no clustering.",
+        "Disadvantages: Extra memory for next pointers and dynamic node allocations."
+      ],
+      "codeTitle": "Separate Chaining Insert (C)",
+      "code": "void insertChain(struct Node *table[], int m, int key) {\n    int idx = key % m;\n    struct Node *nn = (struct Node*)malloc(sizeof(struct Node));\n    nn->data = key;\n    nn->next = table[idx];\n    table[idx] = nn;\n}",
+      "examTip": "Notice terminology in May 2024 Q26: Separate Chaining is called 'Open Hashing', whereas Linear/Quadratic/Double Hashing are 'Closed Hashing (Open Addressing)'!"
+    },
+    {
+      "id": "u4-open-addressing",
+      "topicId": "u4-hashing",
+      "heading": "Collision Resolution: Open Addressing",
+      "simpleIntuition": "All keys live directly inside the array itself (no linked lists). If your home bucket is occupied, you follow a deterministic probe rule (step +1, or +i², or +i·h2(k)) until you find the next empty slot.",
+      "summary": "Closed-hashing collision resolution probing alternative array slots via `h(k, i) = (h1(k) + f(i)) mod m` for i = 0, 1, 2, ...",
+      "keyPoints": [
+        "Linear Probing: `f(i) = i` -> `(h(k) + i) mod m`. Simple and cache-friendly, but suffers from PRIMARY CLUSTERING (long contiguous blocks of occupied slots grow together).",
+        "Quadratic Probing: `f(i) = i²` -> `(h(k) + i²) mod m`. Eliminates primary clustering, but has SECONDARY CLUSTERING (keys with same initial hash follow same probe sequence) and may fail to probe empty slots if load > 0.5 or m is non-prime.",
+        "Double Hashing: `f(i) = i * h2(k)` -> `(h1(k) + i * h2(k)) mod m` (where h2(k) != 0, e.g., `7 - (k % 7)`). Best distribution; eliminates both primary and secondary clustering.",
+        "Deletion in Open Addressing: MUST use Lazy Deletion (mark deleted slot as DELETED/tombstone, NOT EMPTY), otherwise searches for later keys stop early and falsely report 'not found'!"
+      ],
+      "table": {
+        "headers": ["Technique", "Formula", "Primary Clustering?", "Secondary Clustering?"],
+        "rows": [
+          ["Linear Probing", "(h(k) + i) mod m", "Yes (Severe)", "Yes"],
+          ["Quadratic Probing", "(h(k) + i²) mod m", "No", "Yes"],
+          ["Double Hashing", "(h1(k) + i·h2(k)) mod m", "No", "No"]
+        ]
+      },
+      "examTip": "In 15-mark hashing tables (May 2024 Q26, May 2023 Q26), ALWAYS write the index calculation line by line: e.g. `1989 mod 10 = 9 (occupied) -> (9 + 1^2) % 10 = 0 (occupied) -> (9 + 4) % 10 = 3 (occupied) -> (9 + 9) % 10 = 8 (free)`!"
+    }
+  ]
+}

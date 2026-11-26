@@ -1,0 +1,519 @@
+[
+  {
+    "id": "set-c",
+    "setName": "ENDGAME Mock Paper — Set C",
+    "subtitle": "Trees, Hashing & Linked Applications Drill",
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "partA": [
+      { "qNo": 1, "unit": 1, "source": "Dec 2023", "question": "Which assignment correctly points integer pointer `p` to array `a`?", "options": ["p = &a[0]", "p++", "p == &a[0]", "p == a[0]"], "answerIndex": 0, "answerExplanation": "`=` assigns the address of `a[0]` (`&a[0]` or `a`) into `p`. Notice `==` is comparison, not assignment." },
+      { "qNo": 2, "unit": 1, "source": "Jun 2025", "question": "Which statement about matrix multiplication is TRUE?", "options": ["Commutative", "Associative", "Distributive over addition", "Both B and C"], "answerIndex": 3, "answerExplanation": "Matrix multiplication obeys (AB)C = A(BC) (associative) and A(B+C) = AB + AC (distributive), but AB != BA (not commutative)." },
+      { "qNo": 3, "unit": 1, "source": "May 2023", "question": "In `struct student *s; s->c = \"HELLO\";` without allocating `s`, what happens?", "options": ["Prints HELLO", "Segmentation fault", "Prints nothing", "Compiler error"], "answerIndex": 1, "answerExplanation": "`s` is an uninitialized/garbage pointer; dereferencing it with `s->c` accesses invalid memory and triggers a Segmentation Fault." },
+      { "qNo": 4, "unit": 1, "source": "Nov 2024", "question": "On a 32-bit processor, sizeof(p) where `int *p = (int*)malloc(20);` prints:", "options": ["2", "4", "8", "20"], "answerIndex": 1, "answerExplanation": "`sizeof(p)` measures the size of the POINTER variable itself (4 bytes on 32-bit CPUs), NOT the 20 bytes allocated on the heap." },
+      { "qNo": 5, "unit": 2, "source": "Nov 2024", "question": "Which is a practical application of a Doubly Linked List?", "options": ["Browser forward/back history", "FIFO CPU queue", "Recursion call stack", "Postfix evaluation"], "answerIndex": 0, "answerExplanation": "Moving forward and backward across visited pages uses `next` and `prev` pointers in O(1)." },
+      { "qNo": 6, "unit": 2, "source": "Nov 2024", "question": "When adding a new node at the end of a singly linked list:", "options": ["Head points to new node", "Last node points to new node; new node points to NULL", "New node points to second node", "Last node points to head"], "answerIndex": 1, "answerExplanation": "Update the current tail's `next` to the new node and terminate `newNode->next = NULL`." },
+      { "qNo": 7, "unit": 2, "source": "Jun 2025", "question": "Disadvantage of inserting at index 0 in an array-based List ADT:", "options": ["Extra space", "Constant time", "Requires shifting all elements", "Cannot be done"], "answerIndex": 2, "answerExplanation": "All `n` existing elements must shift right by 1 slot, taking O(n) time." },
+      { "qNo": 8, "unit": 2, "source": "NEW", "question": "In a circular linked list of n nodes, deleting the first node modifies how many links?", "options": ["1", "2 (head and tail->next)", "n", "0"], "answerIndex": 1, "answerExplanation": "Both `head` (now `head->next`) and `tail->next` (now pointing to the new `head`) must update." },
+      { "qNo": 9, "unit": 3, "source": "Nov 2024", "question": "Allen, Brindha, Chitra, Divya, Elon are pushed on a stack. 4 are popped into a Queue. 2 are dequeued and pushed back on stack. Next pop from stack gives:", "options": ["Allen", "Brindha", "Chitra", "Divya"], "answerIndex": 3, "answerExplanation": "Stack `[Allen,Brindha,Chitra,Divya,Elon]` -> pop 4 into Queue `[Elon,Divya,Chitra,Brindha]`, Stack `[Allen]`. Dequeue 2 (`Elon`, `Divya`) and push onto stack -> Stack `[Allen,Elon,Divya]`. Next pop = `Divya`." },
+      { "qNo": 10, "unit": 3, "source": "Jun 2025", "question": "Circular queue of size `size` is FULL when:", "options": ["front == rear", "(rear + 1) % size == front", "front == size", "rear == size"], "answerIndex": 1, "answerExplanation": "When advancing `rear` one step modulo `size` meets `front`, the ring buffer is full." },
+      { "qNo": 11, "unit": 3, "source": "Dec 2023", "question": "Which operation displays the top element of a stack without removing it?", "options": ["Peek", "Push", "Pop", "Enqueue"], "answerIndex": 0, "answerExplanation": "`Peek` (or `Top`) reads `stack[top]` without decrementing `top`." },
+      { "qNo": 12, "unit": 3, "source": "Nov 2025", "question": "Prefix form of `A - B / (C * D ^ E)` is:", "options": ["-/^*ACBDE", "-ABCD*^DE", "-A/B*C^DE", "-A/BC*^DE"], "answerIndex": 2, "answerExplanation": "`D^E` -> `^DE`; `C * ^DE` -> `*C^DE`; `B / *C^DE` -> `/B*C^DE`; `A - ...` -> `-A/B*C^DE`." },
+      { "qNo": 13, "unit": 4, "source": "Jun 2025", "question": "Maximum height of a Red-Black tree with n nodes is bounded by:", "options": ["2 * log2(n + 1)", "2 * log2(n)", "log2(n + 1)", "n / 2"], "answerIndex": 0, "answerExplanation": "Black-height and no-two-reds properties guarantee `h <= 2 * log2(n + 1)`." },
+      { "qNo": 14, "unit": 4, "source": "Jul 2025", "question": "Level-order traversal of a tree uses:", "options": ["Preorder", "Inorder", "Depth-first search", "Breadth-first search"], "answerIndex": 3, "answerExplanation": "Level-order visits depth by depth using a Queue — identical to Breadth-First Search (BFS)." },
+      { "qNo": 15, "unit": 4, "source": "May 2024", "question": "Direct addressing means:", "options": ["Distinct array slot for every possible key", "Fewer slots than keys", "Hash chaining", "Same slot for all keys"], "answerIndex": 0, "answerExplanation": "Key `k` maps straight to `T[k]` with no collisions, requiring one slot per possible key." },
+      { "qNo": 16, "unit": 4, "source": "Jul 2023", "question": "A Full Binary Tree is one where:", "options": ["Every node has 0 or 2 children", "Every node has 2 children", "All leaves at same level", "Every node has 1 or 2 children"], "answerIndex": 0, "answerExplanation": "In a Full (Strict) Binary Tree, internal nodes have 2 children and leaves have 0 — never 1 child." },
+      { "qNo": 17, "unit": 5, "source": "Jun 2025", "question": "Which is TRUE about Topological Sorting?", "options": ["Graph must be cyclic", "Multiple valid orderings are possible", "Works on undirected graphs", "All edges reverse"], "answerIndex": 1, "answerExplanation": "Whenever two tasks both have indegree 0, either can go first — producing multiple valid topological orders." },
+      { "qNo": 18, "unit": 5, "source": "Nov 2024", "question": "In undirected BFS from r, if u is visited before v, then:", "options": ["d(r,u) < d(r,v)", "d(r,u) > d(r,v)", "d(r,u) <= d(r,v)", "d(r,u) == d(r,v)"], "answerIndex": 2, "answerExplanation": "BFS visits vertices in non-decreasing distance order, so `u` cannot be strictly farther than `v`: `d(r,u) <= d(r,v)`." },
+      { "qNo": 19, "unit": 5, "source": "Jul 2023", "question": "A graph where every vertex has equal degree is called:", "options": ["Multigraph", "Complete graph", "Simple graph", "Regular graph"], "answerIndex": 3, "answerExplanation": "A `k`-regular graph has degree `k` at every vertex." },
+      { "qNo": 20, "unit": 5, "source": "Jul 2025", "question": "Worst-case time of DFS on an n-vertex graph using an Adjacency Matrix is:", "options": ["O(n)", "O(n + m)", "O(n²)", "O(mn)"], "answerIndex": 2, "answerExplanation": "For each of the `n` vertices, checking neighbors scans a full row of `n` entries -> O(n²)." }
+    ],
+    "partB": [
+      {
+        "qNo": 21, "unit": 1, "marks": 8,
+        "a": {
+          "source": "Jun 2025",
+          "prompt": "Differentiate between primitive data types and C structures with code showing structure initialization, pointer access, and nested/self-referential pointers.",
+          "simpleIntuition": "Primitives store single atomic values (int/float/char); structs bundle mixed fields into one custom record.",
+          "answerSteps": [
+            "1. Comparison: Primitive (built-in, single value, fixed ops) vs Structure (user-defined composite, heterogeneous members).",
+            "2. Declaration & Initialization: `struct Student s = {101, \"Asha\", 9.0};` accessed via `s.id`.",
+            "3. Pointer Access: `struct Student *p = &s; p->gpa = 9.2;`.",
+            "4. Self-Referential Pointer: `struct Node { int data; struct Node *next; };` enables dynamic chains."
+          ]
+        },
+        "b": {
+          "source": "Jul 2023",
+          "prompt": "Write a C program using structures and dynamic memory to process student results (name, rollNo, Mark1, Mark2, Mark3 -> total & average).",
+          "simpleIntuition": "Allocate `n` Student structs dynamically with `calloc`, compute total/average inside a loop, print results, and `free()`.",
+          "answerSteps": [
+            "1. Define `struct Student { char name[40]; int roll, m1, m2, m3, total; float avg; };`.",
+            "2. Allocate `struct Student *s = calloc(n, sizeof(struct Student));`.",
+            "3. Loop `i=0..n-1`: read fields, set `s[i].total = s[i].m1 + s[i].m2 + s[i].m3; s[i].avg = s[i].total / 3.0f;`.",
+            "4. Print formatted table and `free(s)`. Time O(n), Space O(n)."
+          ]
+        }
+      },
+      {
+        "qNo": 22, "unit": 2, "marks": 8,
+        "a": {
+          "source": "Nov 2024",
+          "prompt": "Model a Goods Train (engine header + compartments linked in series) using a Linked List. Write functions to attach and detach compartments in between.",
+          "simpleIntuition": "The Engine is the `head` node; attaching a compartment splices a new node after position `pos`, and detaching bypasses and frees it.",
+          "answerSteps": [
+            "1. Struct: `struct Coach { int coachNo; struct Coach *next; };` with `head` representing the Engine.",
+            "2. Attach After Position `pos`: Walk `t` `pos-1` steps; set `nn->next = t->next; t->next = nn;` (O(n)).",
+            "3. Detach at Position `pos`: Walk `prev` & `curr`; relink `prev->next = curr->next; free(curr);` (O(n))."
+          ]
+        },
+        "b": {
+          "source": "May 2024",
+          "prompt": "Write an algorithm to insert an element into array A[1..n] at a given position; if occupied, shift with minimum moves (left or right).",
+          "simpleIntuition": "Look left and right from `pos` for the nearest empty gap — shift whichever side has fewer elements in the way!",
+          "answerSteps": [
+            "1. If `A[pos]` is empty, write `A[pos] = val` (0 shifts).",
+            "2. Otherwise find nearest empty index `L < pos` (leftDist = `pos - L`) and `R > pos` (rightDist = `R - pos`).",
+            "3. If `leftDist <= rightDist`, shift `A[L+1..pos]` left by 1 and write at `pos`; else shift `A[pos..R-1]` right by 1 and write at `pos`. Worst-case O(n)."
+          ]
+        }
+      },
+      {
+        "qNo": 23, "unit": 3, "marks": 8,
+        "a": {
+          "source": "Nov 2024",
+          "prompt": "Write pseudocode to convert `10 + ((7 - 5) + 10) / 2` to Postfix and evaluate it.",
+          "simpleIntuition": "Inner parentheses `(7 - 5)` evaluate first (`7 5 -`), then `+ 10`, then `/ 2`, then `10 +`.",
+          "answerSteps": [
+            "1. Postfix Conversion: `10 7 5 - 10 + 2 / +`.",
+            "2. Stack Evaluation:\n   • `7 5 -` -> `7 - 5 = 2`\n   • `2 10 +` -> `2 + 10 = 12`\n   • `12 2 /` -> `12 / 2 = 6`\n   • `10 6 +` -> `10 + 6 = 16`.",
+            "3. Final Value = `16`. Time O(n), Space O(n)."
+          ]
+        },
+        "b": {
+          "source": "Jul 2025",
+          "prompt": "Give C algorithms for PUSH and POP on a Stack using a Linked List with neat pointer diagrams.",
+          "simpleIntuition": "Keep `top` at the head of a singly linked list so both Push and Pop happen at `top` in O(1).",
+          "answerSteps": [
+            "1. Push(x): Allocate `nn`, set `nn->data = x; nn->next = top; top = nn;` (diagram: new node prepended before old top).",
+            "2. Pop(): If `top == NULL`, print Underflow. Else `t = top; val = t->data; top = top->next; free(t); return val;`.",
+            "3. Complexity: Time O(1) for Push/Pop, Space O(n)."
+          ]
+        }
+      },
+      {
+        "qNo": 24, "unit": 4, "marks": 8,
+        "a": {
+          "source": "Jun 2025",
+          "prompt": "Explain array vs linked binary tree memory representation with parent/child formulas and compare their pros and cons.",
+          "simpleIntuition": "Arrays pack complete trees cleanly via `2i` and `2i+1`, while pointers handle irregular/skewed trees without empty index gaps.",
+          "answerSteps": [
+            "1. Array Representation (1-indexed): Root at 1; `Parent(i) = i/2`, `Left(i) = 2i`, `Right(i) = 2i + 1`.",
+            "2. Linked Representation: `struct TNode { int data; struct TNode *left, *right; };`.",
+            "3. Comparison: Array has zero pointer overhead and O(1) parent/child math, but wastes O(2^n) space on skewed trees and has fixed size. Linked uses O(n) nodes dynamically at the cost of 2 pointers/node."
+          ]
+        },
+        "b": {
+          "source": "Jun 2026",
+          "prompt": "Explain how AVL rotations maintain balance in a database index and trace insertions causing both single and double rotations.",
+          "simpleIntuition": "Database indexes can't afford O(n) skewed chains, so AVL checks `|height(L) - height(R)| <= 1` and twists 2–3 pointers locally whenever violated.",
+          "answerSteps": [
+            "1. Explain Balance Factor `BF = h(L) - h(R)` and single rotations LL (RightRotate) / RR (LeftRotate).",
+            "2. Explain double rotations LR (`30, 10, 20`: LeftRotate(10) + RightRotate(30)) and RL (`10, 30, 20`: RightRotate(30) + LeftRotate(10)).",
+            "3. Guarantee: Height remains O(log n), keeping database lookups fast."
+          ]
+        }
+      },
+      {
+        "qNo": 25, "unit": 5, "marks": 8,
+        "a": {
+          "source": "Jul 2025",
+          "prompt": "Demonstrate Kahn's Topological Sorting on a 7-vertex DAG {A..G} and list two real-world applications.",
+          "simpleIntuition": "Repeatedly output any vertex with 0 incoming prerequisites (indegree 0) and erase its outgoing edges.",
+          "answerSteps": [
+            "1. Compute initial `indegree[]` for all 7 vertices; enqueue vertices with `indegree == 0`.",
+            "2. While queue non-empty: dequeue `u`, append to topological order, decrement `indegree[v]` for each outgoing edge `u -> v`, enqueue `v` if `indegree[v] == 0`.",
+            "3. Trace Jul 2025 Q25b (`A->B, B->C, B->E, C->F, E->F, G->D, D->E`): Indegrees 0 initially at `A, G` -> output e.g. `A, B, C, G, D, E, F`. Complexity: O(V + E).",
+            "4. Applications: Course prerequisite scheduling, software build dependency graphs."
+          ]
+        },
+        "b": {
+          "source": "Nov 2024",
+          "prompt": "Draw spanning trees for a 5-vertex weighted graph, identify the Minimum Spanning Tree, and write Prim's/Kruskal's pseudocode.",
+          "simpleIntuition": "A spanning tree connects all 5 vertices using 4 edges and no cycles; pick the one with lowest sum of weights.",
+          "answerSteps": [
+            "1. Draw 3 valid spanning trees (each with V - 1 = 4 edges and zero cycles) and compute their total edge sums.",
+            "2. Highlight the tree with minimum total weight as the MST (e.g. Nov 2024 Q25a: edges (1,3)=2, (3,2)=4, (2,5)=1, (5,4)=3 -> total = 10).",
+            "3. Write Kruskal's pseudocode (sort edges, Union-Find cycle check, pick V-1 edges) -> O(E log E)."
+          ]
+        }
+      }
+    ],
+    "partC": {
+      "marks": 15,
+      "q26": {
+        "source": "Jun 2026",
+        "prompt": "A university manages thousands of student records (ID, GPA) with frequent insert/delete/search. (a) Design dynamic self-referential struct, (b) Implement insert/delete/search, (c) Analyze Big-O/Omega/Theta, (d) Compare with arrays.",
+        "simpleIntuition": "Use a dynamic self-referential Linked List to handle fluctuating student counts cleanly, then compare O(1) insert vs O(n) search against contiguous arrays.",
+        "answerSteps": [
+          "1. (a) `struct Student { int id; float gpa; struct Student *next; };` allocated via `malloc`.",
+          "2. (b) Implement `insertHead` O(1), `searchById` O(n), and `deleteById` O(n) handling head/middle/not-found cases + `free`.",
+          "3. (c) Search/Delete: Best Ω(1) (at head), Worst O(n) (tail/absent), Average Θ(n). Space O(n).",
+          "4. (d) Array comparison table: Random access O(1) vs O(n), Front insert O(n) vs O(1), Fixed capacity vs Dynamic growth."
+        ]
+      },
+      "q27": {
+        "source": "Jun 2025",
+        "prompt": "Explain Open Addressing in hashing. Compare Linear Probing, Quadratic Probing, and Double Hashing in terms of collision handling, primary/secondary clustering, and lookup efficiency.",
+        "simpleIntuition": "All three methods keep colliding keys inside the array itself instead of linked lists, differing only in how big a jump `f(i)` they take on each collision.",
+        "answerSteps": [
+          "1. Open Addressing Concept: Keys reside in `T[0..m-1]`; probe sequence `h(k, i) = (h1(k) + f(i)) mod m`. Deletion requires tombstones (lazy deletion).",
+          "2. Linear Probing (`f(i) = i`): Cache-friendly, but suffers severe PRIMARY CLUSTERING (contiguous blocks grow and slow probes).",
+          "3. Quadratic Probing (`f(i) = i²`): Eliminates primary clustering, has SECONDARY CLUSTERING (same initial hash shares probe path), needs `alpha <= 0.5` and prime `m`.",
+          "4. Double Hashing (`f(i) = i · h2(k)`): Eliminates both primary and secondary clustering; closest to uniform random probing."
+        ]
+      }
+    }
+  },
+  {
+    "id": "set-d",
+    "setName": "ENDGAME Mock Paper — Set D",
+    "subtitle": "Scenario & Edge-Case Readiness Set",
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "partA": [
+      { "qNo": 1, "unit": 1, "source": "Jul 2025", "question": "Elements in an array are accessed:", "options": ["Randomly", "Sequentially", "Exponentially", "Logarithmically"], "answerIndex": 0, "answerExplanation": "Because arrays are contiguous, `Base + i * size` jumps directly to any index in O(1) (random access)." },
+      { "qNo": 2, "unit": 1, "source": "May 2024", "question": "How many times does `for(i=1; i<=50; i++) printf(\"hello\");` print hello?", "options": ["1", "50", "0", "49"], "answerIndex": 1, "answerExplanation": "`i` takes every integer from 1 to 50 inclusive -> 50 prints." },
+      { "qNo": 3, "unit": 1, "source": "Jul 2025", "question": "Which of the following is a linear data structure?", "options": ["Tree", "Graph", "Queue", "Binary Search Tree"], "answerIndex": 2, "answerExplanation": "Queue arranges items in a straight sequence; Tree, Graph, and BST are non-linear." },
+      { "qNo": 4, "unit": 1, "source": "NEW", "question": "Which asymptotic notation denotes a tight bound (both upper and lower)?", "options": ["Big-O", "Omega (Ω)", "Theta (Θ)", "Little-o"], "answerIndex": 2, "answerExplanation": "Theta Θ(g(n)) sandwiches `f(n)` between `c1·g(n)` and `c2·g(n)`." },
+      { "qNo": 5, "unit": 2, "source": "Jun 2025", "question": "How is a node inserted at the beginning of a Singly Linked List?", "options": ["Create node & update head pointer", "Shift all nodes right", "Swap first two nodes", "Append to tail"], "answerIndex": 0, "answerExplanation": "Allocate `nn`, point `nn->next = head`, and update `head = nn` in O(1)." },
+      { "qNo": 6, "unit": 2, "source": "May 2023", "question": "Which is NOT an application of a linked list?", "options": ["Separate chaining in hash tables", "Polynomial manipulation", "Random O(1) element access", "Dynamic stack/queue"], "answerIndex": 2, "answerExplanation": "Random O(1) indexing is an Array property; Linked Lists take O(n) to reach index k." },
+      { "qNo": 7, "unit": 2, "source": "Jul 2023", "question": "Which structure fits: 'Any node can be a starting point and we stop when the starting node is visited again'?", "options": ["Singly LL", "Array", "Circular LL", "Stack"], "answerIndex": 2, "answerExplanation": "In a Circular Linked List, traversing `next` from any node loops cleanly back to that starting node." },
+      { "qNo": 8, "unit": 2, "source": "NEW", "question": "In a 5×5 matrix with 20 zeros, what is the length of its Triplet representation (excluding header)?", "options": ["5 rows", "20 rows", "25 rows", "3 rows"], "answerIndex": 0, "answerExplanation": "Total cells = 25. Non-zero cells = 25 - 20 = 5, so 5 triplet rows are stored." },
+      { "qNo": 9, "unit": 3, "source": "Nov 2025", "question": "Popping from an empty stack causes:", "options": ["Compilation error", "Stack underflow", "Runtime syntax error", "Stack overflow"], "answerIndex": 1, "answerExplanation": "Attempting to pop when `top == -1` (or `top == NULL`) is Stack Underflow." },
+      { "qNo": 10, "unit": 3, "source": "Dec 2023", "question": "Trace stack pops for: PUSH(30), PUSH(40), POP, PUSH(30), PUSH(40), POP, POP, POP, PUSH(40), POP.", "options": ["40, 30, 40, 30, 40", "30, 40, 40, 30, 40", "40, 40, 30, 40, 30", "40, 40, 30, 30, 40"], "answerIndex": 3, "answerExplanation": "Push 30,40 -> POP(40) -> Push 30,40 (stack `[30,30,40]`) -> POP(40), POP(30), POP(30) -> Push 40 -> POP(40). Sequence: `40, 40, 30, 30, 40`." },
+      { "qNo": 11, "unit": 3, "source": "Jun 2025", "question": "Time complexity of push() in an array-based stack (when not full) is:", "options": ["O(1)", "O(n)", "O(log n)", "O(n log n)"], "answerIndex": 0, "answerExplanation": "Writing `stack[++top] = x` takes constant time O(1)." },
+      { "qNo": 12, "unit": 3, "source": "May 2023", "question": "Which data structure checks balanced parentheses in an expression?", "options": ["Stack", "Queue", "Tree", "Graph"], "answerIndex": 0, "answerExplanation": "LIFO stack pairs each closing bracket with the newest unclosed opener." },
+      { "qNo": 13, "unit": 4, "source": "Jun 2025", "question": "A Complete Binary Tree is defined as:", "options": ["All levels completely filled", "All levels full except possibly last, filled left-to-right", "At most 2 children with right-heavy fill", "Every node has 2 children"], "answerIndex": 1, "answerExplanation": "Every level is packed except possibly the bottom level, which fills left-to-right with no gaps." },
+      { "qNo": 14, "unit": 4, "source": "Nov 2024", "question": "What is the primary purpose of a hash table?", "options": ["Map keys to array indices/values in O(1) avg", "Sort numbers", "Implement recursion", "Balance binary trees"], "answerIndex": 0, "answerExplanation": "Hash tables map keys directly to bucket positions for O(1) average lookup/insert/delete." },
+      { "qNo": 15, "unit": 4, "source": "Jul 2023", "question": "Inserting 71, 65, 84, 69 into an empty BST places which key at the lowest level?", "options": ["65", "84", "69", "71"], "answerIndex": 2, "answerExplanation": "71 is root (level 1); 65 and 84 sit at level 2; 69 < 71 and 69 > 65 so 69 goes to `65->right` at level 3 (lowest)." },
+      { "qNo": 16, "unit": 4, "source": "Nov 2024", "question": "What happens when two distinct keys hash to the same bucket?", "options": ["Diffusion", "Replication", "Collision", "Underflow"], "answerIndex": 2, "answerExplanation": "When `h(k1) == h(k2)` for `k1 != k2`, that event is called a Collision." },
+      { "qNo": 17, "unit": 5, "source": "May 2024", "question": "Number of zeros in the adjacency matrix of a 4-vertex graph with 3 undirected edges (1-3, 3-4, 4-2):", "options": ["10", "6", "16", "0"], "answerIndex": 0, "answerExplanation": "4×4 matrix has 16 total cells. 3 undirected edges put two 1s each (6 ones). Zeros = `16 - 6 = 10`." },
+      { "qNo": 18, "unit": 5, "source": "Jul 2023", "question": "Which traversal uses a Queue?", "options": ["DFS", "BFS", "Inorder", "Postorder"], "answerIndex": 1, "answerExplanation": "BFS uses a Queue to visit vertices level-by-level." },
+      { "qNo": 19, "unit": 5, "source": "Jul 2025", "question": "Most efficient way to find shortest path from S in an unweighted, undirected connected graph:", "options": ["Dijkstra's", "Warshall's", "DFS from S", "BFS from S"], "answerIndex": 3, "answerExplanation": "BFS takes O(V + E) and beats Dijkstra's O((V+E) log V) when all edges have equal/unit weight." },
+      { "qNo": 20, "unit": 5, "source": "NEW", "question": "Why does Dijkstra's algorithm fail if a graph contains negative edge weights?", "options": ["Infinite loop always", "A finalized vertex may later get a shorter path via a negative edge", "Priority queue overflows", "Requires adjacency matrix"], "answerIndex": 1, "answerExplanation": "Dijkstra assumes once a vertex is popped as minimum, no future path can lower its distance — negative edges break that assumption." }
+    ],
+    "partB": [
+      {
+        "qNo": 21, "unit": 1, "marks": 8,
+        "a": {
+          "source": "May 2024",
+          "prompt": "Explain how arrays are created dynamically using malloc/calloc and show how realloc avoids fixed-size overflow with a C snippet.",
+          "simpleIntuition": "Dynamic arrays grow on the heap with `realloc` instead of crashing at a fixed compile-time size.",
+          "answerSteps": [
+            "1. Allocate dynamic array: `int *a = (int*)malloc(n * sizeof(int));` (or `calloc` for zeroed elements).",
+            "2. Explain why runtime sizing beats static `int a[MAX]` (no wasted slack, handles user-supplied `n`).",
+            "3. Show `realloc(a, 2 * n * sizeof(int))` preserving existing elements, plus `free(a); a = NULL;`."
+          ]
+        },
+        "b": {
+          "source": "NEW",
+          "prompt": "Compare Time-Space Trade-off with two concrete DSA examples (e.g., Hash Table vs Linear Scan, Doubly vs Singly Linked List).",
+          "simpleIntuition": "Spending a little extra RAM often buys massive speedups (and vice versa).",
+          "answerSteps": [
+            "1. Define Time-Space Trade-off: trading memory for speed or speed for compact memory.",
+            "2. Example 1 (Hash Table vs Array): Hash table allocates extra empty buckets (space) to achieve O(1) average lookup instead of O(n) scan.",
+            "3. Example 2 (DLL vs SLL): DLL spends 1 extra `prev` pointer per node to get O(1) deletion of known nodes and backward traversal."
+          ]
+        }
+      },
+      {
+        "qNo": 22, "unit": 2, "marks": 8,
+        "a": {
+          "source": "Nov 2025",
+          "prompt": "List advantages of Linked List over Array and design pseudocode for inserting at the beginning and deleting from the end of an SLL.",
+          "simpleIntuition": "Dynamic growth + O(1) front insertion beat arrays, though tail deletion in SLL still needs scanning to the second-last node.",
+          "answerSteps": [
+            "1. Advantages: Dynamic runtime size, no shifting on insert/delete, efficient memory utilization for fluctuating lists.",
+            "2. Insert at Beginning: `nn->next = head; head = nn;` (O(1)).",
+            "3. Delete from End: Handle `head == NULL` (empty) and `head->next == NULL` (1 node); else walk `prev` & `curr` until `curr->next == NULL`, set `prev->next = NULL; free(curr);` (O(n))."
+          ]
+        },
+        "b": {
+          "source": "Jul 2025",
+          "prompt": "Write an algorithm to add two polynomials represented using linked lists and trace with two 3-term polynomials.",
+          "simpleIntuition": "Walk two pointers down descending-exponent lists, adding equal exponents and copying unmatched terms.",
+          "answerSteps": [
+            "1. Define `struct Poly { int coeff, exp; struct Poly *next; };`.",
+            "2. Show two-pointer merge loop + trailing copy loops for unmatched terms.",
+            "3. Trace `(4x³ + 7x² + 9) + (15x³ + 2x² + 4) = 19x³ + 9x² + 13`. Time O(m + n)."
+          ]
+        }
+      },
+      {
+        "qNo": 23, "unit": 3, "marks": 8,
+        "a": {
+          "source": "Jun 2025",
+          "prompt": "What is a Circular Queue? Explain enqueue and dequeue with modulo formulas and diagram showing wrap-around.",
+          "simpleIntuition": "Wrapping `rear` back to 0 via `% SIZE` reuses empty front slots left behind by prior dequeues.",
+          "answerSteps": [
+            "1. Motivation: Fixes linear queue false overflow.",
+            "2. Formulas: Empty `front == -1`; Full `(rear + 1) % N == front`; Enqueue `rear = (rear + 1) % N`; Dequeue `front = (front + 1) % N` (reset to -1 when `front == rear`).",
+            "3. Wrap-around diagram showing `rear` at index 0 behind `front` at index 2. O(1) time."
+          ]
+        },
+        "b": {
+          "source": "Important Topics",
+          "prompt": "Explain Recursion and trace the Tower of Hanoi recursive algorithm for n=3 disks showing all moves and call stack.",
+          "simpleIntuition": "Move top 2 disks A->B, move disk 3 A->C, move top 2 disks B->C — producing 2³ - 1 = 7 exact moves.",
+          "answerSteps": [
+            "1. Explain recursion (base case + self-call using Call Stack).",
+            "2. Recursive routine `hanoi(n, A, B, C)`.",
+            "3. All 7 Moves for n=3: `1:A->C`, `2:A->B`, `1:C->B`, `3:A->C`, `1:B->A`, `2:B->C`, `1:A->C`. Time O(2^n), Space O(n)."
+          ]
+        }
+      },
+      {
+        "qNo": 24, "unit": 4, "marks": 8,
+        "a": {
+          "source": "Nov 2024",
+          "prompt": "Construct a BST for {15, 10, 8, 12, 28, 20, 47, 37, 64, 2}, then delete nodes 8, 28, and 64 step by step.",
+          "simpleIntuition": "Apply BST's 3 deletion rules: 64 is a leaf (0 children), 8 has 1 child (2), and 28 has 2 children (replace with Inorder Successor 37).",
+          "answerSteps": [
+            "1. Initial BST: Root 15 -> Left 10(8(2,-), 12), Right 28(20, 47(37, 64)).",
+            "2. Delete 8 (1-child case): `10->left` becomes `2`.",
+            "3. Delete 28 (2-child case): Inorder Successor of 28 is `37` (leftmost of 47). Replace 28 with `37` and remove leaf `37` from `47->left`.",
+            "4. Delete 64 (0-child leaf): Set `47->right = NULL` and free 64."
+          ]
+        },
+        "b": {
+          "source": "Jun 2025",
+          "prompt": "Explain Red-Black Tree properties and how they guarantee O(log n) height without strict AVL balance.",
+          "simpleIntuition": "Red-Black trees allow paths to differ by up to 2x in length (instead of AVL's strict ±1), trading slightly looser balance for faster insertions/deletions.",
+          "answerSteps": [
+            "1. Five RB Properties: (1) Every node is Red or Black, (2) Root is Black, (3) Every NULL leaf is Black, (4) Red node cannot have a Red child, (5) Every root-to-NULL path has equal Black-height.",
+            "2. Height Guarantee: Longest path (alternating B-R) <= 2 × shortest path (all B), bounding height `h <= 2 * log2(n + 1)` -> O(log n) search/insert/delete.",
+            "3. Practical advantage over AVL: At most 2 rotations on insert and 3 on delete."
+          ]
+        }
+      },
+      {
+        "qNo": 25, "unit": 5, "marks": 8,
+        "a": {
+          "source": "Jul 2025",
+          "prompt": "Trace Depth-First Search (DFS) on an undirected 6-vertex graph showing stack states and discovery order.",
+          "simpleIntuition": "Visit a vertex, push/recurse on its first unvisited neighbor, and only backtrack when all neighbors are visited.",
+          "answerSteps": [
+            "1. Write recursive/stack DFS algorithm with `visited[]` array.",
+            "2. Show step-by-step stack pushes, pops, and visited output on a 6-vertex graph (e.g., A-B-D-E-C-F).",
+            "3. Complexity: O(V + E) with Adjacency List, O(V²) with Matrix."
+          ]
+        },
+        "b": {
+          "source": "NEW",
+          "prompt": "Explain Prim's algorithm for MST and trace it on a 5-vertex weighted graph starting from vertex A.",
+          "simpleIntuition": "Grow one connected tree outward from A by repeatedly grabbing the cheapest edge touching an unvisited vertex.",
+          "answerSteps": [
+            "1. Initialize `visited = {A}`; pick cheapest edge from `visited` to `unvisited`.",
+            "2. Trace 4 selections (V - 1 edges for 5 vertices) avoiding any edge whose both endpoints are already visited.",
+            "3. Sum total MST cost. Complexity: O(E log V) with Min-Heap."
+          ]
+        }
+      }
+    ],
+    "partC": {
+      "marks": 15,
+      "q26": {
+        "source": "Jul 2023",
+        "prompt": "Simulate a mobile Call Log storing the 10 most recent callers (number, name). When an 11th call arrives, evict the least recent caller. Choose the right DS, write C/pseudocode, and trace an example.",
+        "simpleIntuition": "A fixed-capacity Circular Queue of size 10 naturally keeps the oldest call at `front` and newest at `rear`: when full, dequeue the oldest before enqueueing the 11th!",
+        "answerSteps": [
+          "1. Data Structure: Circular Queue of `MAX = 10` structs `{ char name[40]; char phone[15]; }` (or Bounded Deque).",
+          "2. `logCall(name, phone)`: If `(rear + 1) % 10 == front` (10 calls stored), automatically advance `front = (front + 1) % 10` to evict the least recent call, then `rear = (rear + 1) % 10` and store the new caller.",
+          "3. Trace calls C1..C10 -> full (`F=0, R=9`). Call C11 arrives -> C1 evicted (`F=1`), C11 stored at index 0 (`R=0`).",
+          "4. Complexity: O(1) time per incoming call, O(1) bounded space."
+        ]
+      },
+      "q27": {
+        "source": "Jun 2026",
+        "prompt": "A logistics company needs (a) shortest delivery routes, (b) minimum-cost road network, (c) hierarchical warehouse tree storage, and (d) fast inventory lookup with collision resolution. Recommend and justify exact DSA solutions for each.",
+        "simpleIntuition": "Match each real problem to its exact DSA tool: shortest path -> Dijkstra, minimum road network -> MST, ordered hierarchy -> AVL/BST, instant ID lookup -> Hash Table.",
+        "answerSteps": [
+          "1. (a) Shortest Delivery Paths: Dijkstra's Algorithm (with Min-Heap, O((V+E) log V)) computes shortest weighted routes from warehouse to destinations assuming non-negative distances.",
+          "2. (b) Minimum-Cost Road Connections: Kruskal's / Prim's MST connects all warehouses with V - 1 roads and zero cycles at minimum total construction cost.",
+          "3. (c) Warehouse Data Hierarchy: Balanced BST (AVL / Red-Black Tree) keeps ordered warehouse zones/items with guaranteed O(log n) search, insert, and delete.",
+          "4. (d) Fast Inventory Lookup: Hash Table (`h(k) = k mod m`) with Separate Chaining or Quadratic Probing gives O(1) average lookup and handles collisions cleanly without primary clustering."
+        ]
+      }
+    }
+  },
+  {
+    "id": "set-e",
+    "setName": "ENDGAME Mock Paper — Set E",
+    "subtitle": "Final Pre-Exam Speed & Accuracy Check",
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "partA": [
+      { "qNo": 1, "unit": 1, "source": "Nov 2024", "question": "Which defines operations while hiding implementation?", "options": ["ADT", "Array", "Pointer", "Macro"], "answerIndex": 0, "answerExplanation": "Abstract Data Type (ADT) exposes logical behavior/operations while hiding internal memory layout." },
+      { "qNo": 2, "unit": 1, "source": "May 2023", "question": "Which data structure is non-linear?", "options": ["Strings", "Lists", "Stacks", "Hierarchical (Trees)"], "answerIndex": 3, "answerExplanation": "Trees branch hierarchically (1-to-many), making them non-linear." },
+      { "qNo": 3, "unit": 1, "source": "NEW", "question": "Which Big-O order grows slowest?", "options": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"], "answerIndex": 2, "answerExplanation": "Growth order: `O(log n) < O(n) < O(n log n) < O(n²)`." },
+      { "qNo": 4, "unit": 1, "source": "NEW", "question": "What does realloc(ptr, newSize) preserve?", "options": ["Nothing", "Existing data up to min(old, new)", "Only last byte", "Stack address"], "answerIndex": 1, "answerExplanation": "`realloc()` copies existing bytes up to the smaller of the old and new sizes if it moves the block." },
+      { "qNo": 5, "unit": 2, "source": "Nov 2025", "question": "Time complexity to count nodes in a singly linked list of n nodes:", "options": ["O(1)", "O(n)", "O(log n)", "O(n²)"], "answerIndex": 1, "answerExplanation": "Without a stored size counter, you must walk all `n` nodes until `NULL` -> O(n)." },
+      { "qNo": 6, "unit": 2, "source": "May 2024", "question": "Which application uses a Circular Linked List?", "options": ["Round-Robin CPU time-sharing", "Undo stack", "Recursion", "Hash buckets"], "answerIndex": 0, "answerExplanation": "Round-Robin CPU scheduling cycles fairly around active processes in a ring." },
+      { "qNo": 7, "unit": 2, "source": "May 2023", "question": "Which is FALSE about a circular linked list?", "options": ["Every node has a successor", "Head insert is O(1) with tail", "Deleting last node with only head is O(n)", "Requires NULL at tail"], "answerIndex": 3, "answerExplanation": "A circular linked list NEVER stores NULL at the tail; its tail points back to `head`." },
+      { "qNo": 8, "unit": 2, "source": "NEW", "question": "In Josephus(n=5, k=2) starting at 1, who survives?", "options": ["1", "3", "5", "2"], "answerIndex": 1, "answerExplanation": "Circle `1,2,3,4,5`: eliminate 2 -> 4 -> 1 -> 5 -> Survivor = `3`." },
+      { "qNo": 9, "unit": 3, "source": "Jun 2025", "question": "Postfix of `(A + B) * (C + D)` is:", "options": ["AB+CD+*", "AB+C+D*", "AB+CD*+", "ABCD+*+"], "answerIndex": 0, "answerExplanation": "`(A+B)` -> `AB+`, `(C+D)` -> `CD+`, multiply -> `AB+CD+*`." },
+      { "qNo": 10, "unit": 3, "source": "Nov 2024", "question": "If A, B, C, D are enqueued and dequeued one by one, output order is:", "options": ["ABCD", "DCBA", "DCAB", "ABDC"], "answerIndex": 0, "answerExplanation": "Queue is FIFO (First-In, First-Out), preserving original arrival order `ABCD`." },
+      { "qNo": 11, "unit": 3, "source": "Nov 2025", "question": "Which data structure implements recursion internally?", "options": ["Queue", "Stack", "Array", "List"], "answerIndex": 1, "answerExplanation": "The CPU Call Stack pushes each recursive activation frame and pops it on return." },
+      { "qNo": 12, "unit": 3, "source": "NEW", "question": "In an array queue with front=0, rear=MAX-1, after 2 dequeues, linear queue still says full because:", "options": ["front == -1", "rear == MAX-1 (false overflow)", "rear < front", "front == rear"], "answerIndex": 1, "answerExplanation": "Linear queue checks `rear == MAX - 1` and cannot wrap `rear` around to freed indices 0 and 1." },
+      { "qNo": 13, "unit": 4, "source": "Jun 2025", "question": "Maximum nodes at level L of a binary tree (root at level 1):", "options": ["2^L", "2^(L-1)", "2^(L+1)", "L²"], "answerIndex": 1, "answerExplanation": "Level 1 = 1 (2^0), Level 2 = 2 (2^1), Level L = `2^(L - 1)`." },
+      { "qNo": 14, "unit": 4, "source": "Nov 2024", "question": "Maximum keys in a B-Tree of order 4 and height 3 (root height 0, 4 levels):", "options": ["255", "63", "127", "188"], "answerIndex": 0, "answerExplanation": "Order 4 has max 3 keys/node and 4 children/node -> `4^4 - 1 = 256 - 1 = 255` keys." },
+      { "qNo": 15, "unit": 4, "source": "Jul 2025", "question": "What does a hash function do?", "options": ["Computes bucket location from key", "Sorts keys", "Builds a tree", "Allocates heap"], "answerIndex": 0, "answerExplanation": "A hash function maps a key to an array index in `[0, tableSize - 1]`." },
+      { "qNo": 16, "unit": 4, "source": "NEW", "question": "In a binary tree, if Inorder is `B A C` and Preorder is `A B C`, Postorder is:", "options": ["B C A", "A B C", "C B A", "B A C"], "answerIndex": 0, "answerExplanation": "Preorder starts with root `A`; Inorder `B | A | C` puts B left and C right -> Postorder (L-R-Root) = `B C A`." },
+      { "qNo": 17, "unit": 5, "source": "Jul 2023", "question": "A graph with no cycles is called:", "options": ["Weighted graph", "Cyclic graph", "Acyclic graph", "Complete graph"], "answerIndex": 2, "answerExplanation": "A graph containing zero cycles is an Acyclic graph (e.g., Trees and DAGs)." },
+      { "qNo": 18, "unit": 5, "source": "Nov 2024", "question": "Which algorithm solves Minimum Spanning Tree?", "options": ["Dijkstra's", "Kruskal's", "Bellman-Ford", "Floyd-Warshall"], "answerIndex": 1, "answerExplanation": "Kruskal's (and Prim's) compute an MST; the other three compute shortest paths." },
+      { "qNo": 19, "unit": 5, "source": "NEW", "question": "Space complexity of an Adjacency Matrix for V vertices and E edges is:", "options": ["O(V)", "O(E)", "O(V + E)", "O(V²)"], "answerIndex": 3, "answerExplanation": "An Adjacency Matrix always allocates a `V × V` 2D grid regardless of edge count -> O(V²)." },
+      { "qNo": 20, "unit": 5, "source": "Nov 2025", "question": "Traveling Salesman Problem (approximation) / MST relation often relies on:", "options": ["Minimum Spanning Tree", "Topological Sort", "Binary Search", "Hashing"], "answerIndex": 0, "answerExplanation": "Classic metric-TSP 2-approximation constructs an MST first and walks its preorder tour." }
+    ],
+    "partB": [
+      {
+        "qNo": 21, "unit": 1, "marks": 8,
+        "a": {
+          "source": "NEW",
+          "prompt": "Explain the classification of Data Structures (Primitive vs Non-primitive, Linear vs Non-linear) and define Abstract Data Type (ADT) with List ADT operations.",
+          "simpleIntuition": "Classify data by whether items sit in a single line (linear) or branch (non-linear), and separate WHAT operations exist (ADT) from HOW they are coded.",
+          "answerSteps": [
+            "1. Hierarchy: Primitive (`int, char, float, double`) vs Non-Primitive -> Linear (`Array, Linked List, Stack, Queue`) & Non-Linear (`Tree, Graph`).",
+            "2. ADT Definition: Mathematical specification of data + operations hiding internal implementation.",
+            "3. List ADT Operations: `create()`, `insert(x, pos)`, `delete(pos)`, `search(x)`, `traverse()`, `isEmpty()`."
+          ]
+        },
+        "b": {
+          "source": "Jul 2025",
+          "prompt": "Write a C program using structure pointers and dynamic allocation to store and display n employee records (empId, name, salary).",
+          "simpleIntuition": "Allocate `n` Employee structs using `calloc`, access fields with `(ptr + i)->salary`, print, and `free(ptr)`.",
+          "answerSteps": [
+            "1. Define `struct Employee { int empId; char name[40]; float salary; };`.",
+            "2. Allocate `struct Employee *emp = (struct Employee*)calloc(n, sizeof(struct Employee));`.",
+            "3. Loop input/output using pointer syntax `(emp + i)->empId` and release memory with `free(emp)`. O(n) time & space."
+          ]
+        }
+      },
+      {
+        "qNo": 22, "unit": 2, "marks": 8,
+        "a": {
+          "source": "Jun 2025",
+          "prompt": "Define and compare Singly, Doubly, and Circular Linked Lists with diagrams and one real-world use case each.",
+          "simpleIntuition": "SLL links forward only; DLL links both ways; Circular LL wraps the tail back to head.",
+          "answerSteps": [
+            "1. SLL: `[data|next] -> NULL`; 1 pointer/node; forward-only; use case: separate chaining hash buckets.",
+            "2. DLL: `NULL <- [prev|data|next] <-> ... -> NULL`; 2 pointers/node; O(1) delete given ptr; use case: music playlist / browser history.",
+            "3. CLL: Tail `next == head`; no NULL; start anywhere; use case: Round-Robin CPU scheduling / Josephus."
+          ]
+        },
+        "b": {
+          "source": "NEW",
+          "prompt": "Write C routines to reverse a Singly Linked List iteratively and search for a key returning its position.",
+          "simpleIntuition": "Flip every node's `next` arrow backward using `prev`, `curr`, and `next` in one O(n) pass.",
+          "answerSteps": [
+            "1. Reverse: Start `prev = NULL, curr = head`. In loop: save `nxt = curr->next; curr->next = prev; prev = curr; curr = nxt;`. Finally `head = prev`.",
+            "2. Search: Initialize `pos = 1`; walk `curr` returning `pos` when `curr->data == key`, else `-1`.",
+            "3. Complexity: Time O(n), Space O(1)."
+          ]
+        }
+      },
+      {
+        "qNo": 23, "unit": 3, "marks": 8,
+        "a": {
+          "source": "Jul 2023",
+          "prompt": "Write C algorithms for Push and Pop on an Array-based Stack, clearly showing Overflow and Underflow checks.",
+          "simpleIntuition": "Guard Push with `top == MAX - 1` and Pop with `top == -1` so indices never step outside the array.",
+          "answerSteps": [
+            "1. `push(x)`: If `top == MAX - 1`, print Overflow; else `st[++top] = x`.",
+            "2. `pop()`: If `top == -1`, print Underflow; else `return st[top--]`.",
+            "3. Trace 3 pushes + 1 pop; Time O(1)."
+          ]
+        },
+        "b": {
+          "source": "Nov 2024",
+          "prompt": "Write pseudocode for Enqueue and Dequeue on a Linked Queue and trace 3 enqueues followed by 2 dequeues.",
+          "simpleIntuition": "Enqueue adds at `rear` (updating `front` too if queue was empty); Dequeue pops from `front` (resetting `rear = NULL` if last node leaves).",
+          "answerSteps": [
+            "1. Enqueue(x): Allocate `nn`; if `rear == NULL`, `front = rear = nn`; else `rear->next = nn; rear = nn`.",
+            "2. Dequeue(): If `front == NULL`, Underflow; else `t = front; front = front->next; if(!front) rear = NULL; free(t);`.",
+            "3. Trace Enq(10,20,30) -> `[10,20,30]`; Deq() -> 10, Deq() -> 20; remaining `[30]` (`front == rear`). O(1) per op."
+          ]
+        }
+      },
+      {
+        "qNo": 24, "unit": 4, "marks": 8,
+        "a": {
+          "source": "Jul 2025",
+          "prompt": "Construct a BST for {50, 30, 10, 90, 100, 40, 60, 20, 110, 5} and write recursive Inorder, Preorder, Postorder C functions.",
+          "simpleIntuition": "Insert left if smaller, right if larger; Inorder prints the exact sorted list `5, 10, 20, 30, 40, 50, 60, 90, 100, 110`.",
+          "answerSteps": [
+            "1. Tree: Root 50 -> Left 30(10(5,20), 40), Right 90(60, 100(-, 110)).",
+            "2. Write clean recursive `inorder`, `preorder`, `postorder` functions.",
+            "3. Output: Inorder `5,10,20,30,40,50,60,90,100,110`."
+          ]
+        },
+        "b": {
+          "source": "Jul 2023",
+          "prompt": "Explain why balancing is needed in BSTs and demonstrate all 4 AVL rotations (LL, RR, LR, RL) with examples.",
+          "simpleIntuition": "Sorted insertions degrade BST search to O(n); AVL rotations fix imbalance in O(1) to keep height O(log n).",
+          "answerSteps": [
+            "1. Explain skewed BST O(n) problem vs balanced AVL O(log n).",
+            "2. Draw & label LL (RightRotate on `30,20,10`), RR (LeftRotate on `10,20,30`), LR (Left+Right on `30,10,20`), RL (Right+Left on `10,30,20`)."
+          ]
+        }
+      },
+      {
+        "qNo": 25, "unit": 5, "marks": 8,
+        "a": {
+          "source": "Jun 2026",
+          "prompt": "A city wants to connect major junctions with minimum total road length. Suggest an algorithm (Prim's or Kruskal's), explain why it guarantees minimum cost, and analyze complexity.",
+          "simpleIntuition": "Build a Minimum Spanning Tree using V - 1 cheapest non-cycling roads.",
+          "answerSteps": [
+            "1. Recommend Kruskal's (or Prim's) MST algorithm.",
+            "2. Explain edge sorting + Union-Find cycle avoidance (or Prim's greedy cut extension).",
+            "3. Explain Cut Property guarantee + O(E log E) / O(E log V) scalability on large city graphs."
+          ]
+        },
+        "b": {
+          "source": "NEW",
+          "prompt": "Write the BFS algorithm using a Queue and trace it from vertex 0 on a 6-vertex graph.",
+          "simpleIntuition": "Mark start visited, enqueue it, then repeatedly dequeue `u` and enqueue all unvisited neighbors of `u`.",
+          "answerSteps": [
+            "1. Algorithm with `visited[]` and FIFO Queue.",
+            "2. Trace table showing `Popped | Queue | Visited Order` across all 6 vertices.",
+            "3. Complexity: O(V + E) (list) / O(V²) (matrix)."
+          ]
+        }
+      }
+    ],
+    "partC": {
+      "marks": 15,
+      "q26": {
+        "source": "Jun 2025",
+        "prompt": "Discuss Big-O, Omega (Ω), and Theta (Θ) notations with mathematical definitions, graphical curves, and code examples showing Best, Average, and Worst case complexities.",
+        "simpleIntuition": "Big-O caps worst-case runtime from above, Omega floors best-case from below, and Theta locks in the exact growth curve.",
+        "answerSteps": [
+          "1. Formal definitions + inequality conditions (`n >= n0`) for Big-O, Omega, Theta + sketch of upper/lower/tight bounding curves.",
+          "2. Linear Search Code Example: Best Ω(1) (found at index 0), Average Θ(n), Worst O(n) (missing or last index).",
+          "3. Binary Search Code Example: Best Ω(1) (middle match), Worst O(log n) (halving search space each step)."
+        ]
+      },
+      "q27": {
+        "source": "Nov 2024",
+        "prompt": "Construct two trees for {11, 22, 33, 44, 55, 66, 77, 88}: Tree 1 satisfying BST property only; Tree 2 satisfying both BST and AVL height-balance properties. Compare their heights and search cost.",
+        "simpleIntuition": "Sorted numbers turn a plain BST into a tall 7-edge chain, whereas an AVL tree rotates at each step to stay just 3 edges tall!",
+        "answerSteps": [
+          "1. Tree 1 (Plain BST): Right-skewed chain `11 -> 22 -> 33 -> 44 -> 55 -> 66 -> 77 -> 88`. Height = 7 edges; search for 88 takes 8 comparisons = O(n).",
+          "2. Tree 2 (AVL Balanced BST): Step-by-step RR rotations keep `|BF| <= 1`. Final AVL tree has Root `44` (Left `22(11,33)`, Right `66(55,77(-,88))`). Height = 3 edges.",
+          "3. Comparison: AVL cuts worst-case search from 8 comparisons to <= 4 comparisons (O(log n) vs O(n))."
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "title": "21CSC201J Night-Before Last-Minute Cheatsheet",
+  "subtitle": "All 5 Units • 4★ & 5★ Priorities • Formulas, Complexities & Code Skeletons",
+  "priorityPath": [
+    { "unit": 1, "topics": ["Asymptotic Notations (9/9)", "DMA: malloc/calloc/realloc/free (8/9)", "Self-Referential Structs (8/9)"] },
+    { "unit": 2, "topics": ["SLL & DLL Insert/Delete (9/9)", "Circular LL & Josephus (7/9)", "Polynomial Addition & Sparse Matrix (7/9)"] },
+    { "unit": 3, "topics": ["Stack Array/LL & Brackets (9/9)", "Circular Queue Modulo (9/9)", "Infix->Postfix Trace & Eval (8/9)"] },
+    { "unit": 4, "topics": ["Hashing: Chaining & Probing (9/9)", "AVL Rotations LL/RR/LR/RL (9/9)", "BST Insert/Delete & Traversals (8/9)"] },
+    { "unit": 5, "topics": ["Prim's & Kruskal's MST (8/9)", "BFS/DFS & Topological Sort (8/9)", "Dijkstra's Shortest Path Table (7/9)"] }
+  ],
+  "complexityTable": [
+    { "ds": "Array Access / Insert at Start", "time": "O(1) / O(n)", "space": "O(n)", "note": "Contiguous memory; shift needed on insert/delete" },
+    { "ds": "SLL Insert Front / Delete End", "time": "O(1) / O(n)", "space": "O(n)", "note": "1 pointer overhead per node" },
+    { "ds": "DLL Delete Given Node Ptr", "time": "O(1)", "space": "O(n)", "note": "2 pointers (prev, next); 4 links changed on middle insert" },
+    { "ds": "Stack & Queue Push/Pop/Enq/Deq", "time": "O(1)", "space": "O(n)", "note": "Circular queue full: (rear+1)%N == front" },
+    { "ds": "Tower of Hanoi (n disks)", "time": "O(2^n)", "space": "O(n)", "note": "Exact moves = 2^n - 1" },
+    { "ds": "BST Search / Insert / Delete", "time": "Avg O(log n) / Worst O(n)", "space": "O(h)", "note": "Inorder traversal gives sorted output" },
+    { "ds": "AVL Search / Insert / Delete", "time": "O(log n) worst-case", "space": "O(n)", "note": "Balance Factor in {-1, 0, +1}" },
+    { "ds": "Hashing (Average / Worst)", "time": "O(1) / O(n)", "space": "O(m)", "note": "Load factor alpha = n/m" },
+    { "ds": "BFS / DFS (Adj List vs Matrix)", "time": "O(V+E) vs O(V^2)", "space": "O(V)", "note": "BFS = Queue (shortest unweighted); DFS = Stack" },
+    { "ds": "Kruskal's / Prim's / Dijkstra's", "time": "O(E log V) with Heap", "space": "O(V+E)", "note": "Dijkstra requires weights >= 0" }
+  ],
+  "formulas": [
+    "Big-O: f(n) <= c·g(n) | Omega: f(n) >= c·g(n) | Theta: c1·g(n) <= f(n) <= c2·g(n)",
+    "Sparse Matrix threshold: zero elements > (m × n) / 2",
+    "Circular Queue next index: (idx + 1) % SIZE | Full: (rear + 1) % SIZE == front",
+    "Binary Tree level L max nodes = 2^(L-1) | Height h max nodes = 2^h - 1 (root level 1)",
+    "Red-Black Tree max height <= 2·log2(n + 1) | B-Tree order m max keys/node = m - 1",
+    "Hashing: Linear (h+i)%m | Quadratic (h+i^2)%m | Double (h1 + i·h2)%m",
+    "Complete undirected graph edges = n(n-1)/2 | Sum of degrees = 2|E|"
+  ],
+  "codeSnippets": [
+    { "title": "Self-Referential Node + Malloc", "code": "struct Node { int data; struct Node *next; };\nstruct Node *p = (struct Node*)malloc(sizeof(struct Node));" },
+    { "title": "AVL Balance & Rotations", "code": "BF = height(left) - height(right);\n// LL: RightRotate | RR: LeftRotate | LR: Left(child)+Right(root) | RL: Right(child)+Left(root)" },
+    { "title": "Dijkstra Relaxation", "code": "if (!visited[v] && dist[u] + w[u][v] < dist[v])\n    dist[v] = dist[u] + w[u][v];" }
+  ],
+  "mustKnowMcqLines": [
+    "malloc/calloc return type is void*; #include <stdlib.h>.",
+    "Implementing a stack requires 2 queues; recursion uses a Stack.",
+    "Insertion in middle of Doubly Linked List modifies 4 pointers.",
+    "Circular LL end detection: curr->next == head (no NULL pointer).",
+    "AVL insertion sequences (30,10,20) and (10,30,20) require double rotation.",
+    "Finding minimum in a Max-Heap takes Theta(n) time.",
+    "DFS back edge (u -> ancestor v) detects a cycle; Kahn's topological sort starts with indegree 0.",
+    "Kruskal's uses Disjoint Set (Union-Find); Dijkstra's uses Min-Heap Priority Queue."
+  ]
+}

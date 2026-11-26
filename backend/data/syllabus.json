@@ -1,0 +1,63 @@
+{
+  "courseCode": "21CSC201J",
+  "courseName": "Data Structures and Algorithms",
+  "institution": "SRM Institute of Science and Technology (Regulations 2021)",
+  "examPattern": {
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "sections": [
+      { "name": "Part A", "rule": "20 × 1 = 20 Marks (Answer ALL — 4 MCQs per Unit)" },
+      { "name": "Part B", "rule": "5 × 8 = 40 Marks (Answer ALL — 1 either/or pair per Unit)" },
+      { "name": "Part C", "rule": "1 × 15 = 15 Marks (Answer ANY 1 of 2 questions)" }
+    ]
+  },
+  "papersAnalyzed": [
+    "May 2023",
+    "Jul 2023",
+    "Dec 2023",
+    "May 2024",
+    "Nov 2024",
+    "Jun 2025",
+    "Jul 2025",
+    "Nov 2025",
+    "Jun 2026"
+  ],
+  "units": [
+    {
+      "id": 1,
+      "code": "Unit 1",
+      "title": "Introduction",
+      "hours": 15,
+      "syllabusText": "Programming in C - Primitive data types, Structures, Self-referential structures, Pointers and structures, Dynamic memory allocation, Matrix multiplication; Data Structure – Definition, Types, ADT, Operations; Mathematical notations – Big O, Omega and Theta, Complexity – Time, Space, Trade off."
+    },
+    {
+      "id": 2,
+      "code": "Unit 2",
+      "title": "List Structure",
+      "hours": 15,
+      "syllabusText": "Operations on List ADT – Create, Insert, Search, Delete, Display elements; Implementation of List ADT – Array, Cursor based and Linked; Types – Singly, Doubly, Circular; Applications – Sparse Matrix, Polynomial Arithmetic, Joseph Problem."
+    },
+    {
+      "id": 3,
+      "code": "Unit 3",
+      "title": "Stack and Queue",
+      "hours": 15,
+      "syllabusText": "Operations on Stack ADT – Create, Push, Pop, Top; Implementation of Stack ADT – Array and Linked; Applications – Infix to Postfix Conversion, Postfix Evaluation, Balancing symbols, Function Calls, Tower of Hanoi; Operations on Queue ADT – Create, Enqueue and Dequeue; Implementation of Queue ADT – Array and Linked; Types of Queue – Circular, Double ended and Priority Queue, Applications – Scheduling."
+    },
+    {
+      "id": 4,
+      "code": "Unit 4",
+      "title": "Trees and Hashing",
+      "hours": 15,
+      "syllabusText": "Introduction to Trees, Tree traversals, Complete Binary Tree and its height, Binary Search Trees, Need for Balance, Rotation, AVL trees, B Trees, Heaps, trees and array implementations and applications; Hash functions – Introduction, functions, Collision avoidance, Separate chaining, Open Addressing, Linear Probing, Quadratic probing."
+    },
+    {
+      "id": 5,
+      "code": "Unit 5",
+      "title": "Graph",
+      "hours": 15,
+      "syllabusText": "Introduction to Graph, Graph Traversal, Topological sorting, Minimum spanning tree – Prims Algorithm, Kruskal's Algorithm, Shortest Path Algorithm - Dijkstra's Algorithm."
+    }
+  ]
+}

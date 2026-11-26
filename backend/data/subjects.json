@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cla",
+    "semester": 1,
+    "code": "21MAB101T",
+    "shortName": "CLA",
+    "name": "Calculus and Linear Algebra",
+    "description": "Matrices, eigenvalues, multivariable calculus, differential equations, and series.",
+    "folderName": "Calculus and Linear Algebra",
+    "ready": false
+  },
+  {
+    "id": "pps",
+    "semester": 1,
+    "code": "21CSS101J",
+    "shortName": "PPS",
+    "name": "Programming for Problem Solving",
+    "description": "C fundamentals, loops, arrays, functions, pointers, and file handling.",
+    "folderName": "Programming for Problem Solving",
+    "ready": false
+  },
+  {
+    "id": "dsa",
+    "semester": 3,
+    "code": "21CSC201J",
+    "shortName": "DSA",
+    "name": "Data Structures and Algorithms",
+    "description": "C structures & complexity, linked lists, stacks & queues, trees & hashing, and graphs.",
+    "folderName": "Data Structures and Algorithm",
+    "ready": true
+  },
+  {
+    "id": "coa",
+    "semester": 3,
+    "code": "21CSS201T",
+    "shortName": "COA",
+    "name": "Computer Organization and Architecture",
+    "description": "ISA, ALU arithmetic, control unit design, pipelining, cache & memory hierarchy, and I/O.",
+    "folderName": "Computer Organization and Architecture",
+    "ready": false
+  },
+  {
+    "id": "dm",
+    "semester": 3,
+    "code": "21MAB204T",
+    "shortName": "Discrete Maths",
+    "name": "Discrete Mathematics",
+    "description": "Propositional logic, relations, recurrence relations, algebraic structures, and graph theory.",
+    "folderName": "Discrete Mathematics",
+    "ready": false
+  },
+  {
+    "id": "nma",
+    "semester": 3,
+    "code": "21MAB206T",
+    "shortName": "NMA",
+    "name": "Numerical Methods and Analysis",
+    "description": "Root finding, Gauss elimination/Seidel, interpolation, numerical differentiation & ODEs.",
+    "folderName": "Numerical Methods and Analysis",
+    "ready": false
+  },
+  {
+    "id": "tbvp",
+    "semester": 3,
+    "code": "21MAB201T",
+    "shortName": "TBVP",
+    "name": "Transforms and Boundary Value Problems",
+    "description": "PDEs, Fourier series, Fourier transforms, Z-transforms, and boundary value solutions.",
+    "folderName": "Transforms and Boundary Value Problems",
+    "ready": false
+  },
+  {
+    "id": "os",
+    "semester": 4,
+    "code": "21CSC202J",
+    "shortName": "OS",
+    "name": "Operating Systems",
+    "description": "Processes & threads, CPU scheduling, synchronization, deadlocks, paging & virtual memory.",
+    "folderName": "Operating Systems",
+    "ready": false
+  },
+  {
+    "id": "daa",
+    "semester": 4,
+    "code": "21CSC204J",
+    "shortName": "DAA",
+    "name": "Design and Analysis of Algorithms",
+    "description": "Divide & conquer, greedy, dynamic programming, backtracking, branch & bound, NP-completeness.",
+    "folderName": "Design and Analysis of Algorithms",
+    "ready": false
+  },
+  {
+    "id": "dbms",
+    "semester": 4,
+    "code": "21CSC205P",
+    "shortName": "DBMS",
+    "name": "Database Management Systems",
+    "description": "ER modeling, relational algebra, SQL, normalization, transactions, and indexing.",
+    "folderName": "Database Management Systems",
+    "ready": false
+  },
+  {
+    "id": "fla",
+    "semester": 5,
+    "code": "21CSC301T",
+    "shortName": "FLA",
+    "name": "Formal Languages and Automata",
+    "description": "DFA/NFA, regular expressions, CFGs, pushdown automata, and Turing machines.",
+    "folderName": "Formal Languages and Automata",
+    "ready": false
+  },
+  {
+    "id": "cn",
+    "semester": 5,
+    "code": "21CSC302J",
+    "shortName": "CN",
+    "name": "Computer Networks",
+    "description": "OSI/TCP-IP layers, framing & MAC, IP routing, TCP congestion control, and application protocols.",
+    "folderName": "Computer Networks",
+    "ready": false
+  },
+  {
+    "id": "sepm",
+    "semester": 5,
+    "code": "21CSC303J",
+    "shortName": "SEPM",
+    "name": "Software Engineering and Project Management",
+    "description": "SDLC, Agile, UML modeling, testing strategies, risk & project estimation.",
+    "folderName": "Software Engineering",
+    "ready": false
+  },
+  {
+    "id": "cd",
+    "semester": 7,
+    "code": "21CSC304J",
+    "shortName": "CD",
+    "name": "Compiler Design",
+    "description": "Lexical analysis, LL/LR parsing, syntax-directed translation, and code optimization.",
+    "folderName": "Compiler Design",
+    "ready": false
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "unit": 5,
+  "title": "Graphs",
+  "subtitle": "Graphs model networks of any kind: roads, friends, computer networks, task dependencies. This unit covers how to store a graph, visit every vertex (BFS, DFS), order tasks (topological sort), connect everything cheaply (Prim, Kruskal) and find shortest routes (Dijkstra).",
+  "paperFrequencyNote": "Prim's/Kruskal's MST and BFS/DFS/Topological Sort appeared in 8 of 9 papers; Dijkstra's in 7 of 9.",
+  "sections": [
+    {
+      "id": "u5-intro",
+      "topicId": "u5-representations",
+      "heading": "Introduction to Graphs",
+      "simpleIntuition": "A Tree has one strict top-down parent rule and zero loops. A Graph removes those restrictions: any node (vertex) can connect to any other node via edges — one-way (directed) or two-way (undirected), with or without costs (weights).",
+      "summary": "Non-linear structure G = (V, E) modeling arbitrary pairwise connections between vertices V via edges E.",
+      "keyPoints": [
+        "Undirected vs Directed (Digraph): Undirected edge (u, v) is symmetric; Directed edge u -> v has source u and destination v.",
+        "Weighted vs Unweighted: Weighted edges carry cost/distance/time.",
+        "Degree: Number of edges incident to vertex v. For directed graphs: Indegree = incoming edges, Outdegree = outgoing edges.",
+        "Handshaking Lemma (Nov 2024 Q17): Sum of degrees of all vertices = 2|E| (always even), and number of odd-degree vertices is always even.",
+        "Graph types: Complete graph has n(n - 1)/2 undirected edges; Regular graph has equal degree at all vertices; Acyclic graph has no cycles; Connected graph has a path between every pair."
+      ],
+      "examTip": "Pendant vertex = degree 1; Isolated vertex = degree 0."
+    },
+    {
+      "id": "u5-representations",
+      "topicId": "u5-representations",
+      "heading": "Graph Representations",
+      "simpleIntuition": "To store a graph in C, you either draw a V×V grid marking 1 (or edge weight) wherever two vertices connect (Adjacency Matrix), OR give each vertex a small Linked List of ONLY its actual neighbors (Adjacency List).",
+      "summary": "Memory representations of graphs via V×V Adjacency Matrix vs O(V + E) Adjacency List.",
+      "table": {
+        "headers": ["Metric", "Adjacency Matrix", "Adjacency List"],
+        "rows": [
+          ["Space Complexity", "O(V²)", "O(V + E)"],
+          ["Check if edge (u,v) exists", "O(1)", "O(deg(u))"],
+          ["Find all neighbors of u", "O(V)", "O(deg(u))"],
+          ["BFS / DFS Total Time", "O(V²)", "O(V + E)"],
+          ["Best For", "Dense graphs (many edges)", "Sparse graphs (few edges)"]
+        ]
+      },
+      "keyPoints": [
+        "In a directed graph's Adjacency Matrix: Row sum of row i = Outdegree(i); Column sum of col j = Indegree(j) (Jul 2025 Q17).",
+        "Number of zeros in an unweighted V×V matrix = V² - (number of 1s). For an undirected graph with E edges: V² - 2E zeros (May 2024 Q17: 4 vertices, 3 edges -> 16 - 6 = 10 zeros)."
+      ],
+      "codeTitle": "Adjacency List Node Structure (C)",
+      "code": "struct AdjNode {\n    int dest;\n    int weight;\n    struct AdjNode *next;\n};\nstruct AdjNode *adj[MAX_V]; // Array of V list heads",
+      "examTip": "When drawing both representations for a 4–6 vertex graph (May 2023 Q25a, Nov 2025 Q25a), draw the clean V×V table AND the array of linked lists with NULL terminators."
+    },
+    {
+      "id": "u5-bfs-dfs",
+      "topicId": "u5-traversals-topo",
+      "heading": "Graph Traversal: BFS and DFS",
+      "simpleIntuition": "BFS explores ripples outward ring-by-ring using a Queue (great for finding fewest-hop shortest paths in unweighted graphs). DFS dives all the way down one path using a Stack/Recursion before backtracking (great for cycle detection and topological sorting).",
+      "summary": "Systematic graph exploration algorithms visiting every reachable vertex in O(V + E) (list) or O(V²) (matrix).",
+      "table": {
+        "headers": ["Feature", "Breadth-First Search (BFS)", "Depth-First Search (DFS)"],
+        "rows": [
+          ["Data Structure", "Queue (FIFO)", "Stack / Recursion (LIFO)"],
+          ["Exploration Order", "Level by level (distance order)", "Deepest branch first, then backtrack"],
+          ["Shortest Path?", "Yes — unweighted shortest path!", "No"],
+          ["Key Applications", "Social network degrees, shortest unweighted hops, bipartite check", "Cycle detection (Back Edge), connected components, maze solving"]
+        ]
+      },
+      "keyPoints": [
+        "DFS Edge Classification in Directed Graphs (Jun 2026 Q19): Tree edge (to unvisited child), Back edge (u -> ancestor v: proves cycle!), Forward edge (u -> descendant v), Cross edge (other).",
+        "BFS Distance Property (Nov 2024 Q18): In unweighted BFS from r, if u is visited before v, then d(r, u) <= d(r, v)."
+      ],
+      "codeTitle": "BFS Using Queue (C)",
+      "code": "void bfs(int start, int n) {\n    int visited[MAX] = {0}, q[MAX], f = 0, r = 0;\n    visited[start] = 1;\n    q[r++] = start;\n    while (f < r) {\n        int u = q[f++];\n        printf(\"%d \", u);\n        for (int v = 0; v < n; v++) {\n            if (adj[u][v] && !visited[v]) {\n                visited[v] = 1;\n                q[r++] = v;\n            }\n        }\n    }\n}",
+      "examTip": "In BFS/DFS trace questions, always write the `Visited` array and `Queue` / `Stack` contents at each step!"
+    },
+    {
+      "id": "u5-topo",
+      "topicId": "u5-traversals-topo",
+      "heading": "Topological Sorting",
+      "simpleIntuition": "Suppose Course B requires Course A, and Course C requires B. Topological sorting prints a linear order of tasks so EVERY prerequisite appears BEFORE the task that depends on it. It only works if there are no circular dependencies (DAG).",
+      "summary": "Linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge u -> v, u appears before v.",
+      "keyPoints": [
+        "Precondition: Graph MUST be a DAG (Directed Acyclic Graph); fails if any cycle exists.",
+        "Kahn's Algorithm (Indegree-0 Queue): (1) Compute indegree of every vertex. (2) Enqueue all vertices with indegree == 0 (Nov 2025 Q19). (3) Pop u, append to result, decrement indegree[v] for every outgoing edge u -> v; if indegree[v] hits 0, enqueue v.",
+        "Multiple valid topological orderings can exist when multiple vertices have indegree 0 simultaneously (Jun 2025 Q18).",
+        "Complexity: O(V + E) with adjacency list. Applications: Course scheduling, build systems (Makefile), task dependency resolution."
+      ],
+      "examTip": "Show the indegree[] array update table at each step in Jul 2025 Q25b / Jun 2025 Q25b!"
+    },
+    {
+      "id": "u5-mst",
+      "topicId": "u5-mst",
+      "heading": "Minimum Spanning Tree (MST)",
+      "simpleIntuition": "You want to connect N cities with fiber cables so EVERY city can reach every other city, using the SMALLEST total cable cost and zero redundant loops. Any cycle wastes money because removing an edge in the cycle keeps everything connected for less!",
+      "summary": "A subgraph of a connected undirected weighted graph that spans all V vertices with exactly (V - 1) edges, no cycles, and minimum total edge weight.",
+      "keyPoints": [
+        "Every spanning tree on V vertices has exactly V - 1 edges.",
+        "Removing any edge disconnects it; adding any edge creates exactly one cycle.",
+        "If all edge weights are distinct, the MST is unique; otherwise multiple MSTs can share the same minimum total cost.",
+        "Two greedy algorithms find an MST: Prim's Algorithm (vertex-growing) and Kruskal's Algorithm (edge-sorting)."
+      ],
+      "examTip": "Don't confuse MST with Dijkstra's! MST minimizes TOTAL network cable cost across all nodes; Dijkstra's minimizes shortest path distance from ONE source."
+    },
+    {
+      "id": "u5-prims",
+      "topicId": "u5-mst",
+      "heading": "Prim's Algorithm",
+      "simpleIntuition": "Start from one city and keep expanding a single connected tree: at every step, pick the cheapest edge that connects a city ALREADY in your tree to a city NOT YET in your tree.",
+      "summary": "Greedy MST algorithm growing one tree outward from a starting vertex using a Min-Priority Queue.",
+      "keyPoints": [
+        "Steps: (1) Pick arbitrary start vertex `s`, set key[s] = 0 and all others = INF. (2) Repeatedly extract unvisited vertex `u` with minimum key[u]. (3) Mark `u` in MST and update neighbor `v`'s key[v] = min(key[v], w(u,v)) if `v` is not yet in MST.",
+        "Data structure: Priority Queue (Min-Heap) gives O(E log V); simple array scan gives O(V²).",
+        "Best suited for dense graphs (when using matrix/array) or growing from a known root."
+      ],
+      "examTip": "In Prim's traces, list `Step | Edge Added (u, v) | Weight | MST Vertices` and finish by summing all V - 1 edge weights."
+    },
+    {
+      "id": "u5-kruskals",
+      "topicId": "u5-mst",
+      "heading": "Kruskal's Algorithm",
+      "simpleIntuition": "Line up ALL edges in the entire graph from cheapest to most expensive. Go down the list and grab each edge — UNLESS adding it closes a loop (checked instantly with Union-Find). Stop once you have V - 1 edges!",
+      "summary": "Edge-centric greedy MST algorithm sorting edges by weight and merging components using Disjoint Set (Union-Find).",
+      "keyPoints": [
+        "Steps: (1) Sort all E edges in non-decreasing order of weight. (2) Initialize each vertex in its own disjoint set. (3) For each edge (u, v): if `find(u) != find(v)`, include edge in MST and `union(u, v)`; else skip (would form a cycle). (4) Stop when V - 1 edges are added.",
+        "Data structure (Jun 2025 Q19): Disjoint Set (Union-Find with path compression).",
+        "Complexity: O(E log E) (dominated by sorting edges)."
+      ],
+      "table": {
+        "headers": ["Comparison", "Prim's Algorithm", "Kruskal's Algorithm"],
+        "rows": [
+          ["Approach", "Vertex-by-vertex (always a single tree)", "Edge-by-edge (forest merging into 1 tree)"],
+          ["Data Structure", "Min-Heap Priority Queue", "Disjoint Set (Union-Find)"],
+          ["Time Complexity", "O(E log V) / O(V²)", "O(E log E)"],
+          ["Best For", "Dense graphs", "Sparse graphs"]
+        ]
+      },
+      "examTip": "Always write the sorted edge table with columns `Edge | Weight | Status (Accepted / Rejected - Cycle)` — examiners love clean cycle-rejection reasons!"
+    },
+    {
+      "id": "u5-dijkstra",
+      "topicId": "u5-dijkstra",
+      "heading": "Shortest Path: Dijkstra's Algorithm",
+      "simpleIntuition": "How does Google Maps find the fastest driving route from your house (Source) to every destination? It keeps a running scoreboard `dist[]` of the best known distance to each city, locks in the closest unvisited city, and checks if routing through it makes any neighbor faster (relaxation).",
+      "summary": "Greedy Single-Source Shortest Path algorithm for weighted graphs with NON-NEGATIVE edge weights.",
+      "keyPoints": [
+        "Initialization: `dist[source] = 0`, all other `dist[v] = INF`, `visited[] = false`.",
+        "Relaxation Rule: When locking in unvisited vertex `u` with smallest `dist[u]`, for every neighbor `v`, if `dist[u] + w(u, v) < dist[v]`, update `dist[v] = dist[u] + w(u, v)`.",
+        "Data Structure: Priority Queue (Min-Heap) gives O((V + E) log V); array scan gives O(V²).",
+        "Limitation: Fails when negative edge weights exist (use Bellman-Ford instead). For dynamic traffic changes (Jun 2026 Q25b), re-run from source or update affected priority queue nodes."
+      ],
+      "codeTitle": "Dijkstra's Core Relaxation Loop (C)",
+      "code": "for (int count = 0; count < n; count++) {\n    int u = pickMinUnvisited(dist, visited, n);\n    if (u == -1) break;\n    visited[u] = 1;\n    for (int v = 0; v < n; v++) {\n        if (!visited[v] && graph[u][v] > 0 && dist[u] != INF\n            && dist[u] + graph[u][v] < dist[v]) {\n            dist[v] = dist[u] + graph[u][v];\n        }\n    }\n}",
+      "examTip": "In 8/12/15-mark Dijkstra problems (Nov 2025 Q27, May 2024 Q27), ALWAYS draw the full iteration table (`Step | Picked u | dist[0..n-1]`) AND write out each vertex's final shortest path and total cost!"
+    }
+  ]
+}
