@@ -1,0 +1,154 @@
+{
+  "unit": 5,
+  "title": "Protection and Security",
+  "subtitle": "Complete Unit 5 coverage (Parts 16–17): Goals & Principles of Protection (Least Privilege, Policy vs Mechanism), Protection Rings & Domains, Access Matrix (Global Table, ACL, Capability List, Lock-Key) & Revocation, RBAC, MAC, Hydra/CAP, Language-Based Protection, CIAAN Security Properties, Program & Network Threats, Cryptography (AES/RSA/DSA/Hashing), User Authentication, IDS, Firewalls & DoD Security Classifications.",
+  "paperFrequencyNote": "Guaranteed 4 MCQs (4×1=4M) + 1 Either/Or 8M pair in every 21CSC202J paper: Access Matrix / ACL / Capability systems, Principle of Least Privilege, Program Threats, Cryptography (RSA/Digital Signatures), and Firewalls appear in 10/10 papers.",
+  "sections": [
+    {
+      "id": "u5-protection-goals-rings",
+      "topicId": "u5-protection-access-matrix",
+      "heading": "Goals & Principles of Protection, Least Privilege & Protection Rings",
+      "simpleIntuition": "Even inside a single computer with honest users, a buggy app shouldn't be allowed to wipe OS files. Protection enforces strict hardware-enforced boundaries — giving every program only the minimum keys needed right now (Principle of Least Privilege).",
+      "summary": "Protection vs Security, Principle of Least Privilege, Need-to-Know, Separation of Policy vs Mechanism, Defense in Depth, and Hardware/MULTICS Protection Rings.",
+      "keyPoints": [
+        "Goals of Protection (`May 2025 Q19` & `Q25a`): Ensure every system object (CPU, memory, files, semaphores, printers) is accessed **only according to policies** and **only by authorized processes**, limiting accidental bugs as well as intentional misuse.",
+        "Principle of Least Privilege (`May 2025 Q20`, `Nov 2024 Q18`): Programs, users, and even the OS must be granted **just enough privileges** to complete their required task (limits blast radius if compromised). Derived concepts: **Need-to-Know Principle** and **Compartmentalization**.",
+        "Separate Mechanism from Policy: **Mechanism** determines *how* something is done (enforced by OS hardware/matrix rules); **Policy** determines *what* will be done (who may access what — configurable by admins/users).",
+        "Granularity & Audit Trail: Coarse-grained (`root` vs normal user) is simple; fine-grained (file ACLs, RBAC, POSIX capabilities) isolates damage cleanly. Audit trails record protection events.",
+        "Protection Rings: Hierarchical hardware privilege rings separating kernel (`Ring 0`) from user apps (`Ring 3`), switched safely via hardware **gates** (`syscall` / traps / interrupts; ARM **TrustZone SMC** for crypto isolation). In **MULTICS** rings: if $j < i$, then $D_i \\subseteq D_j$ (inner rings possess a superset of outer-ring privileges)."
+      ],
+      "examTip": "Guaranteed MCQs: May 2025 Q19 ('Primary goal of protection' = Ensure system resources are used only according to policies) and May 2025 Q20 / Nov 2024 Q18 ('Principle of Least Privilege' = give users/programs just enough privileges to perform their task)."
+    },
+    {
+      "id": "u5-domains-access-matrix",
+      "topicId": "u5-protection-access-matrix",
+      "heading": "Domain of Protection, UNIX setuid & the Access Matrix Model",
+      "simpleIntuition": "Picture a spreadsheet where each Row is a security role/domain and each Column is a file or printer. Before letting a program read File F1, the OS simply checks cell (Row, Col) — and special 'switch' permissions let a domain step into a different row temporarily.",
+      "summary": "Protection domain pairs `<object, rights-set>`, UNIX setuid/su/sudo & Android UIDs, Access Matrix rows/columns, and dynamic domain/right changes.",
+      "keyPoints": [
+        "Domain Structure: A process executes inside a **Protection Domain** — a set of access rights where each right is an ordered pair `<object-name, rights-set>` (e.g., `<F1, {read, write}>`). Associations can be static or dynamic.",
+        "Domain Implementation — UNIX & Android: In UNIX, Domain = `User-ID (UID)`; executing a file with its **`setuid` bit ON** temporarily elevates effective UID to the file's owner (e.g., `passwd` changing `/etc/shadow`), then resets upon completion (`su`/`sudo` also switch domains). Android assigns each installed app its own isolated UNIX UID/GID.",
+        "Access Matrix Model (`Nov 2025 Q17`, `Dec 2023 Q17`, `Nov 2024 Q19`): Abstract security state model where **Rows = Domains ($D_i$)** and **Columns = Objects ($O_j$)**; entry `Access(i, j)` defines all operations domain $D_i$ can invoke on object $O_j$.",
+        "Dynamic Rights (`copy *`, `owner`, `control`, `switch`): Including domains themselves as columns enables controlled **`switch`** rights; **Copy flag (`*`)** allows copying a right down a column; **Owner right** permits adding/deleting any right in that object's column; **Control right** allows modifying another domain's row."
+      ],
+      "table": {
+        "headers": ["Term", "Location in Matrix", "Special Dynamic Right", "Meaning"],
+        "rows": [
+          ["Access(k, l)", "Row k, Column l", "read / write / execute", "Operations Domain k can invoke on Object l"],
+          ["Copy Right (*)", "Cell e.g. read*", "Propagates across rows", "D_i can copy 'read' into another domain row for same object"],
+          ["Owner Right", "Cell in column O_j", "Modifies same column", "Domain can grant or revoke any right on object O_j"],
+          ["Control Right", "Cell on Domain O_j", "Modifies target row", "Domain D_i can modify permissions inside Domain D_j's row"]
+        ]
+      },
+      "examTip": "Repeated Verbatim MCQs: Nov 2025 Q17 (`Access(k, l)` contains operations Domain `k` can invoke on Object `l`) and Dec 2023 Q17 (Rows = Domains, Columns = Objects). Jul 2025 Set A Q19 asks what Access Matrix contains: objects, domains, and access rights!"
+    },
+    {
+      "id": "u5-matrix-impl-revocation",
+      "topicId": "u5-protection-access-matrix",
+      "heading": "Access Matrix Implementations (Global Table, ACL, Capability, Lock–Key) & Revocation",
+      "simpleIntuition": "Since most cells in a giant Access Matrix are empty, real OSes don't store the full grid: they either attach guest lists to each file (ACLs — column slices), hand unforgeable ticket stubs to each user (Capability Lists — row slices), or require matching bit keys to file locks.",
+      "summary": "Space/time trade-offs of the 4 Access Matrix implementations, hybrid ACL+Capability caching, and immediate/selective revocation schemes.",
+      "keyPoints": [
+        "1. Global Table: Stores ordered triples `<domain, object, rights-set>`. Simple, but huge (often exceeds RAM) and cannot easily group default public rights.",
+        "2. Access Lists for Objects (**ACLs** — Column View, `Jul 2025 Set A Q25b`): Stores only non-empty `<domain, rights-set>` entries per object (+ optional default rights). Fast to revoke per object (`delete entry`), slower to list all capabilities of one domain.",
+        "3. Capability Lists for Domains (Row View): Each domain holds an OS-protected list of `<object, operations>` pairs (**Capabilities** — like hardware-tagged or kernel-protected pointers). Possession alone proves authorization (`no per-access ACL search`), making per-process localization fast — but **revocation** is hard.",
+        "4. Lock–Key Mechanism: Compromise between ACL & Capabilities. Each object has unique bit-pattern **Locks**; each domain has unmodifiable bit-pattern **Keys**. Access succeeds iff `key == lock` (allows easy revocation by changing the object's lock).",
+        "Hybrid File Systems: First `open()` checks the **ACL**; if permitted, the kernel attaches a fast **Capability** (file descriptor `fd`) to the process and destroys it on `close()`.",
+        "Revocation of Access Rights (`May 2026 Q20` — removing permission): ACL revocation simply deletes the entry immediately. Capability revocation uses 4 strategies: (a) **Reacquisition** (periodically clear & require re-auth), (b) **Back-pointers** (object lists all pointers to its capabilities — MULTICS), (c) **Indirection** (point via revocable global table entry — CAL), (d) **Keys** (match capability key against object's `set-key` master key)."
+      ],
+      "examTip": "Know the 4 Capability Revocation schemes (Reacquisition, Back-pointers, Indirection, Keys) vs ACLs for 8M questions (`Nov 2025 Q25a`, `May 2026 Q25a`), plus May 2026 Q20 MCQ: Revocation of access rights = **Removing permission**."
+    },
+    {
+      "id": "u5-rbac-mac-cap-lang",
+      "topicId": "u5-protection-access-matrix",
+      "heading": "RBAC, MAC vs DAC, Capability Systems (Hydra, CAP) & Language-Based Protection",
+      "simpleIntuition": "Instead of assigning permissions person-by-person, Role-Based Access Control (RBAC) assigns rights to job roles; Mandatory Access Control (MAC) locks labels so even `root` cannot leak data; and Language-Based Protection (like Java's JVM) inspects the call stack in software.",
+      "summary": "RBAC, Discretionary vs Mandatory Access Control, Hydra & Cambridge CAP, POSIX.1e, Sandboxing/SIP/SECCOMP-BPF, and JVM Stack Inspection.",
+      "keyPoints": [
+        "Role-Based Access Control (RBAC — `May 2025 Q18`, `Jul 2024 Q18`): Restricts system access to authorized users by assigning privileges to **Roles** (e.g., DBA, Developer) and users to Roles via passwords/policies (used in Solaris 10 & enterprise IAM).",
+        "Discretionary (DAC) vs Mandatory Access Control (MAC): DAC lets file owners set permissions (`UNIX chmod`, Windows DACL). **MAC** binds security labels to subjects and objects that **even the `root` superuser cannot bypass** (`SELinux`, `TrustedBSD`, Windows Mandatory Integrity Control).",
+        "Capability-Based Systems (`Jul 2025 Set A Q18` MCQ!): **Hydra** (user-defined auxiliary rights + **Rights Amplification** allowing certified procedures temporary elevated access on abstract types) and **Cambridge CAP** (earliest pioneering capability architectures) -> both CAP and Hydra! Modern **POSIX.1e** splits `root` power into `permitted`, `effective`, `inheritable` capability bitmaps.",
+        "OS Defense Hardening: **System Integrity Protection (SIP)** (macOS protects system files even from root), **System-call filtering** (Linux `SECCOMP-BPF`), **Sandboxing** (irremovable limits set before `main()`), and **Code Signing**.",
+        "Language-Based Protection (Java 2 JVM): Enforces type safety and dynamic **Stack Inspection** at load/run time — checking every caller frame on the call stack against its signed **protection domain** before allowing privileged calls."
+      ],
+      "examTip": "Jul 2025 Set A Q18 Verbatim MCQ: Which is a capability-based protection system? -> **Both Hydra and Cambridge CAP system**! Also May 2025 Q18 / Jul 2024 Q18: **Role-based access control (RBAC)** restricts access to authorized users."
+    },
+    {
+      "id": "u5-security-ciaan-threats",
+      "topicId": "u5-security-crypto-threats",
+      "heading": "The Security Problem, CIA / CIAAN Properties & Violation Categories",
+      "simpleIntuition": "Protection locks doors *inside* your house; Security guards your house against thieves breaking in from outside (the Internet). Every security defense upholds 5 pillars — Confidentiality, Integrity, Availability, Authenticity, and Non-repudiation (CIAAN).",
+      "summary": "Security definition, CIA vs CIAAN core security properties (`Unit 5 - Core Security Properties.pdf`), breach categories, attack methods, and 4 defense layers.",
+      "keyPoints": [
+        "Five Core Security Properties (`CIAAN` — `Unit 5 - Core Security Properties.pdf`): (1) **Confidentiality** (prevent unauthorized disclosure via encryption/ACLs), (2) **Integrity** (prevent unauthorized alteration/deletion via hashes/MACs/signatures), (3) **Availability** (keep systems accessible despite DoS/failures via redundancy), (4) **Authenticity** (verify trusted source vs spoofing via certs/biometrics), (5) **Non-repudiation** (prevent sender/receiver denying a transmission via digital signatures + timestamps).",
+        "Security Violation Categories: Breach of Confidentiality, Breach of Integrity, Breach of Availability, **Theft of Service** (unauthorized use of compute resources), **Denial of Service (DoS)** (preventing legitimate access).",
+        "Violation Methods: **Masquerading** (impersonating an authorized user), **Replay Attack** (resending captured valid packets), **Man-in-the-Middle (MitM)** (intercepting and relaying between sender & receiver), **Session Hijacking**, **Privilege Escalation**.",
+        "Four Security Defense Layers (`Security is as weak as the weakest link`): **Physical** (data center locks), **Human** (phishing/social engineering awareness), **Operating System** (patches, least privilege), **Network** (encryption, firewalls, IDS)."
+      ],
+      "examTip": "Use the full **CIAAN** 5-point list (`Confidentiality, Integrity, Availability, Authenticity, Non-repudiation`) with mechanisms for each — directly sourced from `Unit 5 - Core Security Properties.pdf` and tested in `Nov 2025 Q25b` / `May 2025 Q25a`."
+    },
+    {
+      "id": "u5-program-network-threats",
+      "topicId": "u5-security-crypto-threats",
+      "heading": "Program Threats (Trojan, Trap Door, Logic Bomb, Buffer Overflow, Virus) & Network Threats",
+      "simpleIntuition": "Program threats hide inside software (like a secret backdoor left by a developer or an unsafe `strcpy()` overflowing the stack), while Network threats race across wires (Worms cloning over ports or botnets flooding a server until it collapses under DDoS).",
+      "summary": "Detailed taxonomy of Program Threats (`CT Papers`, `Nov 2025 Q25b`, `May 2026`) and System/Network Threats (`Worms`, `Port Scanning`, `DoS/DDoS`).",
+      "keyPoints": [
+        "Program Threats (User/Kernel Malware): (1) **Trojan Horse** (disguised useful program that secretly steals credentials/installs RAT or spyware), (2) **Trap Door / Backdoor** (secret identifier/password or compiler hole bypassing normal security — **`Nov 2025 Q18`**), (3) **Logic Bomb** (malicious code triggered only when a specific condition/date hits), (4) **Ransomware** (encrypts victim files demanding ransom), (5) **Keystroke Logger / Spyware**.",
+        "Buffer / Stack Overflow & Code Injection: Exploits unchecked C functions like `strcpy(buffer, argv[1])` to overwrite the stack return address with injected shellcode (`trampoline`). Defended by non-executable stack (**NX bit / XD** in page table) and code review.",
+        "Viruses (`Jul 2025 Set A Q20`): Self-replicating code fragments **embedded inside host programs/documents** (File/Parasitic, Boot-sector, Macro, Polymorphic, Encrypted, Stealth, Multipartite, Armored). Antivirus scanners detect known patterns using a **Virus Signature**.",
+        "System & Network Threats (`Nov 2025 Q19`, `May 2025 Q17` Trap!): (1) **Worms** (**standalone self-replicating programs** spreading across networks using `spawn` mechanisms — NO host file needed!), (2) **Port Scanning** (automated probes like `nmap`/`nessus` checking open ports/OS bugs from zombie hosts), (3) **Denial-of-Service (DoS) / DDoS** (flooding SYN connections or bandwidth via botnets so legitimate users are blocked)."
+      ],
+      "table": {
+        "headers": ["Threat", "Host Needed?", "Primary Mechanism", "Key Exam Cue"],
+        "rows": [
+          ["Trojan Horse", "Standalone disguise", "Fools user; exfiltrates data/drops RAT", "Hidden malicious payload"],
+          ["Trap Door", "Built into app/OS", "Secret username/hook skips auth checks", "Hidden access point (Nov 2025 Q18)"],
+          ["Logic Bomb", "Embedded code", "Dormant until trigger date/condition", "Conditional trigger malware"],
+          ["Virus", "YES (infects host file)", "Modifies files/boot sector; replicates", "Detected via Virus Signature"],
+          ["Worm", "NO (standalone process)", "Spawns copies over network ports", "Standalone + spawn (Nov 2025 Q19)"]
+        ]
+      },
+      "examTip": "Guaranteed 1M & 8M Distinction: **Virus** needs a host file and is detected by a **Virus Signature** (`Jul 2025 Q20`); **Worm** is a **standalone** program using `spawn` across networks (`Nov 2025 Q19`); **Trap Door** is a hidden access point bypassing security (`Nov 2025 Q18`); **DoS** is a *network* threat (NOT a typical program threat — `May 2025 Q17`!)."
+    },
+    {
+      "id": "u5-cryptography-auth",
+      "topicId": "u5-security-crypto-threats",
+      "heading": "Cryptography (Symmetric AES, Asymmetric RSA, Hashing, Digital Signatures) & Authentication",
+      "simpleIntuition": "Symmetric encryption (`AES`) is a fast shared safe using one secret key; Asymmetric (`RSA`) uses a public padlock anyone can lock (`k_e`) plus a secret key only you can unlock (`k_d`) — or reverse the keys to sign a Digital Signature proving *you* sent it!",
+      "summary": "Encryption functions, AES/DES/RC4, RSA key math & worked example, MD5/SHA-1 hashes, MAC vs Digital Signatures, Certificates/SSL-TLS, and Password/OTP/MFA auth.",
+      "keyPoints": [
+        "Symmetric vs Asymmetric Encryption (`Important Topics`, `May 2026 Q25b`): Symmetric uses ONE shared key `k` (`DES` insecure, `Triple-DES`, **`AES`** 128/192/256-bit blocks, `RC4` stream) -> fast for bulk data, hard key distribution. Asymmetric (**`RSA`**) uses Public key `(k_e, N)` to encrypt & Private key `(k_d, N)` to decrypt: $N = pq$, $k_e k_d \\equiv 1 \\pmod{(p-1)(q-1)}$, $c = m^{k_e} \\bmod N$, $m = c^{k_d} \\bmod N$. TLS/HTTPS uses RSA/ECDH for handshake, then AES for bulk data!",
+        "Cryptographic Hash Functions & MAC: One-way collision-resistant digest (`MD5` 128-bit, `SHA-1` 160-bit, `SHA-256`). Pair with secret key to form **MAC** for message integrity (`Dec 2023 Q19`: encryption protects against *unauthorized access/corruption*, authentication verifies identity).",
+        "Digital Signatures (`May 2026 Q19` Goal of Cryptography = Authentication): Reverses asymmetric key usage — sender signs hash with PRIVATE key $S_{k_s}(m) = H(m)^{k_s} \\bmod N$; anyone verifies with PUBLIC key $a^{k_v} \\bmod N = H(m)$. Provides **Authentication**, **Integrity**, AND **Non-repudiation**! Certificates (CAs) prevent Man-in-the-Middle key spoofing.",
+        "User Authentication (`Jul 2025 Set B Q24b`, `Nov 2024 Q20`): Three factors: (1) Something you know (Passwords — stored salted & hashed in `/etc/shadow`, logged on invalid attempts), (2) Something you have (Smart cards, hardware **One-Time Passwords / OTP**), (3) Something you are (**Biometrics**: fingerprint, retina). Combining >=2 gives **Multi-Factor Authentication (MFA)**."
+      ],
+      "codeTitle": "Worked Textbook RSA Key Generation Example (p = 7, q = 13)",
+      "code": "// Choose two primes: p = 7, q = 13\n// 1) Modulus N = p * q = 7 * 13 = 91\n// 2) Totient phi(N) = (p - 1)*(q - 1) = 6 * 12 = 72\n// 3) Pick public exponent k_e coprime to 72 (< 72): k_e = 5  [gcd(5, 72) = 1]\n// 4) Find private key k_d such that (5 * k_d) mod 72 = 1  -> k_d = 29 (5*29 = 145 = 2*72 + 1)\n// Public Key = (5, 91)  |  Private Key = (29, 91)\n// Encrypt m = 69 -> c = 69^5 mod 91 = 62  |  Decrypt c = 62 -> 62^29 mod 91 = 69",
+      "examTip": "May 2026 Q25b ('Analyze mechanisms for authenticating users') & Important Topics (`RSA` / `DSA`): Always contrast Symmetric (AES — fast bulk, single shared key) vs Asymmetric (RSA — public/private key pair, Digital Signatures reverse keys for authentication & non-repudiation)."
+    },
+    {
+      "id": "u5-firewalls-ids-orangebook",
+      "topicId": "u5-security-crypto-threats",
+      "heading": "Security Defenses, IDS, Firewalls & DoD Computer-Security Classifications",
+      "simpleIntuition": "A Firewall stands at the castle gate inspecting incoming mail (packets) or opening envelopes completely (Application Proxy); an IDS watches security cameras inside for burglars; and the Orange Book grades the castle from 'no locks' (D) up to mathematically proven vaults (A).",
+      "summary": "Defense in Depth, Signature vs Anomaly IDS, Firewall types & limitations (`May 2026 Q18`, `Nov 2025 Q20`), DoD Orange Book D–A1 (`CT Papers`, `Jul 2025 Q25a`), and Windows Access Tokens.",
+      "keyPoints": [
+        "Intrusion Detection Systems (IDS) & Auditing: **Signature-based IDS** detects known attack bit patterns; **Anomaly-based IDS** detects unusual deviations from baseline behavior (can catch **zero-day attacks**, trades higher false positives). Supplemented by Antivirus, Vulnerability Assessment, and Auditing logs.",
+        "Firewalls (`May 2026 Q18` = Prevent unauthorized access, `Nov 2025 Q20`!): Network barrier separating trusted internal domain from untrusted public networks. Types: **Packet-Filtering**, **Stateful Multi-layer Inspection (SMLI)**, **Application Proxy Firewall** (`controls application-layer I/O & syscalls such as SMTP/HTTP` — **Nov 2025 Q20**!), **Personal Firewall**, **System-Call Firewall**. Limitations: vulnerable to **IP spoofing**, **protocol tunneling** (e.g., Telnet inside HTTP), social engineering, and internal already-infected hosts.",
+        "Computer Security Classifications (U.S. DoD Orange Book — `Jul 2025 Q25a`, `CT Papers`): Four divisions from least to most secure: **Level D** (Minimal security — MS-DOS, early Windows), **Level C** (Discretionary protection + auditing: `C1` cooperative groups, `C2` individual user login/object audit — UNIX/Windows NT), **Level B** (Mandatory Access Control with sensitivity labels on every object: `B1`, `B2`, `B3`), **Level A (`A1`)** (Highest security: uses **formal mathematical design and verification**).",
+        "Windows Security Architecture: Uses User **SID**, Login creates **Security Access Token** (copied to every spawned process), **Security Descriptor** (`Owner SID`, `Group SID`, `DACL`, `SACL`), plus **Mandatory Integrity Control** labels."
+      ],
+      "table": {
+        "headers": ["DoD Level", "Name / Requirement", "Key Feature", "Example Systems"],
+        "rows": [
+          ["D", "Minimal Protection", "No hardware/auth protection enforced", "MS-DOS, Windows 95"],
+          ["C1 / C2", "Discretionary Security", "DAC + user login + per-user audit trails (C2)", "Standard UNIX, Windows Server"],
+          ["B1 / B2 / B3", "Mandatory Security", "Sensitivity labels on objects + covert channel analysis", "SELinux / Trusted Solaris"],
+          ["A (A1)", "Verified Protection", "Formal mathematical verification of security kernel", "Military high-assurance kernels"]
+        ]
+      },
+      "examTip": "Double 1M+8M hit: (1) `May 2026 Q18`: Firewall prevents **unauthorized access**; `Nov 2025 Q20`: **Application proxy firewall** inspects app I/O/services; (2) `Jul 2025 Set A Q25a` & `CT Papers` 10M: Classify **D, C1/C2, B1/B2/B3, A1** cleanly in ascending order!"
+    }
+  ]
+}

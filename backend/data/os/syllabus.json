@@ -1,0 +1,64 @@
+{
+  "courseCode": "21CSC202J",
+  "courseName": "Operating Systems",
+  "institution": "SRM Institute of Science and Technology (Regulations 2021)",
+  "examPattern": {
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "sections": [
+      { "name": "Part A", "rule": "20 × 1 = 20 Marks (Answer ALL — 4 MCQs per Unit)" },
+      { "name": "Part B", "rule": "5 × 8 = 40 Marks (Answer ALL — 1 either/or pair per Unit)" },
+      { "name": "Part C", "rule": "1 × 15 = 15 Marks (Answer ANY 1 of 2 questions)" }
+    ]
+  },
+  "papersAnalyzed": [
+    "May 2023",
+    "Dec 2023",
+    "May 2024",
+    "Jul 2024",
+    "Nov 2024",
+    "May 2025",
+    "Jul 2025 (Set A)",
+    "Jul 2025 (Set B)",
+    "Nov 2025",
+    "May 2026"
+  ],
+  "units": [
+    {
+      "id": 1,
+      "code": "Unit 1",
+      "title": "Introduction & Operating System Structures",
+      "hours": 15,
+      "syllabusText": "Computer-System Organization, Computer-System Architecture, Operating-System Structure, Operating-System Operations, Process Management, Memory Management, Storage Management, Protection and Security, Kernel Data Structures, Computing Environments, Open-Source Operating Systems, Operating-System Services, User and Operating-System Interface, System Calls, Types of System Calls, System Programs, Operating-System Design and Implementation, Operating-System Structure, Operating-System Debugging, Operating-System Generation, System Boot."
+    },
+    {
+      "id": 2,
+      "code": "Unit 2",
+      "title": "Process Management, Threads & Synchronization",
+      "hours": 15,
+      "syllabusText": "Process Concept, Process Scheduling, Operations on Processes, Interprocess Communication, Communication in Client-Server Systems, Threads: Multicore Programming, Multithreading Models, Thread Libraries, Implicit Threading, Threading Issues, Process Synchronization: The Critical-Section Problem, Peterson's Solution, Synchronization Hardware, Mutex Locks, Semaphores, Classic Problems of Synchronization, Monitors."
+    },
+    {
+      "id": 3,
+      "code": "Unit 3",
+      "title": "CPU Scheduling & Deadlocks",
+      "hours": 15,
+      "syllabusText": "CPU Scheduling: Basic Concepts, Scheduling Criteria, Scheduling Algorithms, Thread Scheduling, Multiple-Processor Scheduling, Real-Time CPU Scheduling. Deadlocks: System Model, Deadlock Characterization, Methods for Handling Deadlocks, Deadlock Prevention, Deadlock Avoidance, Deadlock Detection, Recovery from Deadlock."
+    },
+    {
+      "id": 4,
+      "code": "Unit 4",
+      "title": "Memory Management, Virtual Memory & Storage",
+      "hours": 15,
+      "syllabusText": "Main Memory, Swapping, Contiguous Memory Allocation, Segmentation, Paging, Structure of the Page Table. Virtual Memory: Introduction, Demand Paging, Copy-on-Write, Page Replacement, Allocation of Frames, Thrashing, Memory-Mapped Files, Allocating Kernel Memory. Storage Management: Disk Structure, Disk Attachment, Disk Scheduling, Disk Management, Swap-Space Management, RAID Structure. File-System Interface: File Concept, Access Methods, Directory and Disk Structure, File-System Mounting, File Sharing."
+    },
+    {
+      "id": 5,
+      "code": "Unit 5",
+      "title": "Protection and Security",
+      "hours": 15,
+      "syllabusText": "Goals of Protection, Principles of Protection, Domain of Protection, Access Matrix, Implementation of the Access Matrix, Access Control, Revocation of Access Rights, Capability-Based Systems, Language-Based Protection, The Security Problem, Program Threats, System and Network Threats, Cryptography as a Security Tool, User Authentication, Implementing Security Defenses, Firewalling to Protect Systems and Networks, Computer-Security Classifications."
+    }
+  ]
+}

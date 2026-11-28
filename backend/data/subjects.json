@@ -75,9 +75,9 @@
     "code": "21CSC202J",
     "shortName": "OS",
     "name": "Operating Systems",
-    "description": "Processes & threads, CPU scheduling, synchronization, deadlocks, paging & virtual memory.",
+    "description": "OS structures & syscalls, processes & IPC, threads & synchronization, CPU scheduling, deadlocks, memory, storage & protection.",
     "folderName": "Operating Systems",
-    "ready": false
+    "ready": true
   },
   {
     "id": "daa",

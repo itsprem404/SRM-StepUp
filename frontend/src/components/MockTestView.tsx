@@ -4,6 +4,7 @@ import { api } from '../api';
 import type { McqItem, ProgressState } from '../types';
 
 interface MockTestViewProps {
+  subjectId?: string;
   progress: ProgressState;
   onSaveAttempt: (attempt: { date: string; mode: string; score: number; total: number }) => void;
 }
@@ -14,7 +15,7 @@ function formatTime(secs: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export default function MockTestView({ progress, onSaveAttempt }: MockTestViewProps) {
+export default function MockTestView({ subjectId = 'dsa', progress, onSaveAttempt }: MockTestViewProps) {
   const [unit, setUnit] = useState<number | 'all'>('all');
   const [questions, setQuestions] = useState<McqItem[]>([]);
   const [modeLabel, setModeLabel] = useState('Full Syllabus (20 MCQs)');
@@ -25,7 +26,7 @@ export default function MockTestView({ progress, onSaveAttempt }: MockTestViewPr
   const [activeIdx, setActiveIdx] = useState(0);
 
   const startTest = async (chosenUnit: number | 'all') => {
-    const res = await api.getMockTest(chosenUnit);
+    const res = await api.getMockTest(chosenUnit, subjectId);
     setQuestions(res.questions);
     setModeLabel(res.mode);
     setSecondsLeft(res.durationSeconds);

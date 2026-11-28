@@ -20,6 +20,9 @@ import type {
 import CodeBlock from './ui/CodeBlock';
 
 interface EndgameViewProps {
+  subjectId?: string;
+  courseCode?: string;
+  courseName?: string;
   progress: ProgressState;
   onSaveEndgameAttempt: (paperId: string, score: number, totalMcq: number) => void;
   resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
@@ -83,6 +86,9 @@ function RichAnswerBlock({
 }
 
 export default function EndgameView({
+  subjectId = 'dsa',
+  courseCode = '21CSC201J',
+  courseName = 'Data Structures and Algorithms',
   progress,
   onSaveEndgameAttempt,
   resolveChallenge,
@@ -97,8 +103,8 @@ export default function EndgameView({
   const [secondsLeft, setSecondsLeft] = useState(10800);
 
   useEffect(() => {
-    api.getEndgame().then(setPapers).catch(console.error);
-  }, []);
+    api.getEndgame(subjectId).then(setPapers).catch(console.error);
+  }, [subjectId]);
 
   const paper = papers.find((p) => p.id === activeId) || papers[0];
 
@@ -218,13 +224,13 @@ export default function EndgameView({
       <article className="print-only-clean space-y-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
         <header className="border-b-2 border-slate-900 pb-4 text-center">
           <div className="text-[11px] font-bold uppercase tracking-widest text-zinc-900">
-            SRM 21CSC201J • {paper.setName}
+            SRM {courseCode} • {paper.setName}
           </div>
           <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
             B.Tech DEGREE MOCK END-SEMESTER EXAMINATION
           </h2>
           <p className="text-xs font-semibold text-slate-600">
-            21CSC201J — DATA STRUCTURES AND ALGORITHMS • {paper.subtitle}
+            {courseCode} — {courseName.toUpperCase()} • {paper.subtitle}
           </p>
           <div className="mt-3 flex justify-between text-xs font-bold text-slate-700">
             <span>Time: 3 Hours (Part A: 40 min)</span>

@@ -8,15 +8,53 @@ const { runCCode } = require('./runner/cRunner');
 const app = express();
 const PORT = process.env.PORT || 4000;
 const DATA_DIR = path.resolve(__dirname, 'data');
-const PROGRESS_PATH = path.join(DATA_DIR, 'progress.json');
+const KIT_ROOT = path.resolve(__dirname, '..');
+const OS_FALLBACK_ROOT = 'D:/COLLEGE/SRM sub/OS/Operating Systems';
 
 app.use(cors());
 app.use(express.json());
 
-function readJson(filename, fallback = null) {
-  const filePath = path.join(DATA_DIR, filename);
+function resolveSubjectId(raw) {
+  const id = (raw || 'dsa').toString().trim().toLowerCase();
+  const subjects = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'subjects.json'), 'utf8'));
+  const found = subjects.find((s) => s.id === id && s.ready);
+  return found ? found.id : 'dsa';
+}
+
+function getDataDir(subjectId) {
+  return subjectId === 'dsa' ? DATA_DIR : path.join(DATA_DIR, subjectId);
+}
+
+function getResourceRoot(subjectId) {
+  if (subjectId === 'dsa') return RESOURCE_ROOT;
+  const subjects = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'subjects.json'), 'utf8'));
+  const subj = subjects.find((s) => s.id === subjectId);
+  if (subj) {
+    const localFolder = path.join(KIT_ROOT, subj.folderName);
+    if (fs.existsSync(localFolder)) return localFolder;
+  }
+  if (subjectId === 'os' && fs.existsSync(OS_FALLBACK_ROOT)) return OS_FALLBACK_ROOT;
+  return RESOURCE_ROOT;
+}
+
+function readJson(filename, fallback = null, subjectId = 'dsa') {
+  const filePath = path.join(getDataDir(subjectId), filename);
   if (!fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function readNotesArray(subjectId = 'dsa') {
+  const dir = getDataDir(subjectId);
+  const notesDir = path.join(dir, 'notes');
+  if (fs.existsSync(notesDir)) {
+    return [1, 2, 3, 4, 5]
+      .map((u) => {
+        const p = path.join(notesDir, `unit${u}.json`);
+        return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
+      })
+      .filter(Boolean);
+  }
+  return readJson('notes.json', [], subjectId);
 }
 
 function getDefaultProgress() {
@@ -30,13 +68,16 @@ function getDefaultProgress() {
   };
 }
 
-function readProgress() {
-  if (!fs.existsSync(PROGRESS_PATH)) {
+function readProgress(subjectId = 'dsa') {
+  const dir = getDataDir(subjectId);
+  const progressPath = path.join(dir, 'progress.json');
+  if (!fs.existsSync(progressPath)) {
+    fs.mkdirSync(dir, { recursive: true });
     const initial = getDefaultProgress();
-    fs.writeFileSync(PROGRESS_PATH, JSON.stringify(initial, null, 2));
+    fs.writeFileSync(progressPath, JSON.stringify(initial, null, 2));
     return initial;
   }
-  return JSON.parse(fs.readFileSync(PROGRESS_PATH, 'utf8'));
+  return JSON.parse(fs.readFileSync(progressPath, 'utf8'));
 }
 
 app.get('/api/health', (_req, res) => {
@@ -45,22 +86,29 @@ app.get('/api/health', (_req, res) => {
 
 app.get('/api/subjects', (_req, res) => {
   const subjects = readJson('subjects.json', []);
-  const kitRoot = path.resolve(__dirname, '..');
-  const resources = readJson('extractedResources.json', { totalFiles: 0 });
-  const topics = readJson('topics.json', []);
-  const endgame = readJson('endgamePapers.json', []);
 
   const enriched = subjects.map((subj) => {
-    const folderPath = path.join(kitRoot, subj.folderName);
-    const folderExists = fs.existsSync(folderPath);
-    if (subj.id === 'dsa') {
+    const folderPath = path.join(KIT_ROOT, subj.folderName);
+    const folderExists = fs.existsSync(folderPath) || (subj.id === 'os' && fs.existsSync(OS_FALLBACK_ROOT));
+    if (subj.ready) {
+      const resources = readJson('extractedResources.json', { totalFiles: 0 }, subj.id);
+      const topics = readJson('topics.json', [], subj.id);
+      const notes = readNotesArray(subj.id);
+      const noteTopics = notes.reduce((acc, u) => acc + (u.sections ? u.sections.length : 0), 0);
+      const endgameDir = path.join(getDataDir(subj.id), 'endgame');
+      const endgame = fs.existsSync(endgameDir)
+        ? [
+            ...readJson(path.join('endgame', 'setsAB.json'), [], subj.id),
+            ...readJson(path.join('endgame', 'setsCDE.json'), [], subj.id),
+          ]
+        : readJson('endgamePapers.json', [], subj.id);
       return {
         ...subj,
         folderExists,
         stats: {
           files: resources.totalFiles || 0,
           topics: topics.length,
-          noteTopics: 55,
+          noteTopics,
           endgamePapers: endgame.length,
         },
       };
@@ -73,19 +121,26 @@ app.get('/api/subjects', (_req, res) => {
   });
 
   res.json({
-    kitRoot,
+    kitRoot: KIT_ROOT,
     subjects: enriched,
   });
 });
 
-app.get('/api/kit/overview', (_req, res) => {
-  const syllabus = readJson('syllabus.json', {});
-  const topics = readJson('topics.json', []);
-  const pyqs = readJson('pyqs.json', { mcqs: [], longQuestions: [] });
-  const flashcards = readJson('flashcards.json', []);
-  const endgame = readJson('endgamePapers.json', []);
-  const resources = readJson('extractedResources.json', { totalFiles: 0, byCategory: {}, byStatus: {} });
-  const progress = readProgress();
+app.get('/api/kit/overview', (req, res) => {
+  const subjectId = resolveSubjectId(req.query.subject);
+  const syllabus = readJson('syllabus.json', {}, subjectId);
+  const topics = readJson('topics.json', [], subjectId);
+  const pyqs = readJson('pyqs.json', { mcqs: [], longQuestions: [] }, subjectId);
+  const flashcards = readJson('flashcards.json', [], subjectId);
+  const endgameDir = path.join(getDataDir(subjectId), 'endgame');
+  const endgame = fs.existsSync(endgameDir)
+    ? [
+        ...readJson(path.join('endgame', 'setsAB.json'), [], subjectId),
+        ...readJson(path.join('endgame', 'setsCDE.json'), [], subjectId),
+      ]
+    : readJson('endgamePapers.json', [], subjectId);
+  const resources = readJson('extractedResources.json', { totalFiles: 0, byCategory: {}, byStatus: {} }, subjectId);
+  const progress = readProgress(subjectId);
 
   res.json({
     syllabus,
@@ -110,7 +165,8 @@ app.get('/api/kit/overview', (_req, res) => {
 });
 
 app.get('/api/topics', (req, res) => {
-  let topics = readJson('topics.json', []);
+  const subjectId = resolveSubjectId(req.query.subject);
+  let topics = readJson('topics.json', [], subjectId);
   if (req.query.unit) {
     const u = Number(req.query.unit);
     topics = topics.filter((t) => t.unit === u);
@@ -123,18 +179,8 @@ app.get('/api/topics', (req, res) => {
 });
 
 app.get('/api/notes', (req, res) => {
-  const notesDir = path.join(DATA_DIR, 'notes');
-  let notes = [];
-  if (fs.existsSync(notesDir)) {
-    notes = [1, 2, 3, 4, 5]
-      .map((u) => {
-        const p = path.join(notesDir, `unit${u}.json`);
-        return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
-      })
-      .filter(Boolean);
-  } else {
-    notes = readJson('notes.json', []);
-  }
+  const subjectId = resolveSubjectId(req.query.subject);
+  const notes = readNotesArray(subjectId);
   if (req.query.unit) {
     const u = Number(req.query.unit);
     return res.json(notes.filter((n) => n.unit === u));
@@ -143,7 +189,8 @@ app.get('/api/notes', (req, res) => {
 });
 
 app.get('/api/pyqs', (req, res) => {
-  const pyqs = readJson('pyqs.json', { mcqs: [], longQuestions: [] });
+  const subjectId = resolveSubjectId(req.query.subject);
+  const pyqs = readJson('pyqs.json', { mcqs: [], longQuestions: [] }, subjectId);
   const unit = req.query.unit ? Number(req.query.unit) : null;
   const topicId = req.query.topicId || null;
 
@@ -160,7 +207,8 @@ app.get('/api/pyqs', (req, res) => {
 });
 
 app.get('/api/mock-test', (req, res) => {
-  const pyqs = readJson('pyqs.json', { mcqs: [] });
+  const subjectId = resolveSubjectId(req.query.subject);
+  const pyqs = readJson('pyqs.json', { mcqs: [] }, subjectId);
   const unit = req.query.unit && req.query.unit !== 'all' ? Number(req.query.unit) : null;
 
   let pool = unit ? pyqs.mcqs.filter((q) => q.unit === unit) : [...pyqs.mcqs];
@@ -186,7 +234,8 @@ app.get('/api/mock-test', (req, res) => {
 });
 
 app.get('/api/flashcards', (req, res) => {
-  let cards = readJson('flashcards.json', []);
+  const subjectId = resolveSubjectId(req.query.subject);
+  let cards = readJson('flashcards.json', [], subjectId);
   if (req.query.unit && req.query.unit !== 'all') {
     cards = cards.filter((c) => c.unit === Number(req.query.unit));
   }
@@ -196,22 +245,25 @@ app.get('/api/flashcards', (req, res) => {
   res.json(cards);
 });
 
-app.get('/api/cheatsheet', (_req, res) => {
-  res.json(readJson('cheatsheet.json', {}));
+app.get('/api/cheatsheet', (req, res) => {
+  const subjectId = resolveSubjectId(req.query.subject);
+  res.json(readJson('cheatsheet.json', {}, subjectId));
 });
 
-app.get('/api/endgame', (_req, res) => {
-  const endgameDir = path.join(DATA_DIR, 'endgame');
+app.get('/api/endgame', (req, res) => {
+  const subjectId = resolveSubjectId(req.query.subject);
+  const endgameDir = path.join(getDataDir(subjectId), 'endgame');
   if (fs.existsSync(endgameDir)) {
-    const setsAB = readJson(path.join('endgame', 'setsAB.json'), []);
-    const setsCDE = readJson(path.join('endgame', 'setsCDE.json'), []);
+    const setsAB = readJson(path.join('endgame', 'setsAB.json'), [], subjectId);
+    const setsCDE = readJson(path.join('endgame', 'setsCDE.json'), [], subjectId);
     return res.json([...setsAB, ...setsCDE]);
   }
-  res.json(readJson('endgamePapers.json', []));
+  res.json(readJson('endgamePapers.json', [], subjectId));
 });
 
-app.get('/api/code-labs', (_req, res) => {
-  res.json(readJson('codeLabs.json', { challenges: {}, aliases: {} }));
+app.get('/api/code-labs', (req, res) => {
+  const subjectId = resolveSubjectId(req.query.subject);
+  res.json(readJson('codeLabs.json', { challenges: {}, aliases: {} }, subjectId));
 });
 
 app.post('/api/code/run', async (req, res) => {
@@ -224,23 +276,27 @@ app.post('/api/code/run', async (req, res) => {
   }
 });
 
-app.get('/api/progress', (_req, res) => {
-  res.json(readProgress());
+app.get('/api/progress', (req, res) => {
+  const subjectId = resolveSubjectId(req.query.subject);
+  res.json(readProgress(subjectId));
 });
 
 app.put('/api/progress', (req, res) => {
-  const current = readProgress();
+  const subjectId = resolveSubjectId(req.query.subject);
+  const current = readProgress(subjectId);
   const next = {
     ...current,
     ...req.body,
     updatedAt: new Date().toISOString(),
   };
-  fs.writeFileSync(PROGRESS_PATH, JSON.stringify(next, null, 2));
+  const progressPath = path.join(getDataDir(subjectId), 'progress.json');
+  fs.writeFileSync(progressPath, JSON.stringify(next, null, 2));
   res.json(next);
 });
 
 app.get('/api/resources', (req, res) => {
-  const summary = readJson('extractedResources.json', { files: [] });
+  const subjectId = resolveSubjectId(req.query.subject);
+  const summary = readJson('extractedResources.json', { files: [] }, subjectId);
   const q = (req.query.q || '').toString().trim().toLowerCase();
   const category = (req.query.category || '').toString().trim();
 
@@ -250,7 +306,7 @@ app.get('/api/resources', (req, res) => {
   }
 
   if (q) {
-    const texts = readJson('extractedTexts.json', {});
+    const texts = readJson('extractedTexts.json', {}, subjectId);
     files = files
       .map((f) => {
         const nameHit = f.name.toLowerCase().includes(q);
@@ -276,9 +332,13 @@ app.get('/api/resources', (req, res) => {
   });
 });
 
-app.post('/api/extract/rescan', async (_req, res) => {
+app.post('/api/extract/rescan', async (req, res) => {
   try {
-    const summary = await runExtraction();
+    const subjectId = resolveSubjectId(req.query.subject);
+    const summary = await runExtraction({
+      resourceRoot: getResourceRoot(subjectId),
+      outputDir: getDataDir(subjectId),
+    });
     res.json({ ok: true, summary: { totalFiles: summary.totalFiles, byCategory: summary.byCategory, byStatus: summary.byStatus } });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
@@ -286,9 +346,11 @@ app.post('/api/extract/rescan', async (_req, res) => {
 });
 
 app.get('/api/resources/file', (req, res) => {
+  const subjectId = resolveSubjectId(req.query.subject);
+  const root = path.resolve(getResourceRoot(subjectId));
   const rel = (req.query.path || '').toString();
-  const resolved = path.resolve(RESOURCE_ROOT, rel);
-  if (!resolved.startsWith(RESOURCE_ROOT) || !fs.existsSync(resolved)) {
+  const resolved = path.resolve(root, rel);
+  if (!resolved.startsWith(root) || !fs.existsSync(resolved)) {
     return res.status(404).json({ error: 'File not found' });
   }
   res.sendFile(resolved);

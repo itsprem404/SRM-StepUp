@@ -22,6 +22,7 @@ import AnimatedContent from './ui/AnimatedContent';
 import CodeBlock from './ui/CodeBlock';
 
 interface PyqsViewProps {
+  subjectId?: string;
   initialUnit?: number | 'all';
   initialTopicId?: string;
   topics: TopicItem[];
@@ -32,6 +33,7 @@ interface PyqsViewProps {
 }
 
 export default function PyqsView({
+  subjectId = 'dsa',
   initialUnit = 'all',
   initialTopicId,
   topics,
@@ -55,13 +57,13 @@ export default function PyqsView({
 
   useEffect(() => {
     api
-      .getPyqs(unit === 'all' ? undefined : unit, topicId)
+      .getPyqs(unit === 'all' ? undefined : unit, topicId, subjectId)
       .then((res) => {
         setMcqs(res.mcqs);
         setLongQs(res.longQuestions);
       })
       .catch(console.error);
-  }, [unit, topicId]);
+  }, [unit, topicId, subjectId]);
 
   const activeTopic = topicId ? topics.find((t) => t.id === topicId) : undefined;
 

@@ -1,0 +1,257 @@
+{
+  "challenges": {
+    "u2-fork-count": {
+      "title": "fork() Process Tree & Child Counter",
+      "difficulty": "Easy",
+      "prompt": "Read an integer `n` (0 <= n <= 15) representing `n` sequential `fork()` calls in `for (i = 0; i < n; i++) fork();`. Print `<total_processes> <child_processes>`.",
+      "hint": "Each `fork()` doubles all currently executing processes, so total = `2^n` (`1 << n`) and children = `total - 1`.",
+      "pseudocode": "READ n\ntotal = 1 << n\nchildren = total - 1\nPRINT total, children",
+      "starterCode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    // TODO: compute total processes and child processes\n    int total = 0, children = 0;\n    printf(\"%d %d\\n\", total, children);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int total = 1 << n;\n    int children = total - 1;\n    printf(\"%d %d\\n\", total, children);\n    return 0;\n}",
+      "testCases": [
+        { "label": "n = 3 forks", "input": "3", "expectedOutput": "8 7" },
+        { "label": "n = 0 forks", "input": "0", "expectedOutput": "1 0" },
+        { "label": "n = 4 forks", "input": "4", "expectedOutput": "16 15" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "What value does `fork()` return to the newly created child process?",
+          "options": ["Child PID (> 0)", "0", "-1", "Parent PID"],
+          "answer": 1,
+          "explanation": "`fork()` returns `0` inside the child process, the child's PID (`> 0`) inside the parent, and `-1` on failure."
+        }
+      ]
+    },
+    "u2-bounded-buffer": {
+      "title": "Bounded-Buffer Shared Memory Circular Trace",
+      "difficulty": "Medium",
+      "prompt": "Simulate a circular shared-memory buffer of capacity `N` (usable slots `N - 1`). Read `N` and `Q` operations (`P x` to produce `x`, `C` to consume). Print `FULL` if produce overflows, `EMPTY` if consume underflows, else print the consumed item on `C`. Finally print `in out`.",
+      "hint": "Use `in = (in + 1) % N` when producing (only if `(in + 1) % N != out`) and `out = (out + 1) % N` when consuming (only if `in != out`).",
+      "pseudocode": "READ N, Q; in = 0, out = 0\nFOR each op:\n  IF P x: IF (in+1)%N == out PRINT FULL ELSE buf[in]=x; in=(in+1)%N\n  IF C: IF in == out PRINT EMPTY ELSE PRINT buf[out]; out=(out+1)%N\nPRINT in, out",
+      "starterCode": "#include <stdio.h>\n\nint main() {\n    int N, Q; scanf(\"%d %d\", &N, &Q);\n    int buf[100], in = 0, out = 0;\n    for (int i = 0; i < Q; i++) {\n        char op; scanf(\" %c\", &op);\n        if (op == 'P') {\n            int x; scanf(\"%d\", &x);\n            // TODO: produce x or print FULL\n        } else if (op == 'C') {\n            // TODO: consume and print item or print EMPTY\n        }\n    }\n    printf(\"%d %d\\n\", in, out);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nint main() {\n    int N, Q; scanf(\"%d %d\", &N, &Q);\n    int buf[100], in = 0, out = 0;\n    for (int i = 0; i < Q; i++) {\n        char op; scanf(\" %c\", &op);\n        if (op == 'P') {\n            int x; scanf(\"%d\", &x);\n            if ((in + 1) % N == out) printf(\"FULL\\n\");\n            else { buf[in] = x; in = (in + 1) % N; }\n        } else if (op == 'C') {\n            if (in == out) printf(\"EMPTY\\n\");\n            else { printf(\"%d\\n\", buf[out]); out = (out + 1) % N; }\n        }\n    }\n    printf(\"%d %d\\n\", in, out);\n    return 0;\n}",
+      "testCases": [
+        { "label": "Circular wrap", "input": "4 6\nP 10\nP 20\nP 30\nP 40\nC\nC", "expectedOutput": "FULL\n10\n20\n3 2" },
+        { "label": "Empty check", "input": "3 3\nC\nP 7\nC", "expectedOutput": "EMPTY\n7\n1 1" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "With circular `in` and `out` pointers and no separate `count` variable, how many items can a buffer of array size `N` hold?",
+          "options": ["N", "N - 1", "N + 1", "N / 2"],
+          "answer": 1,
+          "explanation": "One slot is kept empty so `(in + 1) % N == out` (full) stays distinguishable from `in == out` (empty)."
+        }
+      ]
+    },
+    "u3-cpu-scheduler": {
+      "title": "CPU Scheduling Numerical Solver (FCFS & Non-Preemptive SJF)",
+      "difficulty": "Medium",
+      "prompt": "Read `N` processes, each with `arrivalTime burstTime` (all integers >= 0). Simulate both **FCFS** and **Non-Preemptive SJF** (tie-break equal arrival/burst by earlier input order). Print 2 lines:\n`FCFS <avgWT> <avgTAT>`\n`SJF <avgWT> <avgTAT>`\nformatted to 2 decimal places (`%.2f`). Handle CPU idle gaps if the next arrival is later than current time!",
+      "hint": "Track `time = 0` and `done = 0`. For SJF at each step, pick among uncompleted processes with `at <= time` the one with minimum `bt`; if none have arrived yet, advance `time` to the earliest `at` among remaining processes.",
+      "pseudocode": "SORT/SCAN FCFS: time = max(time, p.at); ct = time + p.bt; tat = ct - p.at; wt = tat - p.bt; time = ct\nSJF: while completed < n: pick ready (at<=time) with smallest bt (or jump time to next min at); update ct, tat, wt",
+      "starterCode": "#include <stdio.h>\n\ntypedef struct { int at, bt, done; } Proc;\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    Proc p[50];\n    for (int i = 0; i < n; i++) { scanf(\"%d %d\", &p[i].at, &p[i].bt); p[i].done = 0; }\n    // TODO: compute FCFS and Non-Preemptive SJF avgWT and avgTAT\n    printf(\"FCFS 0.00 0.00\\nSJF 0.00 0.00\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\ntypedef struct { int id, at, bt; } Proc;\n\nvoid sortByArrival(Proc a[], int n) {\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - 1 - i; j++)\n            if (a[j].at > a[j+1].at || (a[j].at == a[j+1].at && a[j].id > a[j+1].id)) {\n                Proc t = a[j]; a[j] = a[j+1]; a[j+1] = t;\n            }\n}\n\nint main() {\n    int n; scanf(\"%d\", &n);\n    Proc p[50];\n    for (int i = 0; i < n; i++) { p[i].id = i; scanf(\"%d %d\", &p[i].at, &p[i].bt); }\n    sortByArrival(p, n);\n\n    double fcfsWT = 0, fcfsTAT = 0;\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        if (t < p[i].at) t = p[i].at;\n        int ct = t + p[i].bt;\n        int tat = ct - p[i].at;\n        fcfsTAT += tat;\n        fcfsWT += tat - p[i].bt;\n        t = ct;\n    }\n\n    int done[50] = {0}, completed = 0;\n    double sjfWT = 0, sjfTAT = 0;\n    t = 0;\n    while (completed < n) {\n        int best = -1;\n        for (int i = 0; i < n; i++) {\n            if (!done[i] && p[i].at <= t) {\n                if (best == -1 || p[i].bt < p[best].bt) best = i;\n            }\n        }\n        if (best == -1) {\n            int nextAt = 1 << 30;\n            for (int i = 0; i < n; i++) if (!done[i] && p[i].at < nextAt) nextAt = p[i].at;\n            t = nextAt;\n            continue;\n        }\n        int ct = t + p[best].bt;\n        int tat = ct - p[best].at;\n        sjfTAT += tat;\n        sjfWT += tat - p[best].bt;\n        done[best] = 1;\n        completed++;\n        t = ct;\n    }\n    printf(\"FCFS %.2f %.2f\\nSJF %.2f %.2f\\n\", fcfsWT / n, fcfsTAT / n, sjfWT / n, sjfTAT / n);\n    return 0;\n}",
+      "testCases": [
+        { "label": "May 2026 Q23a arrivals", "input": "4\n0 5\n1 3\n2 8\n3 6", "expectedOutput": "FCFS 5.75 11.25\nSJF 5.25 10.75" },
+        { "label": "Convoy effect AT=0", "input": "3\n0 24\n0 3\n0 3", "expectedOutput": "FCFS 17.00 27.00\nSJF 3.00 13.00" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "In the example P1=24, P2=3, P3=3 arriving at t=0, why does FCFS give Avg WT = 17.00 ms while SJF gives 3.00 ms?",
+          "options": ["SJF preempts P1 immediately", "Convoy Effect in FCFS makes short jobs wait behind P1", "FCFS drops short bursts", "SJF doubles clock speed"],
+          "answer": 1,
+          "explanation": "With FCFS in order P1, P2, P3, P2 waits 24 and P3 waits 27 ms (Convoy Effect). SJF runs P2 and P3 first so only P1 waits 6 ms."
+        }
+      ]
+    },
+    "u3-bankers-safety": {
+      "title": "Banker's Algorithm Safety Sequence Checker",
+      "difficulty": "Hard",
+      "prompt": "Read `n` processes (`P0..P{n-1}`) and `m` resource types, followed by `Allocation[n][m]`, `Max[n][m]`, and `Available[m]`. Print the `Need` matrix (`n` lines of space-separated integers), then print `SAFE <P_...>` (using lowest-index-first tie-breaking per pass) or `UNSAFE`.",
+      "hint": "Compute `Need[i][j] = Max[i][j] - Allocation[i][j]`. Loop checking `for (i = 0; i < n; i++)` restarting scan from index `0` after finding a runnable process (`!finish[i]` and all `Need[i][j] <= Work[j]`), or circular scan — wait: note both standard textbook scans; use circular scan starting from index `0` each time so `(3,3,2)` finds `<P1,P3,P4,P0,P2>`!",
+      "pseudocode": "Need = Max - Alloc\nWork = Available; Finish = false\nREPEAT up to n passes:\n  scan i = 0..n-1: if !Finish[i] and Need[i] <= Work -> Work += Alloc[i], Finish[i]=1, seq[cnt++]=i\nIF cnt == n print SAFE <P...> ELSE UNSAFE",
+      "starterCode": "#include <stdio.h>\n\nint main() {\n    int n, m;\n    scanf(\"%d %d\", &n, &m);\n    int alloc[20][10], maxm[20][10], need[20][10], avail[10];\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) scanf(\"%d\", &alloc[i][j]);\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) scanf(\"%d\", &maxm[i][j]);\n    for (int j = 0; j < m; j++) scanf(\"%d\", &avail[j]);\n    // TODO: print Need matrix and SAFE <...> or UNSAFE\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nint main() {\n    int n, m;\n    scanf(\"%d %d\", &n, &m);\n    int alloc[20][10], maxm[20][10], need[20][10], work[10];\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) scanf(\"%d\", &alloc[i][j]);\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            scanf(\"%d\", &maxm[i][j]);\n            need[i][j] = maxm[i][j] - alloc[i][j];\n            printf(\"%d%s\", need[i][j], j + 1 == m ? \"\\n\" : \" \");\n        }\n    }\n    for (int j = 0; j < m; j++) scanf(\"%d\", &work[j]);\n\n    int finish[20] = {0}, seq[20], cnt = 0, progressed = 1;\n    while (cnt < n && progressed) {\n        progressed = 0;\n        for (int i = 0; i < n; i++) {\n            if (!finish[i]) {\n                int ok = 1;\n                for (int j = 0; j < m; j++) if (need[i][j] > work[j]) { ok = 0; break; }\n                if (ok) {\n                    for (int j = 0; j < m; j++) work[j] += alloc[i][j];\n                    finish[i] = 1;\n                    seq[cnt++] = i;\n                    progressed = 1;\n                }\n            }\n        }\n    }\n    if (cnt == n) {\n        printf(\"SAFE <\");\n        for (int i = 0; i < n; i++) printf(\"P%d%s\", seq[i], i + 1 == n ? \">\\n\" : \" \");\n    } else {\n        printf(\"UNSAFE\\n\");\n    }\n    return 0;\n}",
+      "testCases": [
+        { "label": "Silberschatz / Nov 2025 Q26", "input": "5 3\n0 1 0\n2 0 0\n3 0 2\n2 1 1\n0 0 2\n7 5 3\n3 2 2\n9 0 2\n2 2 2\n4 3 3\n3 3 2", "expectedOutput": "7 4 3\n1 2 2\n6 0 0\n0 1 1\n4 3 1\nSAFE <P1 P3 P4 P0 P2>" },
+        { "label": "Unsafe deadlock risk", "input": "2 1\n1\n1\n3\n3\n0", "expectedOutput": "2\n2\nUNSAFE" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "In Banker's Algorithm, if the safety check finds NO safe sequence after tentatively granting P_i's request, what must the OS do?",
+          "options": ["Kill all processes immediately", "Restore the old state and block P_i", "Ignore Need and run P_i anyway", "Reset Max matrix to 0"],
+          "answer": 1,
+          "explanation": "If the tentative state is unsafe, Banker's Algorithm rolls back Available, Allocation, and Need to the previous state and blocks P_i until resources become safe."
+        }
+      ]
+    },
+    "u4-page-replacement": {
+      "title": "Page Replacement Fault Counter (FIFO & LRU)",
+      "difficulty": "Medium",
+      "prompt": "Read `F` (number of physical frames) and `N` (reference string length), followed by `N` page IDs. Simulate both **FIFO** and **LRU** Page Replacement starting from empty frames and print:\n`FIFO <faults>`\n`LRU <faults>`",
+      "hint": "For FIFO track a circular replacement index `ptr = (ptr + 1) % F` among filled frames. For LRU store `lastUsed[i]` timestamp for each frame slot and evict the slot with the minimum `lastUsed` value.",
+      "pseudocode": "FIFO: if miss -> if filled < F place at filled++, else replace frames[ptr], ptr=(ptr+1)%F\nLRU: if miss -> if filled < F place at filled++, else replace argmin(lastUsed[k]); always set lastUsed[pos] = step",
+      "starterCode": "#include <stdio.h>\n\nint main() {\n    int F, N, ref[100];\n    scanf(\"%d %d\", &F, &N);\n    for (int i = 0; i < N; i++) scanf(\"%d\", &ref[i]);\n    // TODO: simulate FIFO and LRU fault counts\n    printf(\"FIFO 0\\nLRU 0\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nint main() {\n    int F, N, ref[100];\n    scanf(\"%d %d\", &F, &N);\n    for (int i = 0; i < N; i++) scanf(\"%d\", &ref[i]);\n\n    int fifo[20], fCnt = 0, fPtr = 0, fifoFaults = 0;\n    for (int i = 0; i < N; i++) {\n        int hit = 0;\n        for (int j = 0; j < fCnt; j++) if (fifo[j] == ref[i]) { hit = 1; break; }\n        if (!hit) {\n            fifoFaults++;\n            if (fCnt < F) fifo[fCnt++] = ref[i];\n            else { fifo[fPtr] = ref[i]; fPtr = (fPtr + 1) % F; }\n        }\n    }\n\n    int lru[20], used[20], lCnt = 0, lruFaults = 0;\n    for (int t = 0; t < N; t++) {\n        int hitIdx = -1;\n        for (int j = 0; j < lCnt; j++) if (lru[j] == ref[t]) { hitIdx = j; break; }\n        if (hitIdx != -1) {\n            used[hitIdx] = t;\n        } else {\n            lruFaults++;\n            if (lCnt < F) {\n                lru[lCnt] = ref[t];\n                used[lCnt] = t;\n                lCnt++;\n            } else {\n                int vic = 0;\n                for (int j = 1; j < F; j++) if (used[j] < used[vic]) vic = j;\n                lru[vic] = ref[t];\n                used[vic] = t;\n            }\n        }\n    }\n    printf(\"FIFO %d\\nLRU %d\\n\", fifoFaults, lruFaults);\n    return 0;\n}",
+      "testCases": [
+        { "label": "May 2026 Q27 (3 frames)", "input": "3 14\n1 2 3 4 2 1 5 2 4 5 3 2 5 2", "expectedOutput": "FIFO 11\nLRU 9" },
+        { "label": "Nov 2025 Q27 (3 frames)", "input": "3 20\n7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1", "expectedOutput": "FIFO 15\nLRU 12" },
+        { "label": "Belady 4 frames", "input": "4 12\n1 2 3 4 1 2 5 1 2 3 4 5", "expectedOutput": "FIFO 10\nLRU 8" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "On the Belady reference string `1,2,3,4,1,2,5,1,2,3,4,5`, why does FIFO jump from 9 to 10 page faults when frames increase from 3 to 4?",
+          "options": ["LRU stack property fails", "FIFO lacks the stack inclusion property (Belady's Anomaly)", "Dirty bit forces double writes", "TLB hit ratio drops to zero"],
+          "answer": 1,
+          "explanation": "FIFO does not satisfy the stack inclusion property, so increasing frame count can evict a soon-needed page at a different moment and cause MORE faults (Belady's Anomaly)."
+        }
+      ]
+    },
+    "u4-disk-scheduler": {
+      "title": "Disk Arm Head-Movement Simulator (FCFS, SSTF, SCAN Up)",
+      "difficulty": "Medium",
+      "prompt": "Read `head`, `maxCyl` (disk tracks `0..maxCyl`), and `N` followed by `N` requested cylinders. Compute total cylinder head movement assuming initial arm direction is UP (toward `maxCyl` for SCAN) and print:\n`FCFS <dist>`\n`SSTF <dist>`\n`SCAN <dist>`",
+      "hint": "FCFS sums `|q[i] - cur|`. SSTF repeatedly picks the unvisited request with minimum `|q[i] - cur|` (ties toward smaller track). SCAN moving UP visits up to `maxCyl` (if any requests `< head` exist) then sweeps back to the minimum left request: `(maxCyl - head) + (maxCyl - minLeft)`.",
+      "pseudocode": "FCFS: sum |q[i] - cur|\nSSTF: loop N times picking min |q[i] - cur|\nSCAN(up): if minLeft < head -> (maxCyl - head) + (maxCyl - minLeft) else (maxRight - head)",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int head, maxCyl, n, q[100];\n    scanf(\"%d %d %d\", &head, &maxCyl, &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &q[i]);\n    // TODO: compute FCFS, SSTF, and upward SCAN total head movement\n    printf(\"FCFS 0\\nSSTF 0\\nSCAN 0\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int head, maxCyl, n, q[100];\n    scanf(\"%d %d %d\", &head, &maxCyl, &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &q[i]);\n\n    int fcfs = 0, cur = head;\n    for (int i = 0; i < n; i++) { fcfs += abs(q[i] - cur); cur = q[i]; }\n\n    int sstf = 0, vis[100] = {0};\n    cur = head;\n    for (int step = 0; step < n; step++) {\n        int best = -1;\n        for (int i = 0; i < n; i++) {\n            if (!vis[i]) {\n                int d = abs(q[i] - cur);\n                if (best == -1 || d < abs(q[best] - cur) || (d == abs(q[best] - cur) && q[i] < q[best])) best = i;\n            }\n        }\n        sstf += abs(q[best] - cur);\n        cur = q[best];\n        vis[best] = 1;\n    }\n\n    int minLeft = 1 << 30, hasLeft = 0, maxRight = head;\n    for (int i = 0; i < n; i++) {\n        if (q[i] < head) { hasLeft = 1; if (q[i] < minLeft) minLeft = q[i]; }\n        else if (q[i] > maxRight) maxRight = q[i];\n    }\n    int scan = hasLeft ? (maxCyl - head) + (maxCyl - minLeft) : (maxRight - head);\n    printf(\"FCFS %d\\nSSTF %d\\nSCAN %d\\n\", fcfs, sstf, scan);\n    return 0;\n}",
+      "testCases": [
+        { "label": "Silberschatz / Nov 2025 Q24a", "input": "53 199 8\n98 183 37 122 14 124 65 67", "expectedOutput": "FCFS 640\nSSTF 236\nSCAN 331" },
+        { "label": "May 2025 Q27", "input": "100 199 5\n50 120 30 180 70", "expectedOutput": "FCFS 470\nSSTF 260\nSCAN 268" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "In upward SCAN starting at 53 on disk 0..199 with requests including 14..183, how does LOOK differ from SCAN?",
+          "options": ["LOOK touches cylinder 199 before reversing", "LOOK reverses at 183 without wasting travel to 199", "LOOK serves in strict FIFO order", "LOOK jumps back to cylinder 0 without servicing"],
+          "answer": 1,
+          "explanation": "LOOK stops at the furthest request in each direction (183) rather than going all the way to the empty disk boundary (199), saving `2 * (199 - 183) = 32` cylinders."
+        }
+      ]
+    },
+    "u3-rr-priority": {
+      "title": "Lab 9: Priority (Non-Preemptive) & Round Robin CPU Scheduler",
+      "difficulty": "Medium",
+      "prompt": "Read `N` processes (`arrivalTime burstTime priority`, smaller integer = higher priority) and time quantum `q`. Compute both **Non-Preemptive Priority** and **Round Robin** averages, printing:\n`PRIO <avgWT> <avgTAT>`\n`RR <avgWT> <avgTAT>`",
+      "hint": "For RR with arrival times, push newly arrived processes at `at <= t` into a FIFO queue BEFORE re-queuing the just-preempted process.",
+      "pseudocode": "PRIO: while completed<n pick ready with min priority\nRR: queue ready; run min(q, rem); advance t; push new arrivals <= t; re-push current if rem>0",
+      "starterCode": "#include <stdio.h>\n\ntypedef struct { int at, bt, pr; } P;\n\nint main() {\n    int n, q; scanf(\"%d %d\", &n, &q);\n    P p[50];\n    for (int i = 0; i < n; i++) scanf(\"%d %d %d\", &p[i].at, &p[i].bt, &p[i].pr);\n    // TODO: compute PRIO and RR avgWT & avgTAT\n    printf(\"PRIO 0.00 0.00\\nRR 0.00 0.00\\n\");\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\ntypedef struct { int id, at, bt, pr; } P;\n\nint main() {\n    int n, q; scanf(\"%d %d\", &n, &q);\n    P p[50];\n    for (int i = 0; i < n; i++) { p[i].id = i; scanf(\"%d %d %d\", &p[i].at, &p[i].bt, &p[i].pr); }\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - 1 - i; j++)\n            if (p[j].at > p[j+1].at || (p[j].at == p[j+1].at && p[j].id > p[j+1].id)) {\n                P tmp = p[j]; p[j] = p[j+1]; p[j+1] = tmp;\n            }\n\n    int done[50] = {0}, comp = 0, t = 0;\n    double pWT = 0, pTAT = 0;\n    while (comp < n) {\n        int best = -1;\n        for (int i = 0; i < n; i++) if (!done[i] && p[i].at <= t) if (best == -1 || p[i].pr < p[best].pr) best = i;\n        if (best == -1) { t++; continue; }\n        t += p[best].bt;\n        pTAT += t - p[best].at;\n        pWT += t - p[best].at - p[best].bt;\n        done[best] = 1; comp++;\n    }\n\n    int rem[50], que[500], front = 0, rear = 0, idx = 0;\n    for (int i = 0; i < n; i++) rem[i] = p[i].bt;\n    double rWT = 0, rTAT = 0;\n    t = 0; comp = 0;\n    while (comp < n) {\n        if (front == rear && idx < n && t < p[idx].at) t = p[idx].at;\n        while (idx < n && p[idx].at <= t) que[rear++] = idx++;\n        int u = que[front++];\n        int run = rem[u] < q ? rem[u] : q;\n        t += run; rem[u] -= run;\n        while (idx < n && p[idx].at <= t) que[rear++] = idx++;\n        if (rem[u] > 0) que[rear++] = u;\n        else { comp++; rTAT += t - p[u].at; rWT += t - p[u].at - p[u].bt; }\n    }\n    printf(\"PRIO %.2f %.2f\\nRR %.2f %.2f\\n\", pWT / n, pTAT / n, rWT / n, rTAT / n);\n    return 0;\n}",
+      "testCases": [
+        { "label": "Class RR q=4 (24,3,3)", "input": "3 4\n0 24 2\n0 3 1\n0 3 3", "expectedOutput": "PRIO 10.00 20.00\nRR 5.67 15.67" },
+        { "label": "Varied arrivals q=3", "input": "4 3\n0 5 2\n1 3 1\n2 8 4\n3 6 3", "expectedOutput": "PRIO 5.25 10.75\nRR 8.50 14.00" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "In Priority Scheduling, what happens as Priority scheduling runs continuously under heavy high-priority load, and what resolves it?",
+          "options": ["Convoy Effect; fixed by SJF", "Starvation; fixed by Aging", "Deadlock; fixed by Compaction", "Belady's Anomaly; fixed by LRU"],
+          "answer": 1,
+          "explanation": "Low-priority jobs suffer indefinite blocking (Starvation), resolved by gradually increasing their priority over wait time (Aging)."
+        }
+      ]
+    },
+    "u4-mem-fit": {
+      "title": "Lab 12: Dynamic Memory Allocation (First, Best & Worst Fit)",
+      "difficulty": "Easy",
+      "prompt": "Read `M` memory holes and `N` process sizes. Allocate sequentially using dynamic hole splitting (`hole[k] -= proc`) for **First-Fit**, **Best-Fit**, and **Worst-Fit**, printing `1`-based block numbers (or `-1` if unallocated):\n`FF <b1> ... <bN>`\n`BF <b1> ... <bN>`\n`WF <b1> ... <bN>`",
+      "hint": "Copy the initial holes array cleanly before each of the 3 passes, and deduct `proc[j]` from the chosen hole `b[pick]` immediately upon allocation.",
+      "pseudocode": "FOR mode in {FF, BF, WF}: reset blocks[]; for each proc: pick eligible block (b[i]>=sz) -> print i+1 (or -1), b[i]-=sz",
+      "starterCode": "#include <stdio.h>\n\nvoid solve(const char *tag, int orig[], int m, int proc[], int n, int mode) {\n    // TODO: mode 0=FF, 1=BF, 2=WF\n}\n\nint main() {\n    int m, n, b[50], p[50];\n    scanf(\"%d %d\", &m, &n);\n    for (int i = 0; i < m; i++) scanf(\"%d\", &b[i]);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &p[i]);\n    solve(\"FF\", b, m, p, n, 0);\n    solve(\"BF\", b, m, p, n, 1);\n    solve(\"WF\", b, m, p, n, 2);\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nvoid solve(const char *tag, int orig[], int m, int proc[], int n, int mode) {\n    int b[50];\n    for (int i = 0; i < m; i++) b[i] = orig[i];\n    printf(\"%s\", tag);\n    for (int j = 0; j < n; j++) {\n        int pick = -1;\n        for (int i = 0; i < m; i++) {\n            if (b[i] >= proc[j]) {\n                if (mode == 0) { pick = i; break; }\n                if (mode == 1 && (pick == -1 || b[i] < b[pick])) pick = i;\n                if (mode == 2 && (pick == -1 || b[i] > b[pick])) pick = i;\n            }\n        }\n        if (pick == -1) printf(\" -1\");\n        else { b[pick] -= proc[j]; printf(\" %d\", pick + 1); }\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    int m, n, b[50], p[50];\n    scanf(\"%d %d\", &m, &n);\n    for (int i = 0; i < m; i++) scanf(\"%d\", &b[i]);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &p[i]);\n    solve(\"FF\", b, m, p, n, 0);\n    solve(\"BF\", b, m, p, n, 1);\n    solve(\"WF\", b, m, p, n, 2);\n    return 0;\n}",
+      "testCases": [
+        { "label": "Silberschatz standard blocks", "input": "5 4\n100 500 200 300 600\n212 417 112 426", "expectedOutput": "FF 2 5 2 -1\nBF 4 2 3 5\nWF 5 2 5 -1" },
+        { "label": "Jul 2024 Q24a blocks", "input": "6 5\n300 600 350 200 750 125\n115 500 358 200 375", "expectedOutput": "FF 1 2 5 3 5\nBF 6 2 5 4 5\nWF 5 5 2 3 -1" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "Which contiguous memory issue occurs when total free RAM is enough for a request, yet is scattered in small holes that aren't adjacent?",
+          "options": ["Internal fragmentation", "External fragmentation", "Thrashing", "Belady's anomaly"],
+          "answer": 1,
+          "explanation": "External fragmentation happens when free space exists across non-contiguous holes; it is resolved via Compaction or Paging."
+        }
+      ]
+    },
+    "u4-file-alloc": {
+      "title": "Lab 14: Sequential Contiguous File Block Allocator",
+      "difficulty": "Easy",
+      "prompt": "Simulate contiguous file allocation on a disk of `D` blocks (`0..D-1`). Process `Q` requests `(start len)`: if `start >= 0 && start + len <= D` and all blocks `start .. start + len - 1` are free (`0`), mark them allocated (`1`) and print `ALLOC <start> <start+len-1>`; otherwise print `FAIL`.",
+      "hint": "Check every block in `[start, start+len)` BEFORE marking any block as `1` so partial failed allocations don't corrupt the disk map.",
+      "pseudocode": "disk[D] = {0}\nFOR each (start, len):\n  check bounds & all disk[i]==0 for i in [start, start+len)\n  if ok -> mark 1, print ALLOC start (start+len-1)\n  else print FAIL",
+      "starterCode": "#include <stdio.h>\n\nint main() {\n    int D, Q; scanf(\"%d %d\", &D, &Q);\n    int disk[200] = {0};\n    // TODO: process Q file allocation requests (start, len)\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nint main() {\n    int D, Q; scanf(\"%d %d\", &D, &Q);\n    int disk[200] = {0};\n    for (int q = 0; q < Q; q++) {\n        int st, len; scanf(\"%d %d\", &st, &len);\n        int ok = (st >= 0 && len > 0 && st + len <= D);\n        for (int i = st; ok && i < st + len; i++) if (disk[i]) ok = 0;\n        if (ok) {\n            for (int i = st; i < st + len; i++) disk[i] = 1;\n            printf(\"ALLOC %d %d\\n\", st, st + len - 1);\n        } else {\n            printf(\"FAIL\\n\");\n        }\n    }\n    return 0;\n}",
+      "testCases": [
+        { "label": "Contiguous block conflict", "input": "20 3\n2 4\n4 3\n10 5", "expectedOutput": "ALLOC 2 5\nFAIL\nALLOC 10 14" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "Which file allocation method eliminates external fragmentation while supporting fast direct (random) block access via a per-file pointer block?",
+          "options": ["Contiguous Allocation", "Indexed Allocation", "Sequential-only Tape", "Bit Map Free List"],
+          "answer": 1,
+          "explanation": "Indexed Allocation places all block pointers in an Index Block (UNIX inode), avoiding external fragmentation and allowing O(1) direct block lookup."
+        }
+      ]
+    },
+    "u5-access-matrix": {
+      "title": "Unit 5 Cryptography Lab: RSA Keygen, Encryption & Verification",
+      "difficulty": "Medium",
+      "prompt": "Given two primes `p`, `q`, public exponent `e`, and plaintext integer `m < p*q`, compute `N = p*q`, `phi = (p-1)*(q-1)`, private key `d` (`(e*d) % phi == 1`), ciphertext `c = m^e mod N`, and recovered plaintext `dec = c^d mod N`. Print:\n`N=<N> d=<d> C=<c> M=<dec>`",
+      "hint": "Use repeated modular multiplication `(res * base) % mod` inside a loop of exponent iterations to avoid 32-bit `int` overflow!",
+      "pseudocode": "N = p*q; phi = (p-1)*(q-1)\nfind d in 1..phi-1 where (e*d)%phi == 1\nc = modpow(m, e, N); dec = modpow(c, d, N)\nprint N, d, c, dec",
+      "starterCode": "#include <stdio.h>\n\nlong long modpow(long long base, long long exp, long long mod) {\n    long long res = 1; base %= mod;\n    while (exp > 0) { if (exp & 1) res = (res * base) % mod; base = (base * base) % mod; exp >>= 1; }\n    return res;\n}\n\nint main() {\n    long long p, q, e, m; scanf(\"%lld %lld %lld %lld\", &p, &q, &e, &m);\n    // TODO: compute N, phi, d, c, dec\n    return 0;\n}",
+      "solutionCode": "#include <stdio.h>\n\nlong long modpow(long long base, long long exp, long long mod) {\n    long long res = 1; base %= mod;\n    while (exp > 0) { if (exp & 1) res = (res * base) % mod; base = (base * base) % mod; exp >>= 1; }\n    return res;\n}\n\nint main() {\n    long long p, q, e, m; scanf(\"%lld %lld %lld %lld\", &p, &q, &e, &m);\n    long long N = p * q, phi = (p - 1) * (q - 1), d = 1;\n    while ((e * d) % phi != 1) d++;\n    long long c = modpow(m, e, N), dec = modpow(c, d, N);\n    printf(\"N=%lld d=%lld C=%lld M=%lld\\n\", N, d, c, dec);\n    return 0;\n}",
+      "testCases": [
+        { "label": "Silberschatz p=7, q=13, e=5, m=69", "input": "7 13 5 69", "expectedOutput": "N=91 d=29 C=62 M=69" },
+        { "label": "RSA p=5, q=11, e=3, m=9", "input": "5 11 3 9", "expectedOutput": "N=55 d=27 C=14 M=9" }
+      ],
+      "lockQuestions": [
+        {
+          "q": "In RSA Digital Signatures, which key does the sender use to sign the message digest H(m)?",
+          "options": ["Receiver's public key", "Sender's private key", "Symmetric AES session key", "Shared lock key"],
+          "answer": 1,
+          "explanation": "A digital signature reverses encryption key order: the sender signs with their PRIVATE key so anyone holding the sender's PUBLIC key can verify authenticity and non-repudiation."
+        }
+      ]
+    }
+  },
+  "aliases": {
+    "u2-process-states": "u2-fork-count",
+    "u2-threads-overview": "u2-fork-count",
+    "u2-multithreading-models-libs": "u2-fork-count",
+    "os-lq-u2-1": "u2-fork-count",
+    "os-lq-u2-3": "u2-fork-count",
+    "u2-ipc-shared-mem": "u2-bounded-buffer",
+    "u2-sync-cs-peterson": "u2-bounded-buffer",
+    "u2-semaphores-monitors": "u2-bounded-buffer",
+    "u2-classic-sync-problems": "u2-bounded-buffer",
+    "os-lq-u2-2": "u2-bounded-buffer",
+    "os-lq-u2-4": "u2-bounded-buffer",
+    "os-lq-u2-5": "u2-bounded-buffer",
+    "u3-sched-concepts-criteria": "u3-cpu-scheduler",
+    "u3-sched-fcfs-sjf-priority": "u3-cpu-scheduler",
+    "os-lq-u3-1": "u3-cpu-scheduler",
+    "u3-sched-rr-mlq-realtime": "u3-rr-priority",
+    "os-lq-u3-2": "u3-rr-priority",
+    "u3-deadlock-bankers": "u3-bankers-safety",
+    "u3-deadlock-detection-recovery": "u3-bankers-safety",
+    "os-lq-u3-3": "u3-bankers-safety",
+    "u4-main-mem-alloc": "u4-mem-fit",
+    "os-lq-u4-1": "u4-mem-fit",
+    "u4-demand-paging-cow": "u4-page-replacement",
+    "os-lq-u4-4": "u4-page-replacement",
+    "u4-disk-sched-raid": "u4-disk-scheduler",
+    "os-lq-u4-5": "u4-disk-scheduler",
+    "u4-file-systems": "u4-file-alloc",
+    "os-lq-u4-6": "u4-file-alloc",
+    "u5-cryptography-auth": "u5-access-matrix",
+    "os-lq-u5-3": "u5-access-matrix",
+    "lab-2": "u2-fork-count",
+    "lab-4": "u2-bounded-buffer",
+    "lab-7": "u3-bankers-safety",
+    "lab-8": "u3-cpu-scheduler",
+    "lab-9": "u3-rr-priority",
+    "lab-10": "u4-page-replacement",
+    "lab-11": "u4-page-replacement",
+    "lab-12": "u4-mem-fit",
+    "lab-13": "u4-disk-scheduler",
+    "lab-14": "u4-file-alloc"
+  }
+}

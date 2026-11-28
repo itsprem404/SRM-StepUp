@@ -6,9 +6,11 @@ frontend/dist/
 
 # Local personal progress (created fresh per user)
 backend/data/progress.json
+backend/data/*/progress.json
 
 # Heavy local raw PDFs / textbooks / slides (kept local)
 Data Structures and Algorithm/
+Operating Systems/
 
 # Logs & OS files
 *.log

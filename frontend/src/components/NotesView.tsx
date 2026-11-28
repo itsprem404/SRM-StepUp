@@ -13,6 +13,7 @@ import AnimatedContent from './ui/AnimatedContent';
 import CodeBlock from './ui/CodeBlock';
 
 interface NotesViewProps {
+  subjectId?: string;
   initialUnit?: number;
   focusTopicId?: string;
   topics: TopicItem[];
@@ -23,6 +24,7 @@ interface NotesViewProps {
 }
 
 export default function NotesView({
+  subjectId = 'dsa',
   initialUnit = 1,
   focusTopicId,
   topics,
@@ -39,8 +41,8 @@ export default function NotesView({
   }, [initialUnit]);
 
   useEffect(() => {
-    api.getNotes().then(setNotes).catch(console.error);
-  }, []);
+    api.getNotes(undefined, subjectId).then(setNotes).catch(console.error);
+  }, [subjectId]);
 
   const current = notes.find((n) => n.unit === activeUnit);
   const activeTopic = focusTopicId

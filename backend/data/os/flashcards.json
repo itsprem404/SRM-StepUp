@@ -1,0 +1,338 @@
+[
+  {
+    "id": "os-fc-1",
+    "unit": 1,
+    "stars": 5,
+    "tag": "Kernel & Modes",
+    "front": "What are the mode bit values for User Mode vs Kernel Mode, and what happens when an error occurs in each?",
+    "back": "User Mode = 1 (crash kills only that user app). Kernel Mode = 0 (unhandled error can crash/halt the entire OS)."
+  },
+  {
+    "id": "os-fc-2",
+    "unit": 1,
+    "stars": 5,
+    "tag": "Interrupts & Trap",
+    "front": "Distinguish a hardware Interrupt from a Trap, and state where the Interrupt Vector Table (IVT) resides.",
+    "back": "Hardware Interrupt = asynchronous signal from I/O device/timer. Trap = synchronous software interrupt from error or system call. IVT resides in low memory."
+  },
+  {
+    "id": "os-fc-3",
+    "unit": 1,
+    "stars": 5,
+    "tag": "Memory Hierarchy",
+    "front": "Which storage level is the fastest in a computer's memory hierarchy?",
+    "back": "CPU Registers (faster than L1 Cache, Main Memory, SSD, and Magnetic Disk)."
+  },
+  {
+    "id": "os-fc-4",
+    "unit": 1,
+    "stars": 5,
+    "tag": "System Calls",
+    "front": "What are the 3 methods to pass parameters from a user program to the OS during a system call?",
+    "back": "1) CPU Registers, 2) Block/Table in memory (address passed in a register), 3) Stack (pushed by program, popped by OS)."
+  },
+  {
+    "id": "os-fc-5",
+    "unit": 1,
+    "stars": 5,
+    "tag": "OS Structures",
+    "front": "Compare Monolithic vs Microkernel OS structures on speed and fault isolation.",
+    "back": "Monolithic: all services in kernel space -> fast syscalls, poor fault isolation. Microkernel: only minimal IPC/sched/mem in kernel, rest in user space -> safer/modular, slower due to IPC overhead."
+  },
+  {
+    "id": "os-fc-6",
+    "unit": 1,
+    "stars": 5,
+    "tag": "System Boot",
+    "front": "Trace the boot sequence from power-on to OS execution.",
+    "back": "Power-on -> BIOS/UEFI POST -> Read MBR/GPT -> Load Bootstrap Loader (GRUB) -> Load Kernel into RAM -> Initialize IVT & start init/systemd."
+  },
+  {
+    "id": "os-fc-7",
+    "unit": 2,
+    "stars": 5,
+    "tag": "Process Memory",
+    "front": "What are the 4 sections of a process in memory, and which ones grow dynamically?",
+    "back": "Text (code), Data (globals/statics), Heap (grows upward via malloc), Stack (grows downward for function frames/locals)."
+  },
+  {
+    "id": "os-fc-8",
+    "unit": 2,
+    "stars": 5,
+    "tag": "fork() Trees",
+    "front": "If a process runs `for (i = 0; i < n; i++) fork();`, how many total processes and child processes are created?",
+    "back": "2^n total processes (including original parent) and 2^n - 1 child processes. fork() returns 0 to child, child PID (>0) to parent."
+  },
+  {
+    "id": "os-fc-9",
+    "unit": 2,
+    "stars": 5,
+    "tag": "State Transitions",
+    "front": "Can a Blocked/Waiting process transition directly to Running when I/O finishes?",
+    "back": "NO. A Blocked/Waiting process MUST move to Ready first and wait for the Short-Term Scheduler to dispatch it to Running."
+  },
+  {
+    "id": "os-fc-10",
+    "unit": 2,
+    "stars": 5,
+    "tag": "Mode vs Context Switch",
+    "front": "Compare mode switch time (t2) vs process context switch time (t1).",
+    "back": "t2 < t1 always. Mode switch stays within the same process; Context switch saves/restores the entire PCB and switches address space."
+  },
+  {
+    "id": "os-fc-11",
+    "unit": 2,
+    "stars": 4,
+    "tag": "Schedulers",
+    "front": "Which scheduler loads jobs from secondary storage to RAM, and which is the fastest?",
+    "back": "Long-Term Scheduler (Job Scheduler) loads disk -> RAM (controls degree of multiprogramming). Short-Term Scheduler (CPU Scheduler) is fastest."
+  },
+  {
+    "id": "os-fc-12",
+    "unit": 2,
+    "stars": 3,
+    "tag": "IPC & RPC",
+    "front": "What is a Rendezvous in Message Passing, and what does XDR solve in RPC?",
+    "back": "Rendezvous = blocking send + blocking receive with a zero-capacity buffer. XDR provides machine-independent data representation across heterogeneous systems."
+  },
+  {
+    "id": "os-fc-13",
+    "unit": 2,
+    "stars": 4,
+    "tag": "Threads & State",
+    "front": "Which resources are SHARED by threads of the same process vs PRIVATE to each thread?",
+    "back": "Shared: Code (Text), Data (globals), Heap, Open File Descriptors & Signals. Private per thread: Stack, Program Counter (PC), Registers, Thread ID."
+  },
+  {
+    "id": "os-fc-14",
+    "unit": 2,
+    "stars": 4,
+    "tag": "Amdahl's Law",
+    "front": "State Amdahl's Law formula and solve: 80% parallel code on 4 cores -> speedup?",
+    "back": "Speedup <= 1 / (S + (1 - S)/N). With S = 0.20 and N = 4: 1 / (0.20 + 0.80/4) = 1 / 0.40 = 2.5 times."
+  },
+  {
+    "id": "os-fc-15",
+    "unit": 2,
+    "stars": 4,
+    "tag": "Multithreading Models",
+    "front": "Which multithreading model stalls all threads on a single blocking syscall, and which model do Linux & Windows use?",
+    "back": "Many-to-One blocks all user threads on one blocking syscall and cannot use multicore parallelism. Linux & Windows implement One-to-One."
+  },
+  {
+    "id": "os-fc-16",
+    "unit": 2,
+    "stars": 5,
+    "tag": "Peterson & CS",
+    "front": "What are the 3 Critical-Section requirements, and how many processes does classic Peterson's solution handle?",
+    "back": "1) Mutual Exclusion, 2) Progress, 3) Bounded Waiting. Classic Peterson's solution is restricted to 2 processes (using flag[2] and turn)."
+  },
+  {
+    "id": "os-fc-17",
+    "unit": 2,
+    "stars": 5,
+    "tag": "Semaphores & Monitors",
+    "front": "A semaphore starts at 10; 15 P() and 17 V() operations execute. What is S? What defines a Weak semaphore?",
+    "back": "S = 10 - 15 + 17 = 12. A Weak semaphore does NOT specify the wakeup order of blocked processes from its waiting queue (Strong = FIFO)."
+  },
+  {
+    "id": "os-fc-18",
+    "unit": 2,
+    "stars": 5,
+    "tag": "Classic Sync",
+    "front": "In Bounded-Buffer semaphores, what are empty, full, and mutex initialized to? Why must wait(empty) precede wait(mutex)?",
+    "back": "empty = n (available slots), full = 0 (occupied slots), mutex = 1. Reversing wait(mutex) before wait(empty) deadlocks when the buffer is full."
+  },
+  {
+    "id": "os-fc-19",
+    "unit": 3,
+    "stars": 5,
+    "tag": "CPU Scheduling Criteria",
+    "front": "Give exact formulas for Turnaround Time (TAT), Waiting Time (WT), and Response Time (RT).",
+    "back": "TAT = Completion Time - Arrival Time. WT = TAT - Burst Time. RT = First CPU Start Time - Arrival Time."
+  },
+  {
+    "id": "os-fc-20",
+    "unit": 3,
+    "stars": 5,
+    "tag": "Convoy & Aging",
+    "front": "What causes the Convoy Effect in FCFS, and what fixes Starvation in Priority / SJF scheduling?",
+    "back": "Convoy Effect: short I/O-bound jobs waiting behind one long CPU-bound process in FCFS. Starvation is solved by Aging (gradually boosting priority over time)."
+  },
+  {
+    "id": "os-fc-21",
+    "unit": 3,
+    "stars": 4,
+    "tag": "RR & Real-Time",
+    "front": "What happens to Round Robin as time quantum q -> infinity? Contrast RMS vs EDF utilization.",
+    "back": "Very large q converts RR into FCFS. RMS assigns static priorities by shortest period (bound n*(2^(1/n)-1) < 100%); EDF uses dynamic earliest deadlines (100% optimal)."
+  },
+  {
+    "id": "os-fc-22",
+    "unit": 3,
+    "stars": 5,
+    "tag": "Deadlock Coffman",
+    "front": "Name the 4 necessary conditions for deadlock, and state when a cycle in a Resource-Allocation Graph GUARANTEES deadlock.",
+    "back": "1) Mutual Exclusion, 2) Hold and Wait, 3) No Preemption, 4) Circular Wait. A cycle guarantees deadlock ONLY if every resource in the cycle has a single instance."
+  },
+  {
+    "id": "os-fc-23",
+    "unit": 3,
+    "stars": 5,
+    "tag": "Deadlock Math",
+    "front": "6 tape drives exist and each process needs 2. What is the maximum number of processes guaranteed deadlock-free?",
+    "back": "R >= n*(m - 1) + 1 -> 6 >= n*(2 - 1) + 1 -> max n = 5 processes (if 6 run concurrently, each can hold 1 and wait forever)."
+  },
+  {
+    "id": "os-fc-24",
+    "unit": 3,
+    "stars": 5,
+    "tag": "Banker's Algorithm",
+    "front": "How is Need computed in Banker's Algorithm, what is its time complexity, and how does Initial Finish[i] differ from Deadlock Detection?",
+    "back": "Need = Max - Allocation; O(m * n^2). Banker's starts ALL Finish[i] = false (checks Need <= Work); Detection sets Finish[i] = true if Allocation_i == 0 (checks Request <= Work)."
+  },
+  {
+    "id": "os-fc-25",
+    "unit": 4,
+    "stars": 5,
+    "tag": "Fragmentation & Compaction",
+    "front": "Distinguish Internal vs External Fragmentation and name which memory scheme suffers each.",
+    "back": "Internal = wasted space inside an allocated block/page (Paging suffers internal). External = free memory split into non-contiguous holes (Contiguous/Segmentation; fixed by Compaction or Paging)."
+  },
+  {
+    "id": "os-fc-26",
+    "unit": 4,
+    "stars": 5,
+    "tag": "Paging & TLB",
+    "front": "How does a logical address split in Paging vs Segmentation, what does PTBR point to, and what is the TLB EAT formula?",
+    "back": "Paging splits into <Page # p, Offset d>; Segmentation into <Segment s, Offset d>. PTBR points to the Page Table in RAM. EAT = alpha*(m + eps) + (1 - alpha)*(2m + eps)."
+  },
+  {
+    "id": "os-fc-27",
+    "unit": 4,
+    "stars": 4,
+    "tag": "Inverted Page Table",
+    "front": "How many entries does an Inverted Page Table contain, and what trade-off does it make?",
+    "back": "One entry <pid, page#> per PHYSICAL frame in RAM (system-wide), dramatically reducing page table memory at the cost of slower lookup (mitigated via hashing + TLB)."
+  },
+  {
+    "id": "os-fc-28",
+    "unit": 4,
+    "stars": 5,
+    "tag": "Page Fault & COW",
+    "front": "Summarize the 6 steps to service a Page Fault and define Copy-on-Write (COW).",
+    "back": "1) Trap on invalid bit i -> 2) Verify legal ref -> 3) Find free frame -> 4) Disk read into frame -> 5) Set valid bit v & frame # -> 6) Restart instruction. COW shares pages on fork() until a write triggers copying."
+  },
+  {
+    "id": "os-fc-29",
+    "unit": 4,
+    "stars": 5,
+    "tag": "Belady's Anomaly",
+    "front": "Which page replacement algorithm exhibits Belady's Anomaly, and why do LRU and Optimal NEVER suffer it?",
+    "back": "FIFO can increase faults when given MORE frames (e.g., 1,2,3,4,1,2,5,1,2,3,4,5 jumps 9 -> 10 faults from 3 to 4 frames). LRU and Optimal satisfy the Stack Property (subset invariant)."
+  },
+  {
+    "id": "os-fc-30",
+    "unit": 4,
+    "stars": 5,
+    "tag": "Thrashing & Working Set",
+    "front": "What is Thrashing, what causes it, and how does the Working-Set condition D > m detect it?",
+    "back": "Thrashing is excessive paging where processes swap pages in/out instead of executing. Occurs when sum of active localities > physical frames (D = sum(WSS_i) > m -> swap out a process)."
+  },
+  {
+    "id": "os-fc-31",
+    "unit": 4,
+    "stars": 4,
+    "tag": "Buddy & Slab",
+    "front": "Why does Linux use the Slab Allocator over Buddy alone for small kernel structs like task_struct?",
+    "back": "Buddy rounds to powers of 2 (internal fragmentation). Slab pre-allocates typed caches of kernel structs across Full/Empty/Partial slabs -> zero fragmentation and instant reuse."
+  },
+  {
+    "id": "os-fc-32",
+    "unit": 4,
+    "stars": 5,
+    "tag": "Disk Scheduling",
+    "front": "Contrast SCAN vs C-SCAN vs LOOK on arm travel boundaries.",
+    "back": "SCAN reverses after hitting disk end (0 or N-1). C-SCAN sweeps to N-1, jumps to 0 without servicing, and scans upward again (return counts in SRM totals!). LOOK reverses at the furthest pending request instead of disk ends."
+  },
+  {
+    "id": "os-fc-33",
+    "unit": 4,
+    "stars": 5,
+    "tag": "RAID Levels",
+    "front": "Identify RAID 0, RAID 1, RAID 5, RAID 6, and RAID 1+0 in one phrase each.",
+    "back": "RAID 0 = Striping (no redundancy); RAID 1 = Mirroring (100% fault duplicate); RAID 5 = Distributed single parity (1 disk fail); RAID 6 = P+Q dual parity (2 fails); RAID 1+0 = Stripe of mirrors."
+  },
+  {
+    "id": "os-fc-34",
+    "unit": 4,
+    "stars": 5,
+    "tag": "FCB & Free Space",
+    "front": "What data structure holds file metadata (owner, permissions, block pointers), and what 4 structures implement Free-Space lists?",
+    "back": "File Control Block (FCB / UNIX inode). Free-space lists use Bit Map, Linked List, Grouping, or Counting (NOT Indexed)."
+  },
+  {
+    "id": "os-fc-35",
+    "unit": 5,
+    "stars": 5,
+    "tag": "Protection Principles",
+    "front": "State the Principle of Least Privilege and the MULTICS ring subset rule for Di and Dj when j < i.",
+    "back": "Least Privilege: users, programs & systems receive ONLY the minimal privileges needed to perform their task. MULTICS: j < i implies Di subseteq Dj (inner ring holds superset of outer ring rights)."
+  },
+  {
+    "id": "os-fc-36",
+    "unit": 5,
+    "stars": 5,
+    "tag": "Access Matrix",
+    "front": "In the Access Matrix model, what do Rows, Columns, and entry Access(k, l) represent?",
+    "back": "Rows = Protection Domains; Columns = Objects; Access(k, l) = set of operations a process executing in Domain k can invoke on Object l."
+  },
+  {
+    "id": "os-fc-37",
+    "unit": 5,
+    "stars": 5,
+    "tag": "Matrix Implementations",
+    "front": "Contrast Access Control Lists (ACLs) vs Capability Lists on how they slice the Access Matrix and ease of revocation.",
+    "back": "ACL = column slice per Object (easy revocation by deleting entry). Capability List = row slice per Domain like an unforgeable ticket (fast localized checking; revocation needs Back-pointers/Indirection/Keys/Reacquisition)."
+  },
+  {
+    "id": "os-fc-38",
+    "unit": 5,
+    "stars": 4,
+    "tag": "Capabilities & MAC",
+    "front": "Name the two classic capability-based OSes tested in PYQs, and contrast DAC vs MAC.",
+    "back": "Hydra and Cambridge CAP system. DAC (UNIX chmod/DACL) lets owners set permissions; MAC (SELinux/TrustedBSD) enforces system labels that even root cannot bypass."
+  },
+  {
+    "id": "os-fc-39",
+    "unit": 5,
+    "stars": 5,
+    "tag": "CIAAN Properties",
+    "front": "Expand CIAAN security properties and name one mechanism enforcing Authenticity vs Non-repudiation.",
+    "back": "Confidentiality (encryption), Integrity (hash/MAC), Availability (redundancy/DDoS protection), Authenticity (certificates/biometrics), Non-repudiation (digital signatures + timestamps)."
+  },
+  {
+    "id": "os-fc-40",
+    "unit": 5,
+    "stars": 5,
+    "tag": "Program vs Network Threats",
+    "front": "Differentiate Virus, Worm, Trap Door, and Logic Bomb cleanly.",
+    "back": "Virus = code fragment inside a host file (Virus Signature). Worm = standalone program spawning across networks. Trap Door = hidden auth bypass hole. Logic Bomb = condition-triggered malware."
+  },
+  {
+    "id": "os-fc-41",
+    "unit": 5,
+    "stars": 5,
+    "tag": "RSA & Digital Signatures",
+    "front": "How do RSA encryption and RSA Digital Signatures differ in which key (public vs private) the sender applies?",
+    "back": "Encryption: encrypt with receiver's PUBLIC key (k_e, N), decrypt with PRIVATE key (k_d, N). Digital Signature: sign H(m) with sender's PRIVATE key, anyone verifies with sender's PUBLIC key."
+  },
+  {
+    "id": "os-fc-42",
+    "unit": 5,
+    "stars": 5,
+    "tag": "Firewalls & Orange Book",
+    "front": "Which firewall inspects application-layer protocols like SMTP/HTTP, and list DoD Orange Book divisions from lowest to highest security?",
+    "back": "Application Proxy Firewall inspects app protocol I/O/syscalls. DoD levels (lowest to highest): D (Minimal) < C1/C2 (Discretionary + Audit) < B1/B2/B3 (Mandatory Labeled) < A1 (Formally Verified)."
+  }
+]

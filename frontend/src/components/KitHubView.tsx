@@ -72,7 +72,7 @@ export default function KitHubView({
                 <span className="text-zinc-900">Start here.</span>
               </h1>
               <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                Every DSA topic is starred by how often it repeated from May 2023 to Jun 2026.
+                Every {syllabus.courseName} topic is starred by how often it repeated across analyzed SRM papers.
                 Cover the 4★ and 5★ topics first, drill the 8 &amp; 15 mark outlines, then test yourself on ENDGAME mocks.
               </p>
               <div className="flex flex-wrap gap-2 pt-1 text-xs font-medium text-slate-600">

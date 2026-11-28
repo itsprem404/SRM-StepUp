@@ -1,0 +1,56 @@
+{
+  "title": "21CSC202J Operating Systems Night-Before Master Cheatsheet",
+  "subtitle": "All 5 Units & 15 Labs Complete • Verified Formulas, Complexity & Exam Traps (2023–2026)",
+  "priorityPath": [
+    { "unit": 1, "topics": ["OS Services & System Calls (10/10)", "Dual-Mode, Interrupts & Environments (10/10)", "OS Structures & System Booting (9/10)"] },
+    { "unit": 2, "topics": ["Process States, PCB & Context Switch (10/10)", "Sync, Peterson, Semaphores & Classic Problems (9/10)", "Threads & Amdahl's Law (6/10)", "IPC, Pipes & RPC (5/10)"] },
+    { "unit": 3, "topics": ["CPU Scheduling FCFS/SJF/Priority/RR & RMS/EDF (10/10)", "Deadlocks, RAG & Banker's Algorithm 15M (9/10)"] },
+    { "unit": 4, "topics": ["Virtual Memory & FIFO/LRU/OPT 15M (10/10)", "Paging/TLB/Segmentation & First/Best/Worst Fit (9/10)", "Disk Scheduling 15M, RAID & FCB/Files (9/10)"] },
+    { "unit": 5, "topics": ["Access Matrix, ACL/Capabilities & Least Privilege (10/10)", "CIAAN, Threats (Virus/Worm/Trap Door), RSA/Signatures, Firewalls & DoD D-A1 (10/10)"] }
+  ],
+  "complexityTable": [
+    { "ds": "Mode Switch vs Process Switch", "time": "t2 < t1", "space": "Same PCB vs Full PCB", "note": "User<->Kernel mode switch is much faster than switching processes" },
+    { "ds": "fork() Loop (n iterations)", "time": "2^n processes", "space": "2^n - 1 children", "note": "fork() returns 0 in child, >0 child PID in parent" },
+    { "ds": "Shared Memory vs Msg Passing", "time": "Mem Bus vs Syscall", "space": "Shared Seg vs Queue", "note": "Zero-capacity + blocking send/recv = Rendezvous" },
+    { "ds": "Threads: Shared vs Private", "time": "~30x faster create", "space": "Per-thread Stack/PC", "note": "Threads share Code, Data, Heap & open files; private Stack & Registers" },
+    { "ds": "CPU Schedulers", "time": "SJF Optimal Avg WT", "space": "Ready Queue / PQ", "note": "FCFS -> Convoy Effect; Priority -> Starvation solved by Aging; RR big q -> FCFS" },
+    { "ds": "Real-Time: RMS vs EDF", "time": "RMS<=82.8%(2) / EDF 100%", "space": "Static vs Dynamic Prio", "note": "RMS shorter period = higher prio; EDF earliest deadline = higher prio" },
+    { "ds": "Banker's & Matrix Detection", "time": "O(m * n^2)", "space": "n x m matrices", "note": "Need = Max - Alloc; Wait-For Graph cycle check is O(n^2)" },
+    { "ds": "Paging vs Segmentation", "time": "TLB 1+eps+m hit", "space": "Internal vs External", "note": "Paging uses fixed frames (internal frag); Segmentation uses base+limit (external frag)" },
+    { "ds": "FIFO / OPT / LRU Replacement", "time": "O(f) to O(1) hash+DLL", "space": "f physical frames", "note": "FIFO suffers Belady's Anomaly; LRU & OPT satisfy Stack Property (no anomaly)" },
+    { "ds": "Disk Scheduling (6 Algos)", "time": "LOOK/SSTF lowest seek", "space": "Track queue", "note": "SCAN/C-SCAN touch 0/maxCyl; LOOK/C-LOOK stop at min/max pending track" },
+    { "ds": "Access Matrix: ACL vs Capability", "time": "ACL check on open()", "space": "Col vs Row slice", "note": "ACL = column per object (easy revoke); Capability = row per domain (localized)" },
+    { "ds": "Symmetric AES vs Asymmetric RSA", "time": "Fast bulk vs Slow O(k^3)", "space": "1 secret vs Public/Private", "note": "RSA encrypts with public key; Digital Signatures sign H(m) with private key" }
+  ],
+  "formulas": [
+    "Sequential fork() count: Total = 2^n | Child processes = 2^n - 1",
+    "Bounded-Buffer circular full check: (in + 1) % N == out | Empty: in == out",
+    "Amdahl's Law: Speedup <= 1 / (S + (1 - S) / N)  [S = serial portion, N = cores]",
+    "Semaphore final value: S_final = S_init - count(P) + count(V)",
+    "CPU Scheduling: TAT = CT - AT | WT = TAT - BT | RT = FirstCPU - AT",
+    "Deadlock-free minimum resources: R >= n * (m - 1) + 1  |  Banker's Need = Max - Alloc",
+    "TLB Effective Access Time: EAT = alpha*(m + eps) + (1 - alpha)*(2m + eps)",
+    "Demand Paging EAT: EAT = (1 - p)*ma + p*pfst  |  Working-Set Thrashing: D = sum(WSS_i) > m",
+    "Disk Positioning Time = Seek Time + Rotational Latency (avg = 0.5 * 60/RPM)",
+    "RSA Math: N = p*q, phi = (p-1)(q-1), k_e*k_d mod phi = 1 | Encrypt: m^k_e mod N | Sign: H(m)^k_d mod N"
+  ],
+  "codeSnippets": [
+    { "title": "Peterson's 2-Process Entry/Exit", "code": "flag[i] = true;\nturn = j;\nwhile (flag[j] && turn == j) ;\n/* CRITICAL SECTION */\nflag[i] = false;" },
+    { "title": "Banker's Safety Check Loop", "code": "// Init Work = Available, Finish[i] = false\n// Pick i with !Finish[i] && Need[i] <= Work:\nWork[j] += Allocation[i][j];\nFinish[i] = true; // SAFE iff all Finish[i] == true" },
+    { "title": "SCAN vs LOOK Disk Travel (Moving Up -> maxCyl)", "code": "// SCAN:  (maxCyl - head) + (maxCyl - minLeftReq)\n// LOOK:  (maxRightReq - head) + (maxRightReq - minLeftReq)\n// C-SCAN:(maxCyl - head) + maxCyl + maxLeftReq" },
+    { "title": "RSA Worked Keygen & Sign Check", "code": "// p=7, q=13 -> N=91, phi=72; choose k_e=5 -> k_d=29 (5*29 mod 72 = 1)\n// Enc(69) = 69^5 mod 91 = 62  |  Dec(62) = 62^29 mod 91 = 69" }
+  ],
+  "mustKnowMcqLines": [
+    "Core of OS = Kernel; fastest memory hierarchy = CPU Registers; Trap = software interrupt.",
+    "Waiting/Blocked process NEVER jumps to Running — must enter Ready first; mode switch t2 < context t1.",
+    "Threads of same process do NOT share Stack (they share Code, Data, Heap & File Descriptor Table).",
+    "Peterson's = 2 processes; Monitor = 1 active process at a time; Weak semaphore = unspecified wakeup order.",
+    "Convoy Effect = FCFS; Aging fixes Starvation; RAG cycle guarantees deadlock ONLY for single-instance.",
+    "MMU translates virtual->physical; PTBR points to page table; Compaction fixes External Fragmentation.",
+    "FIFO suffers Belady's Anomaly; LRU stack puts referenced page on top (bottom = LRU victim).",
+    "Thrashing = excessive paging activity; RAID 1 = mirroring; FCB stores file info; Free-space NOT Indexed.",
+    "Access Matrix Rows = Domains, Columns = Objects; Principle of Least Privilege = minimal rights needed.",
+    "Virus needs host file (Virus Signature); Worm is standalone spawning over network; DoS is NOT a program threat.",
+    "Capability systems = Hydra & Cambridge CAP; Revocation = Removing permission; DoD Security: D < C < B < A."
+  ]
+}

@@ -5,11 +5,13 @@ import type { FlashcardItem, ProgressState } from '../types';
 import StarRating from './ui/StarRating';
 
 interface FlashcardsViewProps {
+  subjectId?: string;
   progress: ProgressState;
   onToggleMastered: (cardId: string) => void;
 }
 
 export default function FlashcardsView({
+  subjectId = 'dsa',
   progress,
   onToggleMastered,
 }: FlashcardsViewProps) {
@@ -21,14 +23,14 @@ export default function FlashcardsView({
 
   useEffect(() => {
     api
-      .getFlashcards(unit, highOnly)
+      .getFlashcards(unit, highOnly, subjectId)
       .then((res) => {
         setCards(res);
         setIdx(0);
         setFlipped(false);
       })
       .catch(console.error);
-  }, [unit, highOnly]);
+  }, [unit, highOnly, subjectId]);
 
   const card = cards[idx];
   const masteredSet = new Set(progress.masteredFlashcards);
@@ -61,7 +63,7 @@ export default function FlashcardsView({
               Active Recall Deck
             </div>
             <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
-              DSA Flashcards
+              {subjectId.toUpperCase()} Flashcards
             </h1>
             <p className="text-xs text-slate-500">
               Tap card or press Space to flip • Arrow keys to navigate •{' '}

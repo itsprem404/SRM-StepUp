@@ -1,0 +1,210 @@
+{
+  "unit": 1,
+  "title": "Introduction & Operating System Structures",
+  "subtitle": "What an OS does, interrupts and dual-mode protection, computing environments, OS services and system calls, kernel data structures, OS architectures (monolithic, layered, microkernel), and system booting.",
+  "paperFrequencyNote": "Unit 1 accounts for 4 Part-A MCQs + 1 Part-B 8-mark pair in every 21CSC202J paper (Services, System Calls, OS Structures, and Booting appeared in 9–10 of 10 analyzed papers).",
+  "sections": [
+    {
+      "id": "u1-what-is-os",
+      "topicId": "u1-org-arch-modes",
+      "heading": "What Operating Systems Do & 4-Layer Computer System View",
+      "simpleIntuition": "Hardware (CPU, RAM, disk) only understands raw voltage and binary commands. The Operating System acts as a traffic police officer and translator between your apps (browser, compiler) and the hardware so multiple programs run safely without colliding.",
+      "summary": "An Operating System (OS) is system software that manages computer hardware, provides an execution environment for application programs, and acts as an intermediary between users and hardware.",
+      "keyPoints": [
+        "Four Components of a Computer System: Hardware (CPU, memory, I/O devices) -> Operating System -> System & Application Programs (compilers, editors, browsers) -> Users (people, machines, other computers).",
+        "Two Core Roles of an OS: (1) Resource Allocator — decides fairly and efficiently which process gets CPU time, memory space, file storage, and I/O devices; (2) Control Program — supervises user program execution to prevent errors and improper hardware use.",
+        "Kernel Definition: The one program running at all times on the computer (loaded at boot and resident in RAM until shutdown). Everything else is either a system program or an application program.",
+        "User View vs System View: Single-user PCs optimize convenience/responsiveness; mainframes and servers optimize resource utilization and throughput."
+      ],
+      "table": {
+        "headers": ["Layer", "Component", "Primary Responsibility", "Examples"],
+        "rows": [
+          ["Top (4)", "Users", "Solve problems using software", "End users, embedded sensors, batch operators"],
+          ["3", "Application & System Programs", "Define how resources solve user tasks", "GCC compiler, bash shell, Chrome, DBMS"],
+          ["2", "Operating System (Kernel)", "Control & coordinate hardware across apps", "Linux kernel, Windows NT kernel, XNU"],
+          ["Bottom (1)", "Hardware", "Provide raw computing resources", "CPU cores, RAM, SSD/HDD, network card"]
+        ]
+      },
+      "examTip": "In 8-mark Unit 1 answers ('Define OS with neat diagram'), always draw the 4-layer stack (Users -> System/Application Programs -> Operating System -> Hardware) and state both roles: Resource Allocator and Control Program."
+    },
+    {
+      "id": "u1-comp-org",
+      "topicId": "u1-org-arch-modes",
+      "heading": "Computer-System Organization, Interrupts & Storage Hierarchy",
+      "simpleIntuition": "Instead of the CPU staring idly at a slow keyboard or hard disk waiting for data, a device controller handles the transfer into a local buffer and rings a bell (an Interrupt) the instant it finishes.",
+      "summary": "How CPUs, device controllers, shared system buses, interrupts, DMA, and tiered storage interact concurrently.",
+      "keyPoints": [
+        "Concurrent CPU & I/O: Each device controller (disk, USB, display) manages a device type with local buffer storage and registers; CPU and controllers execute concurrently competing for memory cycles.",
+        "Interrupt Mechanism: Device controller informs CPU it finished by asserting an Interrupt on the IRQ line. CPU saves its Program Counter (PC), jumps via the Interrupt Vector Table (IVT, located in low memory) to the Interrupt Service Routine (ISR), and resumes.",
+        "Interrupt vs Trap: A hardware interrupt is asynchronous (from timer, disk, keyboard); a Trap (exception) is a software-generated synchronous interrupt caused by an error (divide-by-zero, invalid memory) or a user request (system call).",
+        "Direct Memory Access (DMA): For high-speed bulk transfers (disks), DMA controller transfers entire blocks directly between controller buffer and RAM, issuing only ONE interrupt per block instead of one per byte.",
+        "Storage Hierarchy (Fastest/Smallest/Volatile -> Slowest/Largest/Non-Volatile): CPU Registers -> L1/L2/L3 Cache -> Main Memory (RAM) -> SSD / Flash -> Magnetic Disk -> Optical/Tape."
+      ],
+      "table": {
+        "headers": ["Level", "Volatility", "Speed", "Managed By"],
+        "rows": [
+          ["CPU Registers", "Volatile", "Fastest (< 1 ns)", "Compiler / CPU ISA"],
+          ["Cache (L1/L2/L3)", "Volatile", "Very fast (~1–10 ns)", "Hardware MMU / cache controller"],
+          ["Main Memory (RAM)", "Volatile", "Fast (~50–100 ns)", "Operating System"],
+          ["SSD / Magnetic Disk", "Non-volatile", "Slow (µs to ms)", "OS Storage & File System"]
+        ]
+      },
+      "examTip": "Repeated MCQ trap: 'Which is fastest in the memory hierarchy?' -> CPU Registers (NOT L1 Cache or Main Memory). Also remember IVT sits in low memory, and device controllers signal completion via an Interrupt."
+    },
+    {
+      "id": "u1-comp-arch",
+      "topicId": "u1-org-arch-modes",
+      "heading": "Computer-System Architecture (Single, Multiprocessor & Clustered)",
+      "simpleIntuition": "One chef in a kitchen is a single-processor system; multiple chefs sharing the same pantry and stove is a multiprocessor (SMP); multiple separate kitchens linked by a hallway taking orders together is a clustered system.",
+      "summary": "Classification of computer systems by number of CPUs, memory sharing, and fault tolerance.",
+      "keyPoints": [
+        "Single-Processor Systems: One main general-purpose CPU executing a single instruction stream (may have special-purpose device controllers like disk or GPU processors).",
+        "Multiprocessor Systems (Tightly Coupled): Two or more CPUs sharing the computer bus, clock, memory, and peripherals. Advantages: Increased throughput, Economy of scale, Increased reliability (graceful degradation / fault tolerance).",
+        "Asymmetric (AMP) vs Symmetric Multiprocessing (SMP): In AMP, a master processor schedules and assigns tasks to slave processors; in SMP, each processor runs an identical OS copy and is peer/self-scheduling.",
+        "Multicore vs Multiprocessor: Placing multiple processing cores on a single physical chip (faster on-chip communication, lower power) vs multiple separate CPU sockets.",
+        "Clustered Systems (Loosely Coupled): Two or more individual computer systems (nodes) joined over a LAN/SAN sharing storage. Asymmetric clustering keeps one node in hot-standby failover; Symmetric clustering runs applications on all nodes concurrently (used for High Availability & HPC)."
+      ],
+      "examTip": "Nov 2024 Q21a asked for two ways a database cluster manages shared disk access — explain Asymmetric (hot-standby) vs Symmetric clustering plus Distributed Lock Manager (DLM) to prevent conflicting disk writes."
+    },
+    {
+      "id": "u1-os-ops-modes",
+      "topicId": "u1-org-arch-modes",
+      "heading": "OS Operations, Multiprogramming, Time-Sharing & Dual-Mode",
+      "simpleIntuition": "If user code could overwrite the OS or loop forever, one buggy app would freeze the whole machine. Dual-mode puts a hardware padlock (mode bit = 1 for User, 0 for Kernel) so risky instructions only run inside the kernel.",
+      "summary": "How multiprogramming and time-sharing keep the CPU busy, and how dual-mode + timers protect the OS from errant processes.",
+      "keyPoints": [
+        "Batch Systems: Group similar jobs offline and execute sequentially without user interaction (low CPU utilization when a job waits for I/O).",
+        "Multiprogramming: Keeps multiple jobs in RAM simultaneously; when the running job waits for I/O, the OS switches CPU to another job — primary goal is to maximize CPU utilization.",
+        "Time-Sharing (Multitasking): Logical extension of multiprogramming where CPU switches rapidly among jobs using time slices so users can interact with each program (optimizes response time).",
+        "Dual-Mode Operation: Hardware mode bit distinguishes User Mode (bit = 1, non-privileged instructions) from Kernel / Supervisor Mode (bit = 0, privileged instructions like I/O, halt, timer load, memory-map edits).",
+        "Fault Impact Difference: An error/illegal instruction in User Mode traps to the OS and terminates ONLY that offending application; an unhandled error in Kernel Mode can crash the entire OS (kernel panic / BSOD).",
+        "Timer Protection: A hardware timer interrupts the CPU after a fixed period (or decrements counter to 0) so no user process can hog the CPU infinitely."
+      ],
+      "table": {
+        "headers": ["Property", "User Mode (mode bit = 1)", "Kernel Mode (mode bit = 0)"],
+        "rows": [
+          ["Hardware / Memory Access", "Restricted to process's own address space", "Unrestricted access to all RAM & hardware"],
+          ["Instruction Set", "Non-privileged instructions only", "Both privileged & non-privileged instructions"],
+          ["Transition Mechanism", "Return from system call / interrupt", "System call trap, interrupt, or boot"],
+          ["Crash / Error Impact", "Only the offending user process fails", "Whole Operating System may crash/halt"]
+        ]
+      },
+      "examTip": "HOD Unit-1 note explicitly highlights: 'User mode vs Kernel mode (4 marks) AND what happens when an error comes in both.' Always include the mode bit (1 vs 0) and crash scope!"
+    },
+    {
+      "id": "u1-comp-env",
+      "topicId": "u1-org-arch-modes",
+      "heading": "OS Management Scope, Computing Environments & Open-Source OS",
+      "simpleIntuition": "Modern OSes power everything from smartwatches and bank mainframes to cloud VMs. Knowing the computing environment tells you what the OS prioritizes: strict deadlines, network transparency, or elastic scaling.",
+      "summary": "Core OS management subsystems, modern computing environments, and open-source operating systems.",
+      "keyPoints": [
+        "Four Core Management Subsystems: (1) Process Management (create/delete, suspend/resume, sync, IPC, deadlock), (2) Memory Management (track free/used RAM, allocate/deallocate, paging), (3) Storage & File Management (files, directories, free space, disk scheduling), (4) Protection & Security (authorization, authentication).",
+        "Traditional vs Mobile Computing: Desktops/servers vs smartphones/tablets (ARM SoCs, touch UI, power constraints, GPS/gyro sensors, iOS & Android).",
+        "Distributed Systems & Client–Server vs Peer-to-Peer (P2P): Distributed systems network independent computers into a cohesive system. Client–server separates requesters and service providers; P2P lets every node act as both client and server (e.g., Gnutella, BitTorrent).",
+        "Real-Time Embedded Systems: Dedicated devices (washing machines, missile guidance, automotive ECUs) with strict timing bounds — Hard Real-Time (zero deadline misses tolerated, e.g., airbag/flight control) vs Soft Real-Time (occasional deadline miss tolerable, e.g., audio/video streaming).",
+        "Virtualization & Cloud Computing: VMM/Hypervisor runs guest OSes on shared hardware; Cloud delivers SaaS, PaaS, and IaaS elastically over the Internet.",
+        "Open-Source Operating Systems: Source code freely inspectable/modifiable under GPL/BSD licenses (GNU/Linux, FreeBSD, OpenSolaris) — faster security auditing and customization vs closed-source proprietary OSes."
+      ],
+      "examTip": "Jul 2024 Q21a & May 2023 P2 Q21a ask to compare Batch, Time-Sharing, Parallel/Multiprocessor, and Distributed systems (2 marks each = 8M). Keep 3 crisp bullets per type: definition, primary goal, example."
+    },
+    {
+      "id": "u1-services",
+      "topicId": "u1-services-syscalls",
+      "heading": "Operating-System Services & User–OS Interfaces",
+      "simpleIntuition": "OS services come in two buckets: 'User helpers' (running programs, reading files, networking, UI) and 'System caretakers' (fairly sharing CPU/RAM, tracking usage bills, blocking unauthorized access).",
+      "summary": "The standard set of OS services helpful to users and to system efficiency, plus CLI, GUI, and Batch interfaces.",
+      "keyPoints": [
+        "Services Helpful to the User (6): (1) User Interface (CLI/Shell, GUI, Touch, Batch), (2) Program Execution (load into RAM, run, terminate normally/abnormally), (3) I/O Operations (abstract device drivers), (4) File-System Manipulation (read, write, create, delete, permissions), (5) Communications (shared memory or message passing), (6) Error Detection (CPU/memory/I/O/user errors).",
+        "Services for Efficient System Operation (3): (1) Resource Allocation (CPU cycles, RAM, files, I/O across concurrent users), (2) Accounting (track resource usage for billing or tuning), (3) Protection & Security (control internal access & authenticate external users).",
+        "User–OS Interfaces: Command-Line Interface / Command Interpreter (Shell: bash, zsh, cmd — fetches and executes text commands; NOT part of kernel in most OSes), Graphical User Interface (GUI: desktop metaphor with mouse/touch), Batch Interface (commands placed in script files executed non-interactively)."
+      ],
+      "examTip": "Appeared as an 8M/10M question in Dec 2023, May 2024, May 2025, Nov 2025, and May 2026! Organize your answer clearly into 'Services for Users' (6 items) and 'Services for System Efficiency' (3 items) — also note 'Compilation' is NOT an OS service (May 2026 Q2 MCQ)."
+    },
+    {
+      "id": "u1-syscalls",
+      "topicId": "u1-services-syscalls",
+      "heading": "System Calls, APIs, Parameter Passing & Syscall Categories",
+      "simpleIntuition": "A user program cannot talk directly to the hard disk or create a new process on its own. It calls a standard C library function (API), which triggers a software trap (System Call) to politely ask the Kernel to do the privileged job.",
+      "summary": "Programming interface to OS services: how APIs invoke system calls, 3 parameter-passing methods, and the 6 major categories of system calls.",
+      "keyPoints": [
+        "API vs System Call: Programmers write against high-level APIs — Win32 (Windows), POSIX (Linux/UNIX/macOS), Java API (JVM) — for portability; the API wraps low-level system calls (software interrupt/trap) into kernel mode.",
+        "System Call Execution Flow: Caller places syscall number + args -> executes trap instruction -> CPU switches to kernel mode (mode bit = 0) -> kernel looks up syscall table -> executes handler -> returns to user mode (mode bit = 1).",
+        "3 Parameter Passing Methods: (1) Registers (fastest, limited count); (2) Block/Table in memory with its starting address passed in a register (Linux/Solaris); (3) Stack (pushed by program, popped off by OS).",
+        "Category 1 — Process Control: fork(), exec(), wait(), exit(), abort(), load(), execute(), get/set process attributes.",
+        "Category 2 — File Management: open(), read(), write(), close(), lseek(), create(), delete(), get/set file attributes.",
+        "Category 3 — Device Management: request/release device, ioctl(), read(), write(), reposition, logically attach/detach.",
+        "Category 4 — Information Maintenance: getpid(), alarm(), sleep(), get/set time or date, get/set system/process/device data.",
+        "Category 5 — Communications: pipe(), shmget(), mmap(), create/delete connection, send/receive messages.",
+        "Category 6 — Protection: chmod(), umask(), chown(), setuid()."
+      ],
+      "table": {
+        "headers": ["Category", "POSIX / Linux Calls", "Windows Win32 Calls"],
+        "rows": [
+          ["Process Control", "fork(), exit(), wait()", "CreateProcess(), ExitProcess(), WaitForSingleObject()"],
+          ["File Manipulation", "open(), read(), write(), close()", "CreateFile(), ReadFile(), WriteFile(), CloseHandle()"],
+          ["Device Manipulation", "ioctl(), read(), write()", "SetConsoleMode(), ReadConsole(), WriteConsole()"],
+          ["Info Maintenance", "getpid(), alarm(), sleep()", "GetCurrentProcessId(), SetTimer(), Sleep()"],
+          ["Communication", "pipe(), shmget(), mmap()", "CreatePipe(), CreateFileMapping(), MapViewOfFile()"],
+          ["Protection", "chmod(), umask(), chown()", "SetFileSecurity(), InitializeSecurityDescriptor()"]
+        ]
+      },
+      "codeTitle": "System Call Flow: File Copy & lseek() Positioning (C / POSIX)",
+      "code": "// Typical file-copy sequence invokes multiple OS system calls:\n// 1. write() prompt to stdout  -> 2. read() source filename\n// 3. open() source (trap)     -> 4. open()/creat() destination\n// 5. loop: read() -> write()  -> 6. close() both files\n\n// Exam numerical from handwritten notes (0-indexed file '1234567890abcdefghij'):\n// lseek(fd, 10, SEEK_CUR); // moves cursor from 0 -> index 10 ('a')\n// lseek(fd, 5, SEEK_SET);  // resets cursor to index 5 ('6') from start!",
+      "examTip": "In Nov 2024 Q21b(ii), 'System Call vs Library Function': a library function (e.g. strlen, printf formatting) runs in user space and may or may not invoke a syscall; a system call always traps into kernel mode."
+    },
+    {
+      "id": "u1-sysprog-kds",
+      "topicId": "u1-org-arch-modes",
+      "heading": "System Programs & Kernel Data Structures",
+      "simpleIntuition": "System programs are the ready-made toolkit sitting above syscalls (file managers, compilers, editors, shells). Inside the kernel itself, the OS tracks every process and open file using classic data structures like linked lists, trees, and bitmaps.",
+      "summary": "Categories of system programs/utilities and the core data structures used inside OS kernels.",
+      "keyPoints": [
+        "System Programs (System Utilities): Provide a convenient environment for program development and execution; users mostly see system programs rather than raw syscalls.",
+        "Categories of System Programs: File management (mkdir, cp, rm), Status information (date, uptime, free memory), File modification (vi, nano), Programming-language support (gcc, gdb, assemblers), Program loading & execution (loaders, linkers), Communications (ssh, ftp, browsers), Background services (daemons/subsystems).",
+        "Kernel Data Structures: Arrays (fixed size), Singly/Doubly/Circular Linked Lists (ready/wait queues, PCBs), Binary Search Trees & Red-Black Trees (Linux CFS scheduler uses an RB-tree), Hash Functions/Maps (inode/page caches), Bitmaps (1 bit per resource unit, e.g., free disk block tracking)."
+      ],
+      "examTip": "Remember the 3 core kernel tables highlighted in handwritten notes: Process Table (all PCBs), Open-File Table (status, offset, v-node/i-node pointers), and Memory/Frame Tables."
+    },
+    {
+      "id": "u1-structures",
+      "topicId": "u1-structures-boot",
+      "heading": "Operating-System Structures (Simple, Monolithic, Layered, Microkernel, Hybrid)",
+      "simpleIntuition": "How should you organize millions of lines of OS code? Put everything in one big fast room (Monolithic), stack it like onion rings (Layered), keep only essentials in the kernel and push drivers outside (Microkernel), or mix them (Hybrid).",
+      "summary": "Architectural organization of OS kernels comparing Simple, Monolithic, Layered, Microkernel, Loadable Kernel Modules, and Hybrid designs.",
+      "keyPoints": [
+        "Simple Structure (MS-DOS): No strict separation of modules or dual-mode hardware protection; applications could access basic I/O routines directly (fragile).",
+        "Monolithic Structure (Original UNIX, Linux): All OS services (scheduling, memory, file system, device drivers) run inside a single large kernel address space. Fast execution (direct function calls/syscalls), but one driver bug can crash the entire system and maintenance is complex.",
+        "Layered Approach (THE OS): OS divided into N layers (Layer 0 = Hardware, Layer N = User Interface); each layer uses services only of lower layers. Easier debugging and modularity, but hard to define strict hierarchy without circular dependencies and slower due to layer-crossing overhead.",
+        "Microkernel (Mach, QNX): Moves non-essential services (file systems, drivers, networking) out of kernel into user space, leaving only minimal IPC, basic memory management, and CPU scheduling in kernel. High security, reliability, and extensibility; slower due to user-space IPC overhead.",
+        "Loadable Kernel Modules (LKMs — Linux, Solaris): Object-oriented core kernel dynamically loads/unloads modules (drivers, file systems) at runtime — combines modularity with monolithic speed (zero IPC overhead).",
+        "Hybrid Systems (Windows NT, macOS/Darwin, Android): Combine microkernel/Mach messaging with monolithic BSD/kernel performance layers."
+      ],
+      "table": {
+        "headers": ["Architecture", "Where Services Run", "Strength", "Weakness"],
+        "rows": [
+          ["Monolithic", "All in kernel space", "Fastest syscall/module calls", "Poor fault isolation; huge codebase"],
+          ["Layered", "Ordered kernel rings 0..N", "Clean modularity & debugging", "Strict layering hard; extra call overhead"],
+          ["Microkernel", "Minimal kernel + user servers", "High reliability, security, portable", "Frequent IPC context switches slow it down"],
+          ["Modules (LKM)", "Core kernel + runtime plugins", "Modular AND fast (no IPC penalty)", "Faulty module can still crash kernel"]
+        ]
+      },
+      "examTip": "Appeared in May 2025 Q21b & May 2026 Q21a! Always include a neat block diagram for Layered (concentric rings) and Microkernel (user servers talking via Microkernel IPC) alongside pros/cons."
+    },
+    {
+      "id": "u1-design-debug-gen-boot",
+      "topicId": "u1-structures-boot",
+      "heading": "OS Design, Debugging, Generation (SYSGEN) & System Boot",
+      "simpleIntuition": "When you press the power button, RAM is completely empty. A tiny permanent program in ROM (BIOS/UEFI) wakes up, checks the hardware (POST), finds the Bootloader on disk, and loads the OS kernel into RAM.",
+      "summary": "Design separation of Policy vs Mechanism, kernel/app debugging tools, SYSGEN hardware configuration, and the multi-stage System Boot sequence.",
+      "keyPoints": [
+        "Design Goals: User goals (convenient, easy to learn, reliable, safe, fast) vs System goals (easy to design, implement, maintain, flexible, error-free, efficient).",
+        "Policy vs Mechanism: Mechanism determines HOW to do something; Policy determines WHAT will be done (e.g., Timer hardware = mechanism; setting quantum = 20ms vs 100ms = policy). Separating them maximizes flexibility.",
+        "Implementation: Early OSes written in Assembly; modern OSes mostly in C/C++ with small assembly stubs for boot/context-switch — easier to port and maintain.",
+        "OS Debugging: Finding/fixing errors and tuning performance; Application failure creates a Core Dump; Kernel failure creates a Crash Dump; tools include strace/dtrace, log files, and kernel profilers.",
+        "OS Generation (SYSGEN): Configuring/compiling an OS image for a specific hardware platform (CPU type, RAM size, available devices, OS options) from source or precompiled modules.",
+        "System Boot Process (Cold vs Warm Boot): (1) Power-on triggers ROM/EPROM firmware (BIOS/UEFI); (2) POST (Power-On Self Test) checks RAM/devices; (3) Firmware reads MBR/GPT Sector 0 to load the Bootstrap Program / Bootloader (e.g., GRUB, Windows Boot Manager — supports multi-OS choice); (4) Bootloader loads the OS kernel into RAM and jumps to its start address; (5) Kernel initializes IVT, drivers, and spawns PID 1 (init/systemd)."
+      ],
+      "examTip": "Nov 2025 Q21a(ii) & Jul 2025 Q21b specifically tested System Booting and how a Bootstrap Loader lets users choose between multiple installed OSes (dual-boot menu before loading the chosen kernel)."
+    }
+  ]
+}

@@ -16,6 +16,8 @@ interface HeaderProps {
   activeView: StudyView;
   onNavigate: (view: StudyView) => void;
   totalFiles: number;
+  courseCode?: string;
+  courseShortName?: string;
 }
 
 const NAV_ITEMS: { id: StudyView; label: string; icon: typeof BookOpen }[] = [
@@ -31,7 +33,13 @@ const NAV_ITEMS: { id: StudyView; label: string; icon: typeof BookOpen }[] = [
   { id: 'resources', label: 'Vault', icon: FileSearch },
 ];
 
-export default function Header({ activeView, onNavigate, totalFiles }: HeaderProps) {
+export default function Header({
+  activeView,
+  onNavigate,
+  totalFiles,
+  courseCode = '21CSC201J',
+  courseShortName = 'DSA',
+}: HeaderProps) {
   const isDirectory = activeView === 'subjects';
 
   return (
@@ -77,7 +85,7 @@ export default function Header({ activeView, onNavigate, totalFiles }: HeaderPro
                 className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap text-left"
               >
                 <span className="text-sm font-bold tracking-tight text-zinc-900">
-                  21CSC201J · DSA
+                  {courseCode} · {courseShortName}
                 </span>
               </button>
             </div>

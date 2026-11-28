@@ -5,19 +5,21 @@ import type { CheatsheetData, CodeLabChallenge } from '../types';
 import CodeBlock from './ui/CodeBlock';
 
 interface CheatsheetViewProps {
+  subjectId?: string;
   resolveChallenge: (id?: string) => CodeLabChallenge | undefined;
   onTryCodeLab: (challenge: CodeLabChallenge) => void;
 }
 
 export default function CheatsheetView({
+  subjectId = 'dsa',
   resolveChallenge,
   onTryCodeLab,
 }: CheatsheetViewProps) {
   const [sheet, setSheet] = useState<CheatsheetData | null>(null);
 
   useEffect(() => {
-    api.getCheatsheet().then(setSheet).catch(console.error);
-  }, []);
+    api.getCheatsheet(subjectId).then(setSheet).catch(console.error);
+  }, [subjectId]);
 
   if (!sheet) {
     return (

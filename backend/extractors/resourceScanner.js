@@ -4,8 +4,11 @@ const { PDFParse } = require('pdf-parse');
 const mammoth = require('mammoth');
 const AdmZip = require('adm-zip');
 
-const RESOURCE_ROOT = path.resolve(__dirname, '../../Data Structures and Algorithm');
-const OUTPUT_PATH = path.resolve(__dirname, '../data/extractedResources.json');
+const DEFAULT_RESOURCE_ROOT = path.resolve(__dirname, '../../Data Structures and Algorithm');
+const DEFAULT_OUTPUT_DIR = path.resolve(__dirname, '../data');
+
+// Maintain backwards-compatible export name
+const RESOURCE_ROOT = DEFAULT_RESOURCE_ROOT;
 
 function decodeXmlEntities(str) {
   return str
@@ -103,12 +106,16 @@ function walkFiles(dir, baseDir = dir) {
   return results;
 }
 
-async function runExtraction({ skipTextbooks = true } = {}) {
-  if (!fs.existsSync(RESOURCE_ROOT)) {
-    throw new Error(`Resource directory not found: ${RESOURCE_ROOT}`);
+async function runExtraction({
+  skipTextbooks = true,
+  resourceRoot = DEFAULT_RESOURCE_ROOT,
+  outputDir = DEFAULT_OUTPUT_DIR,
+} = {}) {
+  if (!fs.existsSync(resourceRoot)) {
+    throw new Error(`Resource directory not found: ${resourceRoot}`);
   }
 
-  const allFiles = walkFiles(RESOURCE_ROOT);
+  const allFiles = walkFiles(resourceRoot);
   const extracted = [];
 
   for (const { full, rel } of allFiles) {
@@ -158,7 +165,7 @@ async function runExtraction({ skipTextbooks = true } = {}) {
 
   const summary = {
     generatedAt: new Date().toISOString(),
-    resourceRoot: RESOURCE_ROOT,
+    resourceRoot,
     totalFiles: extracted.length,
     byCategory: extracted.reduce((acc, f) => {
       acc[f.category] = (acc[f.category] || 0) + 1;
@@ -171,11 +178,12 @@ async function runExtraction({ skipTextbooks = true } = {}) {
     files: extracted.map(({ fullText, ...meta }) => meta),
   };
 
-  fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
-  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(summary, null, 2));
+  const outputPath = path.join(outputDir, 'extractedResources.json');
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(summary, null, 2));
 
   // Save full extracted text separately so the main summary stays fast to read
-  const fullTextPath = path.resolve(__dirname, '../data/extractedTexts.json');
+  const fullTextPath = path.join(outputDir, 'extractedTexts.json');
   const textMap = {};
   for (const f of extracted) {
     if (f.fullText) textMap[f.id] = f.fullText;

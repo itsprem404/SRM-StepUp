@@ -1,0 +1,156 @@
+[
+  {
+    "id": "u1-services-syscalls",
+    "unit": 1,
+    "title": "OS Services, System Calls & Types",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 10M",
+    "summary": "User and system OS services, CLI/GUI/Batch interfaces, syscall trap flow, parameter passing (registers, block, stack), and the 6 categories of system calls (POSIX & Win32)."
+  },
+  {
+    "id": "u1-org-arch-modes",
+    "unit": 1,
+    "title": "OS Fundamentals, Dual-Mode, Types & Computing Environments",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "4-layer computer system diagram, interrupts & DMA, storage hierarchy, dual-mode (user bit 1 vs kernel bit 0), Batch/Multiprogramming/Time-Sharing/Real-Time/Clustered OS, and kernel data structures."
+  },
+  {
+    "id": "u1-structures-boot",
+    "unit": 1,
+    "title": "OS Structures, Design, Generation & System Booting",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Simple, Monolithic, Layered, Microkernel, Loadable Kernel Modules & Hybrid structures, Policy vs Mechanism, SYSGEN, OS debugging, and POST/MBR/Bootstrap booting sequence."
+  },
+  {
+    "id": "u2-process-pcb",
+    "unit": 2,
+    "title": "Process Concept, State Transitions, PCB & Schedulers",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Program vs process, Text/Data/Heap/Stack layout, 5-state & 7-state transitions, PCB fields, Context Switch steps, LTS/STS/MTS schedulers, and fork()/exec()/wait() process trees."
+  },
+  {
+    "id": "u2-ipc-client-server",
+    "unit": 2,
+    "title": "Interprocess Communication (IPC), Pipes, Sockets & RPC",
+    "stars": 3,
+    "paperCount": 5,
+    "totalPapers": 10,
+    "papers": ["Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Jul 2024", "May 2024"],
+    "marksPattern": "1M, 8M",
+    "summary": "Independent vs cooperating processes, Shared Memory circular bounded buffer, Message Passing (direct/indirect, blocking/non-blocking, buffering), ordinary/named pipes, sockets, and RPC/XDR."
+  },
+  {
+    "id": "u2-threads",
+    "unit": 2,
+    "title": "Threads, Multithreading Models & Concurrency",
+    "stars": 4,
+    "paperCount": 6,
+    "totalPapers": 10,
+    "papers": ["Nov 2025", "May 2025", "Nov 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Shared vs per-thread state, Concurrency vs Parallelism, Amdahl's Law speedup numericals, Many-to-One / One-to-One / Many-to-Many / Two-level models, Pthreads/Win32/Java, OpenMP/GCD, TLS & Scheduler Activations."
+  },
+  {
+    "id": "u2-sync",
+    "unit": 2,
+    "title": "Process Synchronization, Peterson, Semaphores & Classic Problems",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Race conditions, Critical-Section 3 requirements, Peterson's 2-process proof, hardware test_and_set/compare_and_swap, Mutex spinlocks, Binary/Counting & Weak/Strong Semaphores, Monitors, Bounded-Buffer, Readers-Writers & Dining Philosophers."
+  },
+  {
+    "id": "u3-cpu-scheduling",
+    "unit": 3,
+    "title": "CPU Scheduling Algorithms, Real-Time RMS/EDF & Dispatching",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "CPU-I/O bursts, Dispatcher, CT/TAT/WT/RT & Throughput criteria, Gantt numericals for FCFS (Convoy Effect), SJF/SRTF, Priority (Starvation + Aging), Round Robin, MLQ/MLFQ, SMP Load Balancing & Real-Time RMS vs EDF."
+  },
+  {
+    "id": "u3-deadlocks",
+    "unit": 3,
+    "title": "Deadlocks: RAG, Prevention, Banker's Algorithm & Recovery",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "4 Coffman necessary conditions, Resource-Allocation Graph cycle rules, Deadlock Prevention methods, Safe vs Unsafe state, Banker's Safety & Resource-Request 15M matrices, Wait-For Graph/Matrix Detection & Termination/Preemption Recovery."
+  },
+  {
+    "id": "u4-mem-paging-seg",
+    "unit": 4,
+    "title": "Main Memory, First/Best/Worst Fit, Segmentation, Paging & TLB",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Base/Limit & MMU binding, Swapping, First/Best/Worst Fit fragmentation & Compaction, 2D Segmentation (STBR/STLR), Paging bit-slicing, PTBR, TLB EAT formulas & Hierarchical/Hashed/Inverted Page Tables."
+  },
+  {
+    "id": "u4-virtual-mem-replace",
+    "unit": 4,
+    "title": "Virtual Memory, Demand Paging, FIFO/LRU/Optimal & Thrashing",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "6-step Page Fault routine, Demand Paging EAT, Copy-on-Write, FIFO/OPT/LRU page-fault traces, Belady's Anomaly, Second-Chance Clock, Working-Set Thrashing control, mmap() & Buddy/Slab allocators."
+  },
+  {
+    "id": "u4-disk-raid-files",
+    "unit": 4,
+    "title": "Disk Scheduling (FCFS/SSTF/SCAN/LOOK), RAID & File Systems",
+    "stars": 5,
+    "paperCount": 9,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023"],
+    "marksPattern": "1M, 8M, 15M",
+    "summary": "Seek/Rotational access math, Swap & Formatting, FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK head movement, RAID 0-6 & 1+0, FCB/inode, Access methods, Directory trees & Contiguous/Linked/Indexed file allocation."
+  },
+  {
+    "id": "u5-protection-access-matrix",
+    "unit": 5,
+    "title": "System Protection, Access Matrix, ACL/Capabilities & RBAC/MAC",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "Goals & Least Privilege, MULTICS Rings & UNIX setuid, Access Matrix (copy/owner/control), Global Table/ACL/Capability/Lock-Key implementations, 4 Revocation schemes, RBAC, MAC, Hydra/CAP & JVM Stack Inspection."
+  },
+  {
+    "id": "u5-security-crypto-threats",
+    "unit": 5,
+    "title": "CIAAN Security, Program/Network Threats, RSA/AES, Firewalls & DoD Levels",
+    "stars": 5,
+    "paperCount": 10,
+    "totalPapers": 10,
+    "papers": ["May 2026", "Nov 2025", "Jul 2025 (Set B)", "Jul 2025 (Set A)", "May 2025", "Nov 2024", "Jul 2024", "May 2024", "Dec 2023", "May 2023"],
+    "marksPattern": "1M, 8M",
+    "summary": "CIAAN core properties, Trojan/Trap Door/Logic Bomb/Buffer Overflow/Virus/Worm/DoS/Port Scan, Symmetric AES vs Asymmetric RSA & Digital Signatures, OTP/MFA auth, IDS, Application Proxy Firewalls & Orange Book D-A1."
+  }
+]

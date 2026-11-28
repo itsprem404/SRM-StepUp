@@ -3,7 +3,7 @@ import { ExternalLink, FileText, RefreshCw, Search } from 'lucide-react';
 import { api } from '../api';
 import type { ResourceFileMeta } from '../types';
 
-export default function ResourcesView() {
+export default function ResourcesView({ subjectId = 'dsa' }: { subjectId?: string }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [files, setFiles] = useState<ResourceFileMeta[]>([]);
@@ -12,7 +12,7 @@ export default function ResourcesView() {
 
   const load = (q: string, cat: string) => {
     api
-      .getResources(q, cat)
+      .getResources(q, cat, subjectId)
       .then((res) => {
         setFiles(res.files);
         setCategories(['All', ...Object.keys(res.byCategory)]);
@@ -23,12 +23,12 @@ export default function ResourcesView() {
   useEffect(() => {
     const t = setTimeout(() => load(query, category), 160);
     return () => clearTimeout(t);
-  }, [query, category]);
+  }, [query, category, subjectId]);
 
   const handleRescan = async () => {
     setScanning(true);
     try {
-      await api.rescanResources();
+      await api.rescanResources(subjectId);
       load(query, category);
     } finally {
       setScanning(false);
@@ -125,7 +125,7 @@ export default function ResourcesView() {
 
             <div className="mt-3 flex justify-end">
               <a
-                href={`/api/resources/file?path=${encodeURIComponent(f.relativePath)}`}
+                href={`/api/resources/file?subject=${encodeURIComponent(subjectId)}&path=${encodeURIComponent(f.relativePath)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-bold text-zinc-900 hover:underline"

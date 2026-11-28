@@ -1,0 +1,234 @@
+{
+  "unit": 2,
+  "title": "Process Management, Threads & Synchronization",
+  "subtitle": "Complete Unit 2 coverage (Parts 04–07): Process states, PCB & schedulers, IPC (Shared Memory, Message Passing, Pipes/Sockets/RPC), Multicore & Multithreading models, Critical Section, Peterson's solution, Hardware locks, Semaphores, Monitors & Classic Problems.",
+  "paperFrequencyNote": "Process Management/PCB & Process Synchronization each appeared in 9–10 of 10 analyzed 21CSC202J papers; Multithreading appeared in 6 of 10.",
+  "sections": [
+    {
+      "id": "u2-process-layout",
+      "topicId": "u2-process-pcb",
+      "heading": "Process Concept (Active vs Passive) & Memory Layout",
+      "simpleIntuition": "A program file (like chrome.exe sitting on your SSD) is just a dead recipe on paper — passive. Double-clicking it loads it into RAM with its own stack, heap, and CPU Program Counter: now it is a live cooking session (a Process).",
+      "summary": "Definition of a process as a program in execution and its 4-section virtual address space layout.",
+      "keyPoints": [
+        "Program vs Process: A program is a passive entity stored as an executable file on disk; a process is an active entity with a Program Counter (PC), registers, and allocated resources.",
+        "Four Memory Sections of a Process: (1) Text section — compiled executable instructions (read-only); (2) Data section — global and static variables; (3) Heap — dynamically allocated memory during runtime (malloc/calloc, grows upward); (4) Stack — temporary data: local variables, function parameters, return addresses (grows downward).",
+        "Same Program, Multiple Processes: Running two instances of a text editor creates two separate processes with identical Text sections, but independent Data, Heap, and Stack."
+      ],
+      "table": {
+        "headers": ["Section", "Contents", "Size Behaviour", "Example"],
+        "rows": [
+          ["Text", "Compiled machine code instructions", "Fixed at load time", "main(), helper() instructions"],
+          ["Data", "Initialized & uninitialized global/static vars", "Fixed at compile/load time", "int globalCount = 0;"],
+          ["Heap", "Dynamic runtime allocations", "Grows upward dynamically", "malloc(), new Node()"],
+          ["Stack", "Function call frames, locals, return addr", "Grows/shrinks downward", "int x; parameters, PC return"]
+        ]
+      },
+      "examTip": "MCQs frequently ask: 'A ___ is an active entity whereas ___ is a passive entity' -> Process, program (Jul 2024 Q3, May 2022 Q2). Also remember Text holds program code and PC points to the next instruction."
+    },
+    {
+      "id": "u2-process-states",
+      "topicId": "u2-process-pcb",
+      "heading": "Process States, Lifecycle & Operations (fork, exec, wait, exit)",
+      "simpleIntuition": "Just like a student at an advising desk: you arrive (New), wait in the hallway line (Ready), talk to the advisor (Running), step aside to wait for a form signature (Waiting), and leave when done (Terminated).",
+      "summary": "5-state and 7-state (suspended) process transition diagrams plus POSIX process creation and termination operations.",
+      "keyPoints": [
+        "Five Primary States: New (being created) -> Ready (in RAM, waiting for CPU) -> Running (instructions executing on CPU) -> Waiting/Blocked (waiting for I/O or event) -> Terminated (finished execution).",
+        "7-State Extension (Swapping): Suspend-Ready and Suspend-Wait when the Medium-Term Scheduler swaps processes out of RAM to backing store.",
+        "Illegal/Invalid Transitions: A Waiting/Blocked process CANNOT jump directly to Running — it MUST go back to Ready first after I/O completes (tested in Dec 2023 Q5!).",
+        "fork() System Call: Creates a child process duplicating the parent's address space. Returns 0 to the child, >0 (child's PID) to the parent, and -1 on failure.",
+        "n Sequential fork() Formula: Executing n sequential fork() calls creates 2^n total processes (and 2^n - 1 child processes).",
+        "exec(), wait(), exit(): exec() overlays the process's memory space with a new program; wait() blocks parent until a child terminates (returns child PID); exit() terminates process and releases resources.",
+        "Zombie vs Orphan Process: A Zombie has terminated but still has an entry in the process table because the parent hasn't called wait() yet. An Orphan is a running child whose parent terminated before it (adopted by init/systemd)."
+      ],
+      "codeTitle": "fork(), getpid(), getppid() & wait() Process Tree Simulator (C)",
+      "code": "#include <stdio.h>\n// Conceptual POSIX Lab 2 pattern (fork returns 0 in child, childPid > 0 in parent):\n// pid_t pid = fork();\n// if (pid == 0) printf(\"Child PID=%d Parent=%d\\n\", getpid(), getppid());\n// else if (pid > 0) { wait(NULL); printf(\"Parent %d reaped %d\\n\", getpid(), pid); }\n\n// Exam numerical formula: n sequential fork() calls -> 2^n processes total\nint totalProcesses(int n) {\n    return 1 << n; // 2^n total (1 parent + (2^n - 1) children)\n}",
+      "examTip": "Guaranteed MCQ from Nov 2024 Q7 & Jun 2023 Q3: 'for(i = 0; i < n; i++) fork();' creates 2^n total processes (including parent) and 2^n - 1 child processes!"
+    },
+    {
+      "id": "u2-pcb-context-switch",
+      "topicId": "u2-process-pcb",
+      "heading": "Process Control Block (PCB) & Context Switching",
+      "simpleIntuition": "When the CPU pauses Process A to run Process B, it writes down a 'bookmark' for Process A — where it stopped (PC), its register scratchpad, and open files — inside a folder called the PCB so A can resume later without losing a single bit.",
+      "summary": "The kernel data structure representing each process (PCB) and the exact sequence of actions during a CPU context switch.",
+      "keyPoints": [
+        "PCB Contents: (1) Process State, (2) Process Number (PID), (3) Program Counter (address of next instruction), (4) CPU Registers (accumulators, index, stack pointers), (5) CPU Scheduling info (priority, queue pointers), (6) Memory-management info (base/limit, page tables), (7) Accounting info (CPU time used, limits), (8) I/O Status info (allocated devices, open files).",
+        "Context Switch Steps: (1) Interrupt or syscall traps CPU from P0 to OS kernel; (2) Kernel saves P0's current CPU state (PC, registers, state) into PCB0; (3) Scheduler selects next ready process P1; (4) Kernel reloads P1's saved state from PCB1 into CPU registers & updates memory map; (5) Jump to PCB1's PC to resume P1.",
+        "Context-Switch Overhead: Pure overhead (CPU does zero useful user work during the switch). Depends on hardware memory speed, register count, and whether multiple register sets exist.",
+        "Mode Switch vs Process (Context) Switch (Jul 2024 Q21b(ii)): Mode switch changes CPU privilege (User <-> Kernel) within the SAME process (faster: t2 < t1); Process switch changes the active process/address space (slower: t1 > t2)."
+      ],
+      "examTip": "Jul 2024 Q4 & Jun 2023 Q4 MCQ: If t2 = time to switch user/kernel mode and t1 = time to switch between two processes, then ALWAYS t2 < t1! Also note PCB does NOT store the Bootstrap program (Jul 2025 Set B Q20)."
+    },
+    {
+      "id": "u2-queues-schedulers",
+      "topicId": "u2-process-pcb",
+      "heading": "Process Scheduling Queues & Schedulers (LTS, STS, MTS)",
+      "simpleIntuition": "Think of a hospital: patients enter the waiting room (Job Queue), move into exam rooms waiting for the doctor (Ready Queue), wait for X-ray results (Device Queue), or step outside temporarily when beds are full (Medium-Term Swapper).",
+      "summary": "How the OS organizes waiting processes in linked queues of PCBs and selects them via Long-, Short-, and Medium-Term Schedulers.",
+      "keyPoints": [
+        "Three Scheduling Queues: (1) Job Queue — all processes in the system; (2) Ready Queue — processes residing in RAM ready and waiting to execute; (3) Device (Wait) Queues — processes blocked waiting for a specific I/O device.",
+        "Long-Term Scheduler (Job Scheduler): Loads processes from secondary storage (job pool) into RAM. Runs infrequently (seconds/minutes), controls the Degree of Multiprogramming, and balances I/O-bound vs CPU-bound jobs.",
+        "Short-Term Scheduler (CPU Scheduler): Selects which Ready process gets the CPU next. Runs very frequently (milliseconds) — therefore MUST be extremely fast. Hands control via the Dispatcher.",
+        "Medium-Term Scheduler (Swapper): Swaps partially executed processes out of RAM to disk (and back in later) to reduce the degree of multiprogramming or free memory.",
+        "I/O-Bound vs CPU-Bound Process: I/O-bound spends more time doing I/O with many short CPU bursts; CPU-bound spends more time computing with few long CPU bursts."
+      ],
+      "table": {
+        "headers": ["Scheduler", "Alias", "Frequency", "Primary Role"],
+        "rows": [
+          ["Long-Term (LTS)", "Job Scheduler", "Slow (seconds/min)", "Admits jobs from disk -> RAM; sets degree of multiprogramming"],
+          ["Short-Term (STS)", "CPU Scheduler", "Fastest (ms)", "Picks Ready process -> Running on CPU (via Dispatcher)"],
+          ["Medium-Term (MTS)", "Swapper", "Moderate", "Swaps processes RAM <-> Backing Store to manage memory load"]
+        ]
+      },
+      "examTip": "Repeated MCQ trio: Fastest scheduler = Short-Term Scheduler (Jul 2025 Q7); Scheduler loading from disk to RAM = Long-Term Scheduler (Nov 2024 Q3, Jul 2024 Q8); Module giving CPU control after STS picks = Dispatcher."
+    },
+    {
+      "id": "u2-ipc-shared-mem",
+      "topicId": "u2-ipc-client-server",
+      "heading": "Interprocess Communication (IPC) & Shared Memory Model",
+      "simpleIntuition": "By default, OS isolates processes so one can't corrupt another's RAM. When two processes need to collaborate, they either set up a shared whiteboard in RAM (Shared Memory) or pass sealed envelopes through the OS post office (Message Passing).",
+      "summary": "Independent vs cooperating processes, motivation for cooperation, and the Shared-Memory Bounded-Buffer Producer-Consumer model.",
+      "keyPoints": [
+        "Independent vs Cooperating Processes: Independent processes cannot affect or be affected by others; Cooperating processes share data and can affect one another.",
+        "4 Reasons for Process Cooperation: Information sharing, Computation speedup (parallelism on multicore), Modularity, Convenience.",
+        "Shared Memory IPC: Processes ask the kernel once to map a common shared memory region into their address spaces (e.g., POSIX shm_open + mmap, System V shmget). After setup, ALL reads/writes run at full memory speed without kernel intervention — synchronization is the programmer's responsibility.",
+        "Bounded Buffer Mechanics: Circular array buffer[BUFFER_SIZE] with pointers `in` (next free write slot) and `out` (next full read slot). Empty when `in == out`; Full when `(in + 1) % BUFFER_SIZE == out` (holds at most BUFFER_SIZE - 1 items without a separate counter)."
+      ],
+      "codeTitle": "Bounded-Buffer Shared Memory Circular Queue (C)",
+      "code": "#define BUFFER_SIZE 5\nint buffer[BUFFER_SIZE];\nint in = 0, out = 0;\n\nint produce(int item) {\n    if ((in + 1) % BUFFER_SIZE == out) return 0; // buffer full\n    buffer[in] = item;\n    in = (in + 1) % BUFFER_SIZE;\n    return 1;\n}\n\nint consume(int *item) {\n    if (in == out) return 0; // buffer empty\n    *item = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n    return 1;\n}",
+      "examTip": "Notice how Bounded-Buffer circular indexing `(in + 1) % BUFFER_SIZE == out` mirrors Circular Queues! Also remember: Shared Memory needs kernel help only at setup, whereas Message Passing invokes the kernel on every send/receive."
+    },
+    {
+      "id": "u2-ipc-msg-passing",
+      "topicId": "u2-ipc-client-server",
+      "heading": "Message Passing: Naming, Synchronization & Buffering",
+      "simpleIntuition": "In Message Passing, processes never touch each other's memory. Instead, they call send(msg) and receive(msg) through the OS kernel — either addressing a process directly by name, or dropping messages into a shared mailbox.",
+      "summary": "Message-passing IPC primitives (send/receive), direct vs indirect communication, blocking vs non-blocking semantics, and queue buffering capacities.",
+      "keyPoints": [
+        "Core Operations: send(message) and receive(message) — works across both single-machine and distributed networked processes without shared memory.",
+        "Direct Communication: Processes explicitly name each other — Symmetric (`send(P, msg)` & `receive(Q, msg)`) or Asymmetric (`send(P, msg)` & `receive(id, msg)`). Exactly one link exists automatically per pair.",
+        "Indirect Communication (Mailboxes / Ports): Messages are sent to and received from shared abstract mailboxes (`send(A, msg)`, `receive(A, msg)`). Allows many-to-many sharing and easier link management.",
+        "Synchronization Modes: Blocking (Synchronous) — blocking send waits until receiver gets message, blocking receive waits until message arrives; Non-blocking (Asynchronous) — sender continues immediately, receiver returns valid message or NULL.",
+        "Rendezvous: When BOTH send and receive are blocking with a zero-capacity queue.",
+        "Buffering Capacities: (1) Zero capacity (max 0 messages — sender must block/rendezvous); (2) Bounded capacity (finite n messages — sender blocks only if full); (3) Unbounded capacity (infinite queue — sender never blocks)."
+      ],
+      "table": {
+        "headers": ["Dimension", "Shared Memory", "Message Passing"],
+        "rows": [
+          ["Kernel Involvement", "Setup only (attach segment)", "Every send() and receive() syscall"],
+          ["Speed (Large Data)", "Faster (direct memory bus)", "Slower (kernel copying overhead)"],
+          ["Sync Responsibility", "User / programmer manages locks", "OS handles basic sync & safety"],
+          ["Distributed Systems", "Not directly across machines", "Works natively across networks"]
+        ]
+      },
+      "examTip": "Jul 2025 Q6 MCQ: 'Which two operations are provided by the IPC facility?' -> send & receive message. May 2025 Q8 MCQ: 'IPC method allowing communication without shared memory?' -> Pipes (message-passing stream)."
+    },
+    {
+      "id": "u2-client-server-ipc",
+      "topicId": "u2-ipc-client-server",
+      "heading": "Client–Server Communication: Pipes, Sockets & RPC",
+      "simpleIntuition": "Pipes connect processes on the same PC like a garden hose; Sockets connect apps across the Internet using IP + Port; RPC lets your code call a function on a remote server as if it were a local function.",
+      "summary": "Practical IPC and client-server communication mechanisms: Ordinary/Named Pipes, Sockets, and Remote Procedure Calls (RPC).",
+      "keyPoints": [
+        "Ordinary Pipes (Anonymous): Unidirectional byte stream (`pipe(fd)` creates `fd[0]` read, `fd[1]` write); requires parent-child relationship on the same machine; disappears when processes finish.",
+        "Named Pipes (FIFOs): Bidirectional (half-duplex on UNIX, full on Win32), no parent-child relationship needed, persists in the file system until explicitly deleted.",
+        "Sockets: Defined as an endpoint for communication identified by IP address + Port number (e.g., `161.25.19.8:1625`). Well-known ports `< 1024` (SSH 22, FTP 21, HTTP 80). Connection-oriented TCP vs connectionless UDP.",
+        "Remote Procedure Calls (RPC): Abstracts network communication so calling a remote service looks like a normal procedure call. Client Stub packs parameters (**Marshalling**) into a machine-independent format such as **XDR** (External Data Representation) so big-endian and little-endian machines agree on integers/strings; Server Stub unpacks and invokes the remote function.",
+        "RPC Failure Semantics: Unlike local calls, network calls can fail or duplicate — handled via At-Most-Once (timestamps/sequence numbers) or Exactly-Once (ACK + protocol) semantics, plus Matchmaker/Port-mapper binding."
+      ],
+      "examTip": "Jul 2025 Set B Q12 MCQ verbatim: 'To solve the problem of data representation on different systems, RPCs define ___' -> Machine-independent representation of data (XDR). Also know the 4 pipe design issues (May 2022 Q26a(ii)): unidirectional vs bidirectional, half vs full duplex, parent-child relationship required?, network support?."
+    },
+    {
+      "id": "u2-threads-overview",
+      "topicId": "u2-threads",
+      "heading": "Multithreading, Shared vs Private Thread State, Multicore & Amdahl's Law",
+      "simpleIntuition": "If a Process is a house with its own kitchen and rooms (RAM & open files), Threads are roommates living inside it: they share the kitchen and fridge (Code, Data, Heap, Files) so talking is instant, while each roommate keeps their own private bookmark and backpack (PC, Registers, Stack).",
+      "summary": "Definition of a thread as a lightweight basic unit of CPU utilization, what resources threads share vs own privately, concurrency vs parallelism, and Amdahl's Law.",
+      "keyPoints": [
+        "Thread Basics & Context Cost: A thread is a lightweight execution unit within a process comprising a Thread ID, Program Counter (PC), Register Set, and Stack. Creating/managing a thread in Linux/Solaris is ~30x faster and context switching ~5x faster than a heavy process.",
+        "Shared vs Private State (Guaranteed MCQ — Dec 2023 Q7!): Threads of the SAME process SHARE **Code (Text) section**, **Data section (globals/statics)**, **Heap**, and **OS resources (open files, file descriptor table, signals)**. Each thread has its OWN **Stack**, **Program Counter**, **Registers**, and **Thread ID**.",
+        "Four Multithreading Benefits: Responsiveness (UI keeps responding while background work blocks), Resource Sharing (implicit shared memory), Economy (cheaper creation/context switch), Scalability (exploits multiple CPU cores).",
+        "Concurrency vs Parallelism: **Concurrency** supports multiple tasks making progress by interleaving on 1 core; **Parallelism** runs multiple tasks simultaneously on multiple physical cores.",
+        "Amdahl's Law (Nov 2024 Q4 Numerical!): Maximum speedup from adding cores: Speedup <= 1 / (S + (1 - S) / N), where S = serial fraction (not parallelizable) and N = processing cores. As N -> infinity, Speedup approaches 1/S."
+      ],
+      "codeTitle": "Amdahl's Law Worked Check (SRM Nov 2024 Q4)",
+      "code": "// Question: An application is 80% parallelizable and runs on N = 4 cores.\n// What is the speedup?\n// Parallel fraction (1 - S) = 0.80  =>  Serial portion S = 1 - 0.80 = 0.20\n// Speedup = 1 / (0.20 + 0.80 / 4) = 1 / (0.20 + 0.20) = 1 / 0.40 = 2.5 times!",
+      "examTip": "Remember BOTH top MCQs: Dec 2023 Q7 'Which is NOT shared by threads of the same process?' -> Stack (Address space & File Descriptor Table ARE shared). Nov 2024 Q4 '80% parallel on 4 cores' -> S = 0.20 -> Speedup = 2.5 times."
+    },
+    {
+      "id": "u2-multithreading-models-libs",
+      "topicId": "u2-threads",
+      "heading": "Multithreading Models, Thread Libraries, Implicit Threading & Issues",
+      "simpleIntuition": "User threads are lightweight actors backstage; kernel threads are physical stages managed by the OS. You can squeeze all actors onto 1 stage (Many-to-One), give every actor a dedicated stage (One-to-One), or dynamically schedule them across a shared pool of stages (Many-to-Many).",
+      "summary": "User vs Kernel threads, Many-to-One / One-to-One / Many-to-Many / Two-level mappings, Pthreads/Win32/Java, Thread Pools/OpenMP/GCD, TLS & Scheduler Activations.",
+      "keyPoints": [
+        "Many-to-One Model: Many user threads map to ONE kernel thread (Solaris Green Threads, GNU Portable Threads). Fast user-space switching, but ONE blocking syscall freezes the whole process and CANNOT run in parallel on multicore.",
+        "One-to-One Model: Each user thread creates a dedicated kernel thread (**Windows**, **Linux**, **Solaris 9+**). Allows true multicore parallelism and non-blocking concurrency, at the cost of kernel thread creation overhead.",
+        "Many-to-Many & Two-Level Models: Multiplexes M user threads onto <= M kernel threads (combines flexibility + concurrency without excessive kernel threads). **Two-level model** additionally allows binding a critical user thread to a dedicated kernel thread (IRIX, HP-UX).",
+        "Thread Libraries: **POSIX Pthreads** (`pthread_create`, `pthread_join`, IEEE 1003.1c specification), **Win32 Threads** (`CreateThread`, kernel-level), **Java Threads** (`extends Thread` or `implements Runnable`, JVM maps onto host OS threads).",
+        "Implicit Threading (Compiler/Runtime Managed): **Thread Pools** (bound thread count, reuse warm threads), **OpenMP** (`#pragma omp parallel for` in C/C++), and **Grand Central Dispatch (GCD)** (Apple `^{}` blocks on serial/concurrent queues).",
+        "Multithreading Issues: `fork()` semantics (duplicate ALL threads vs only calling thread if followed immediately by `exec()`); Signal Delivery (specific thread vs all vs dedicated signal handler thread); Thread Cancellation (**Asynchronous** immediate kill vs **Deferred** `pthread_testcancel()` safe point); **Thread-Local Storage (TLS)** (per-thread persistent data unlike stack locals); **Scheduler Activations** (**Lightweight Process / LWP** + kernel **Upcalls**); Linux **`clone()`** task creation & Windows **ETHREAD / KTHREAD / TEB**."
+      ],
+      "table": {
+        "headers": ["Model", "Mapping (User : Kernel)", "Blocking Syscall Effect", "Multicore Parallelism", "Real Examples"],
+        "rows": [
+          ["Many-to-One", "N : 1", "Blocks ALL threads in process", "No (1 kernel thread only)", "Solaris Green Threads, GNU Pth"],
+          ["One-to-One", "1 : 1", "Only calling thread blocks", "Yes (true multicore)", "Linux, Windows, Solaris 9+"],
+          ["Many-to-Many", "M : N (M >= N)", "Kernel switches to another", "Yes (up to N kernel threads)", "Windows ThreadFiber, Solaris <9"]
+        ]
+      },
+      "examTip": "May 2024 Q22a & Nov 2025 Q22b (8M): Draw clean diagrams of Many-to-One, One-to-One, Many-to-Many, and justify why **One-to-One** (or Many-to-Many) fits a banking server handling concurrent network I/O requests on multicore servers."
+    },
+    {
+      "id": "u2-sync-cs-peterson",
+      "topicId": "u2-sync",
+      "heading": "Race Condition, Critical Section, Peterson's Solution & Hardware Locks",
+      "simpleIntuition": "If two cashiers edit the same bank balance at the exact same millisecond (read 500 -> add 100 vs read 500 -> subtract 50), whoever writes last overwrites the other! Synchronization puts one-at-a-time locks around that Critical Section.",
+      "summary": "Data inconsistency from race conditions, the 3 Critical-Section requirements, Peterson's 2-process software solution, atomic hardware primitives, and Mutex spinlocks.",
+      "keyPoints": [
+        "Race Condition (Nov 2025 Q5, Nov 2024 Q6, Jul 2025 Q10, May 2024 Q3): Occurs when multiple processes/threads access and manipulate shared data concurrently and the final outcome depends on the specific order/interleaving of execution (e.g., `counter++` and `counter--` leaving 4 or 6 instead of 5).",
+        "Critical Section Structure & 3 Mandatory Conditions: `entry section -> critical section -> exit section -> remainder section`. Valid solutions MUST satisfy: (1) **Mutual Exclusion** (at most 1 process in CS at a time), (2) **Progress** (if CS is free, only competing processes decide who enters next without indefinite postponement), (3) **Bounded Waiting** (finite bound on how many times others enter after a process requests CS).",
+        "Peterson's Solution (May 2026 Q7 & Nov 2025 Q6 MCQ!): Classical software solution restricted strictly to **2 processes** (`P0`, `P1`) sharing `bool flag[2]` and `int turn`. Process `i` runs `flag[i] = true; turn = j; while (flag[j] && turn == j);` — satisfies Mutual Exclusion, Progress, and Bounded Waiting cleanly (assuming atomic load/store).",
+        "Hardware Synchronization (Jul 2024 Q22b, May 2024 Q22b): Disabling interrupts works only on uniprocessors (unscalable on multiprocessors). Modern CPUs provide atomic uninterruptible instructions: **`test_and_set(bool *target)`** (reads old value, sets `*target = true`) and **`compare_and_swap(int *value, int expected, int new_val)`** (updates only if equal). Bounded-waiting extension uses a `waiting[n]` array.",
+        "Mutex Locks & Spinlocks (Nov 2025 Q8): Software OS lock with `acquire()` and `release()` around a boolean `available`. Busy-waiting loop (`while (!available) ;`) wastes CPU cycles (**Spinlock**), which is efficient on multiprocessors only if expected lock wait time is shorter than two context switches."
+      ],
+      "codeTitle": "Peterson's 2-Process Solution & Atomic test_and_set() / compare_and_swap()",
+      "code": "// 1) Peterson's Solution for Process Pi (j = 1 - i):\nflag[i] = true;\nturn = j;\nwhile (flag[j] && turn == j) { /* wait */ }\n/* --- CRITICAL SECTION --- */\nflag[i] = false;\n\n// 2) Hardware test_and_set atomic semantics:\nbool test_and_set(bool *target) {\n    bool rv = *target;\n    *target = true;\n    return rv;\n}\n// Usage: while (test_and_set(&lock)); /* CS */ lock = false;",
+      "examTip": "Top Repeated 1M & 8M Traps: (1) Peterson's solution works for **2 processes** only; (2) Minimum shared variables needed for mutual exclusion = **1** (`Jul 2025 Set B Q18`, e.g., single lock/semaphore); (3) Always prove Mutual Exclusion, Progress, and Bounded Waiting explicitly in 8M Peterson answers (May 2026 Q22a, May 2025 Q22b)."
+    },
+    {
+      "id": "u2-semaphores-monitors",
+      "topicId": "u2-sync",
+      "heading": "Semaphores (Binary/Counting, Weak/Strong), Priority Inversion & Monitors",
+      "simpleIntuition": "A Mutex is a single-key bathroom lock; a Counting Semaphore is a stack of N parking passes at a garage gate. If all passes are taken, arriving drivers park cleanly in a sleeping wait queue instead of burning gas spinning at the gate.",
+      "summary": "Dijkstra wait()/signal() semaphores, Binary vs Counting, Weak vs Strong queue ordering, sleep/wakeup implementation, Priority Inversion, and Monitor constructs.",
+      "keyPoints": [
+        "Semaphore Tool (May 2026 Q8): Synchronization integer variable `S` accessed ONLY via two atomic operations: **`wait(S)`** (`P(S)`, decrements/blocks) and **`signal(S)`** (`V(S)`, increments/wakes).",
+        "Binary vs Counting Semaphore: **Binary Semaphore** ranges in `{0, 1}` (behaves like a Mutex for mutual exclusion); **Counting Semaphore** ranges over an unrestricted integer domain to control access to `n` finite resource instances.",
+        "Counting Semaphore Exam Math (Dec 2023 Q8): Each `P()` (`wait`) subtracts `1`, each `V()` (`signal`) adds `1`. Formula: `S_final = S_init - count(P) + count(V)` (e.g., `10 - 15 + 17 = 12`).",
+        "Weak vs Strong Semaphore (Nov 2025 Q7 MCQ!): A **Strong Semaphore** uses FIFO queue removal; a **Weak Semaphore** does NOT specify the order in which blocked processes are removed from its waiting queue.",
+        "Blocking Implementation (No Busy Waiting): `typedef struct { int value; struct process *list; } semaphore;`. `wait()` executes `S->value--; if (S->value < 0) { add to S->list; block(); }`. `signal()` executes `S->value++; if (S->value <= 0) { remove P from S->list; wakeup(P); }`. Negative `value` magnitude equals the number of waiting processes!",
+        "Deadlock, Starvation & Priority Inversion: Reversing `wait(Q); wait(S);` causes deadlock. **Priority Inversion** occurs when a low-priority process holds a lock needed by a high-priority process -> solved via **Priority-Inheritance Protocol**.",
+        "Monitors (Jul 2025 Set B Q17 & Jul 2024 Q20!): High-level synchronization construct (abstract data type) guaranteeing **only ONE process can be active inside the monitor at a time**. Supports `condition x` variables with `x.wait()` (suspend) and `x.signal()` (resume one waiting process; no effect if none waiting). Choices: **Signal-and-Wait** (Hoare) vs **Signal-and-Continue** (Mesa/Java)."
+      ],
+      "codeTitle": "No-Busy-Waiting Semaphore (Jul 2025 Set B Q22b / Jul 2024 Q22b)",
+      "code": "typedef struct {\n    int value;\n    struct process *list;\n} semaphore;\n\nvoid wait(semaphore *S) {\n    S->value--;\n    if (S->value < 0) { /* block this process in S->list */ }\n}\n\nvoid signal(semaphore *S) {\n    S->value++;\n    if (S->value <= 0) { /* remove process P from S->list & wakeup(P) */ }\n}",
+      "examTip": "Notice how Jul 2025 Set B Q17 asks verbatim: 'The monitor construct ensures that ___' -> Only one process can be active at a time within the monitor! And Nov 2025 Q7 tests Weak vs Strong Semaphore definition."
+    },
+    {
+      "id": "u2-classic-sync-problems",
+      "topicId": "u2-sync",
+      "heading": "Classic Synchronization Problems: Bounded Buffer, Readers–Writers & Dining Philosophers",
+      "simpleIntuition": "These three textbook puzzles are the OS crash-test dummies: sharing a fixed-size shelf (Bounded Buffer), letting many people read a scoreboard while one edits it cleanly (Readers–Writers), and 5 guests sharing 5 single chopsticks without locking hands forever (Dining Philosophers).",
+      "summary": "Complete semaphore algorithms, initialization invariants, deadlock traps, and exam variants for the 3 classical synchronization problems.",
+      "keyPoints": [
+        "1. Bounded-Buffer Problem (`n` buffers — Nov 2025 Q12 MCQ!): Uses `mutex = 1` (buffer exclusion), **`empty = n`** (tracks available/empty slots), **`full = 0`** (tracks occupied/full slots). Producer: `wait(empty); wait(mutex); /* produce */ signal(mutex); signal(full);`. Consumer: `wait(full); wait(mutex); /* consume */ signal(mutex); signal(empty);`. CRITICAL: Reversing `wait(empty)` and `wait(mutex)` deadlocks when buffer is full!",
+        "2. Readers–Writers Problem (First Variation: Readers Priority — May 2026 Q22b, Jul 2025 Q21b, Dec 2023 Q22!): Multiple readers may read simultaneously, but a writer needs exclusive access. Shared: `semaphore rw_mutex = 1`, `semaphore mutex = 1`, `int read_count = 0`. First reader locks `rw_mutex`; last reader unlocks `rw_mutex`. Note: First variation can starve writers if readers arrive continuously.",
+        "3. Dining-Philosophers Problem (`5` philosophers, `5` chopsticks — Jul 2024 Q14 & Q22a!): Naive solution (`wait(chopstick[i]); wait(chopstick[(i+1)%5]);`) DEADLOCKS if all 5 philosophers pick their left chopstick simultaneously! Deadlock-free solutions: (a) Allow at most **4 philosophers** at the table simultaneously; (b) Pick up both chopsticks only inside a critical section / Monitor (`test(i)`); (c) Asymmetric — **odd philosopher** picks left then right, **even philosopher** picks right then left."
+      ],
+      "codeTitle": "Readers–Writers Pseudocode (Top Repeated 8M/10M Answer)",
+      "code": "// Shared: semaphore mutex = 1, rw_mutex = 1; int read_count = 0;\n// WRITER:\nwait(rw_mutex);\n/* perform write */\nsignal(rw_mutex);\n\n// READER (Readers-Priority First Variation):\nwait(mutex);\nread_count++;\nif (read_count == 1) wait(rw_mutex); // first reader locks out writers\nsignal(mutex);\n/* perform read (multiple readers concurrently!) */\nwait(mutex);\nread_count--;\nif (read_count == 0) signal(rw_mutex); // last reader unblocks waiting writer\nsignal(mutex);",
+      "examTip": "Nov 2025 Q12 MCQ verbatim: In Bounded Buffer, `empty` tracks available slots and `full` tracks occupied slots. And in Dining Philosophers (Jul 2024 Q14), deadlock occurs with 5 philosophers and 5 chopsticks when all pick one simultaneously."
+    }
+  ]
+}

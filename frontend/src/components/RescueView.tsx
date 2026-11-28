@@ -21,6 +21,7 @@ import CodeBlock from './ui/CodeBlock';
 import StarRating from './ui/StarRating';
 
 interface RescueViewProps {
+  subjectId?: string;
   topics: TopicItem[];
   progress: ProgressState;
   onToggleTopic: (topicId: string) => void;
@@ -30,6 +31,7 @@ interface RescueViewProps {
 }
 
 export default function RescueView({
+  subjectId = 'dsa',
   topics,
   progress,
   onToggleTopic,
@@ -42,8 +44,8 @@ export default function RescueView({
   const [unitFilter, setUnitFilter] = useState<number | 'all'>('all');
 
   useEffect(() => {
-    api.getPyqs().then((res) => setLongQs(res.longQuestions)).catch(console.error);
-  }, []);
+    api.getPyqs(undefined, undefined, subjectId).then((res) => setLongQs(res.longQuestions)).catch(console.error);
+  }, [subjectId]);
 
   const rescueTopics = topics
     .filter((t) => t.stars >= 4 && (unitFilter === 'all' || t.unit === unitFilter))

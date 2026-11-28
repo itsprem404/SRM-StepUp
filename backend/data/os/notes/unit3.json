@@ -1,0 +1,153 @@
+{
+  "unit": 3,
+  "title": "CPU Scheduling & Deadlocks",
+  "subtitle": "Complete Unit 3 coverage (Parts 08–10): Scheduling criteria, FCFS, SJF/SRTF, Priority & Aging, Round Robin, MLQ/MLFQ, Real-Time RMS & EDF, Deadlock characterization, Resource Allocation Graphs, Prevention, Banker's Algorithm, Detection & Recovery.",
+  "paperFrequencyNote": "Highest total weightage in SRM 21CSC202J: CPU Scheduling (10/10 papers) and Deadlocks / Banker's Algorithm (9/10 papers) dominate Part B (8M) and Part C (15M).",
+  "sections": [
+    {
+      "id": "u3-sched-concepts-criteria",
+      "topicId": "u3-cpu-scheduling",
+      "heading": "CPU–I/O Burst Cycle, Preemption, Dispatcher & Scheduling Criteria",
+      "simpleIntuition": "Every running program alternates between short sprints of math on the CPU (CPU burst) and waiting for the SSD or network (I/O burst). The Short-Term Scheduler picks who gets the CPU next, and the Dispatcher hands over the keys.",
+      "summary": "Core scheduling concepts, the 4 scheduling trigger circumstances, Dispatcher functions, and the 5 standard evaluation metrics with exact formulas.",
+      "keyPoints": [
+        "CPU–I/O Burst Cycle: Execution alternates between CPU bursts and I/O bursts; CPU-burst duration follows a hyperexponential distribution (many very short bursts, few long bursts).",
+        "4 Circumstances When CPU Scheduling Decisions Occur: (1) Running -> Waiting (I/O or wait()), (2) Running -> Ready (timer interrupt), (3) Waiting -> Ready (I/O completion), (4) Running -> Terminated. (1) and (4) MUST be non-preemptive; (2) and (3) allow preemptive scheduling.",
+        "Dispatcher Module: Gives control of the CPU to the process chosen by the Short-Term Scheduler by: (a) switching context, (b) switching to user mode, (c) jumping to the proper location (PC) in the user program. The time it takes to stop one process and start another is Dispatch Latency.",
+        "5 Scheduling Criteria: CPU Utilization (40% light – 90% heavy; maximize), Throughput (processes completed per unit time; maximize), Turnaround Time TAT = Completion Time - Arrival Time (minimize), Waiting Time WT = TAT - Burst Time = time spent waiting in Ready queue (minimize), Response Time RT = First CPU allocation time - Arrival Time (minimize)."
+      ],
+      "table": {
+        "headers": ["Metric", "Formula", "Optimization Goal", "Best For"],
+        "rows": [
+          ["CPU Utilization", "Busy Time / Total Time", "Maximize (40%–90%)", "Batch & Multiprogramming"],
+          ["Throughput", "Completed Processes / Time", "Maximize", "Server & Batch throughput"],
+          ["Turnaround Time (TAT)", "Completion Time - Arrival Time", "Minimize", "Total job execution duration"],
+          ["Waiting Time (WT)", "TAT - Burst Time", "Minimize", "Evaluating fairness/delays"],
+          ["Response Time (RT)", "First Scheduled Time - Arrival Time", "Minimize", "Interactive time-sharing"]
+        ]
+      },
+      "examTip": "Jul 2025 Q10 & May 2024 Q6 MCQ verbatim: Performance / Throughput = number of processes completed per unit time. Memorize TAT = CT - AT and WT = TAT - BT so Part-B/C numerical tables take under 30 seconds."
+    },
+    {
+      "id": "u3-sched-fcfs-sjf-priority",
+      "topicId": "u3-cpu-scheduling",
+      "heading": "FCFS, SJF / SRTF & Priority Scheduling (Starvation & Aging)",
+      "simpleIntuition": "FCFS is a strict supermarket line (one huge cart stalls everyone — Convoy Effect); SJF puts people with 1–2 items first to slash average wait time; Priority serves VIPs first, using Aging so nobody waits forever.",
+      "summary": "Mechanics, worked Gantt numericals, edge cases, and trade-offs for FCFS, Non-Preemptive SJF, Preemptive SRTF, and Priority Scheduling.",
+      "keyPoints": [
+        "First-Come, First-Served (FCFS): Non-preemptive FIFO queue. Simple and starvation-free, but suffers from the **Convoy Effect** — short I/O-bound processes get stuck behind one long CPU-bound process (e.g., P1=24, P2=3, P3=3 -> Avg WT = (0+24+27)/3 = 17 ms vs P2,P3,P1 -> Avg WT = 3 ms!).",
+        "Shortest-Job-First (SJF) & SRTF: Assigns CPU to the process with the smallest next CPU burst. Provably gives the **minimum (optimal) average waiting time**. Preemptive SJF is called **Shortest-Remaining-Time-First (SRTF)** (preempts whenever a newly arrived job has strictly shorter remaining time than the running job).",
+        "SJF Burst Prediction (Exponential Averaging): Next burst cannot be known in advance, so OS predicts $\\tau_{n+1} = \\alpha t_n + (1 - \\alpha)\\tau_n$ (typical $\\alpha = 0.5$). Both SJF and SRTF can cause **starvation** of long jobs.",
+        "Priority Scheduling: CPU goes to highest-priority ready process (in SRM exams, **smallest integer = highest priority** unless noted otherwise). Preemptive or non-preemptive. Note: SJF is a special case of Priority Scheduling where priority = inverse of predicted next CPU burst.",
+        "Starvation & Aging: Continuous arrival of higher-priority or shorter processes can block low-priority jobs indefinitely (**Starvation / Indefinite Blocking**). Solution: **Aging** gradually increases the priority of waiting processes over time."
+      ],
+      "table": {
+        "headers": ["Algorithm", "Preemption", "Optimal Avg WT?", "Main Limitation", "Key Exam Remedy"],
+        "rows": [
+          ["FCFS", "Non-preemptive", "No", "Convoy Effect (high avg WT)", "Avoid for interactive jobs"],
+          ["SJF", "Non-preemptive", "Yes (among non-preempt)", "Burst length unknown; starvation", "Exponential averaging"],
+          ["SRTF", "Preemptive", "Yes (overall minimum WT)", "High preemption overhead; starvation", "Aging / bounds"],
+          ["Priority", "Both modes", "No", "Indefinite blocking (Starvation)", "Aging (boost priority over time)"]
+        ]
+      },
+      "examTip": "Guaranteed 1M & 15M focus: May 2026 Q26 (15M) specifically asks Priority Scheduling + Starvation + Aging. Nov 2024 Q10 & Jul 2025 Q6 ask Starvation -> solved by Aging. Always check Priority convention in the question!"
+    },
+    {
+      "id": "u3-sched-rr-mlq-realtime",
+      "topicId": "u3-cpu-scheduling",
+      "heading": "Round Robin, MLQ/MLFQ, Multiprocessor & Real-Time Scheduling (RMS, EDF)",
+      "simpleIntuition": "Round Robin gives everyone a quick turn (like speed-dating with a timer); MLQ separates interactive apps from background batch work; Real-Time OSes schedule by strict deadlines using Rate Monotonic (shorter period wins) or Earliest Deadline First.",
+      "summary": "Time-shared Round Robin mechanics, Multilevel Queues vs Multilevel Feedback Queues, multiprocessor load balancing/affinity, and Real-Time RMS & EDF proofs.",
+      "keyPoints": [
+        "Round Robin (RR): Preemptive FCFS designed for time-sharing systems (May 2026 Q12). Ready queue is a circular FIFO queue with fixed Time Quantum `q` (typically 10–100 ms). If remaining burst <= q, process releases CPU voluntarily; else timer interrupts at q and appends process to tail of Ready Queue.",
+        "RR Quantum Size Trade-off: If `q -> infinity`, RR degenerates into **FCFS** (Jul 2024 Q11); if `q` is too small, excessive context switches degrade throughput. Rule of thumb: `q` must be large relative to context-switch time, and ~80% of CPU bursts should finish within 1 quantum.",
+        "Multilevel Queue (MLQ) vs Multilevel Feedback Queue (MLFQ): In MLQ, processes are **permanently assigned** to fixed-priority queues (e.g., Foreground RR 80% vs Background FCFS 20% — Jul 2025 Q11). In MLFQ, processes CAN **migrate between queues** (e.g., Q0 RR 8ms -> Q1 RR 16ms -> Q2 FCFS), rewarding short/I/O-bound jobs and preventing starvation via aging.",
+        "Multiple-Processor Scheduling: Asymmetric (master-slave) vs Symmetric Multiprocessing (SMP, self-scheduling queues). Uses **Processor Affinity** (Soft vs Hard cache warmth) and **Load Balancing** (Push migration pushes overloaded CPU tasks; Pull migration steals from busy queue — Nov 2024 Q9).",
+        "Real-Time Scheduling (Soft vs Hard — Jul 2025 Q9, May 2025 Q23a): Soft RT prioritizes critical tasks without hard deadline guarantees; Hard RT guarantees tasks finish before deadline $d$ ($0 \\le t \\le d \\le p$). Affected by **Interrupt Latency** and **Dispatch Latency**.",
+        "Rate Monotonic Scheduling (RMS) vs Earliest Deadline First (EDF): RMS uses **static priorities** inversely proportional to period $p$ (shorter period = higher priority); total utilization $U = \\sum t_i/p_i \\le n(2^{1/n}-1)$ (for $n=2$, bound is $82.8\\%$ — e.g., $p_1=50,t_1=25$ & $p_2=80,t_2=35$ gives $U=0.94$ and misses deadline!). EDF uses **dynamic priorities** based on nearest deadline $d$ — non-periodic allowed and theoretically **100% optimal**!"
+      ],
+      "codeTitle": "CPU Scheduling Worked Check (Round Robin & TAT/WT Formulas)",
+      "code": "// Standard SRM Part-B/C Formulas (use for every Gantt table):\n// Completion Time (CT) = timestamp when process finishes last burst\n// Turnaround Time (TAT) = CT - Arrival Time (AT)\n// Waiting Time (WT)     = TAT - Burst Time (BT)\n//\n// Example (P1=24, P2=3, P3=3, AT=0, RR q=4):\n// Gantt: | P1(0..4) | P2(4..7) | P3(7..10) | P1(10..14..30) |\n// CT:  P1=30, P2=7, P3=10\n// TAT: P1=30, P2=7, P3=10 -> Avg TAT = 15.67 ms\n// WT:  P1=6,  P2=4, P3=7  -> Avg WT  = (6+4+7)/3 = 5.67 ms",
+      "examTip": "In Round Robin numericals with varied Arrival Times (May 2025 Q26, Nov 2024 Q23a), if a new process arrives at exact quantum expiry time t, clearly enqueue newly arrived processes BEFORE re-enqueuing the preempted process (standard Silberschatz tie-break)."
+    },
+    {
+      "id": "u3-deadlock-char-rag",
+      "topicId": "u3-deadlocks",
+      "heading": "Deadlock System Model, 4 Coffman Conditions & Resource-Allocation Graphs",
+      "simpleIntuition": "Two narrow one-lane bridge drivers meet in the middle — neither backs up, so both sit there forever. In an OS, two processes holding one lock/device each and waiting for the other's create a permanent standstill.",
+      "summary": "Resource utilization cycle, the 4 necessary & sufficient deadlock conditions, RAG edge semantics, single- vs multi-instance cycle theorems, and minimum-resource formula.",
+      "keyPoints": [
+        "Deadlock Definition & Resource Cycle: A set of blocked processes each holding a resource and waiting to acquire a resource held by another process in the set. Every resource usage follows: **Request -> Use -> Release**.",
+        "Four Necessary Conditions (Coffman Conditions — May 2026 Q10, Nov 2025 Q11 & Q23b): All 4 MUST hold simultaneously for deadlock: (1) **Mutual Exclusion** (resource is non-sharable), (2) **Hold and Wait** (process holds >= 1 resource while waiting for more), (3) **No Preemption** (resources released only voluntarily), (4) **Circular Wait** (closed chain $P_0 \\to P_1 \\to \\dots \\to P_n \\to P_0$). Note: 'Progress' or 'Fairness' are NOT deadlock conditions!",
+        "Resource-Allocation Graph (RAG): Directed graph $G = (V, E)$ with Processes $P$ (circles) and Resources $R$ (rectangles containing instance dots). **Request edge** $P_i \\to R_j$; **Assignment edge** $R_j \\to P_i$.",
+        "RAG Cycle Rules (Exam Favorite!): (a) If RAG contains **no cycles**, NO deadlock exists. (b) If RAG has a cycle and each resource in the cycle has **only 1 instance**, deadlock **DEFINITELY** exists. (c) If RAG has a cycle with **multiple instances** per resource, deadlock **MAY OR MAY NOT** exist (e.g., another running process like $P_2$ or $P_4$ can finish and release an instance to break the cycle — `Deadlock.pptx` slide 5!).",
+        "Minimum Resources for Deadlock-Free Execution (Dec 2023 Q11 Formula): If $n$ processes each require at most $m$ instances of a resource type, the maximum number of resources that CAN still deadlock is $n(m-1)$; guaranteed deadlock-free minimum is $R \\ge n(m-1) + 1$."
+      ],
+      "table": {
+        "headers": ["Condition", "Meaning", "How to Break It (Prevention)"],
+        "rows": [
+          ["Mutual Exclusion", "Only 1 process at a time may use resource", "Make resource sharable (impossible for printers/locks)"],
+          ["Hold and Wait", "Hold >= 1 resource while requesting another", "Allocate ALL upfront or release held before requesting"],
+          ["No Preemption", "Resources released only voluntarily", "Preempt all held resources if new request fails"],
+          ["Circular Wait", "Closed waiting cycle P0 -> P1 -> ... -> P0", "Enforce global linear ordering F(Rj) > F(Ri)"]
+        ]
+      },
+      "examTip": "Remember Dec 2023 Q11 numerical: 6 tape drives total, each process needs 2 -> max processes $n$ that remain deadlock-free satisfies $n(2-1) < 6 \\implies n_{\\max} = 5$! (With 6 processes, each could hold 1 and wait forever.)"
+    },
+    {
+      "id": "u3-deadlock-prevention",
+      "topicId": "u3-deadlocks",
+      "heading": "Methods for Handling Deadlocks & Deadlock Prevention",
+      "simpleIntuition": "An OS handles traffic gridlock in one of three ways: forbid 4-way intersections by law (Prevention), hire a traffic dispatcher checking every turn (Avoidance), or clear crashes after they happen (Detection & Recovery) — or pretend crashes never happen (Ostrich).",
+      "summary": "Comparison of deadlock-handling philosophies and detailed mechanisms/trade-offs for breaking each of the 4 Coffman conditions.",
+      "keyPoints": [
+        "Three Approaches (Plus Ostrich): (1) Ensure system never enters deadlock via **Prevention** or **Avoidance**; (2) Allow deadlock to occur, **Detect**, and **Recover**; (3) **Ignore the problem** altogether (**Ostrich Algorithm** — used by UNIX/Linux/Windows because deadlocks are rare and prevention overhead is high).",
+        "Preventing Mutual Exclusion: Works only for intrinsically sharable resources (e.g., read-only files). Cannot prevent mutual exclusion on non-sharable resources like mutex locks or printers.",
+        "Preventing Hold and Wait: Protocol A — require process to request and receive ALL resources before beginning execution. Protocol B — allow requests only when holding zero resources. Drawback: **low device utilization** and possible **starvation**.",
+        "Preventing No Preemption: If a process holding resources requests another that is unavailable, **all currently held resources are implicitly released (preempted)** and added to the list of resources it waits for. Works cleanly for CPU registers/memory whose state can be saved, not printers/tape drives.",
+        "Preventing Circular Wait (Most Practical Prevention): Assign a unique integer rank $F: R \\to \\mathbb{N}$ to every resource type (e.g., $F(\text{tape})=1, F(\text{disk})=5, F(\text{printer})=12$) and enforce that each process can only request resources in strictly **increasing order**: $F(R_j) > F(R_i)$."
+      ],
+      "examTip": "Nov 2025 Q23b asks: 'Evaluate whether breaking just one condition is sufficient to prevent deadlocks in practice.' Answer: YES mathematically (all 4 are necessary), EXCEPT Mutual Exclusion cannot be broken for non-sharable devices and Hold-and-Wait/No-Preemption starve/waste resources — making Circular-Wait lock ordering the practical choice!"
+    },
+    {
+      "id": "u3-deadlock-bankers",
+      "topicId": "u3-deadlocks",
+      "heading": "Deadlock Avoidance: Safe State, Claim Edges & Banker's Algorithm",
+      "simpleIntuition": "A careful bank manager never lends its last cash unless there is still at least one order in which every customer can finish their project and pay back their loan. If a request could leave the bank unable to satisfy ANY remaining customer, it tells that customer to wait.",
+      "summary": "Safe vs Unsafe state theorem, single-instance RAG avoidance, and complete multi-instance Banker's Safety + Resource-Request algorithms.",
+      "keyPoints": [
+        "Safe vs Unsafe State Theorem: A state is **Safe** iff there exists a **Safe Sequence** $\\langle P_1, P_2, \\dots, P_n \\rangle$ where each $P_i$ can satisfy its remaining needs using `Available` + all resources held by earlier $P_j$ ($j < i$). Crucially: **Every Deadlock state is Unsafe, NOT every Unsafe state is Deadlocked** (`Unit 3 Slide 57`).",
+        "Single-Instance Avoidance (RAG with Claim Edges): Uses dashed **Claim Edge** $P_i \\dashrightarrow R_j$ (process may request $R_j$ later). Converts to Request Edge $P_i \\to R_j$ on request, then Assignment Edge $R_j \\to P_i$ only if NO cycle (including claim edges) results ($O(n^2)$).",
+        "Banker's Algorithm Data Structures ($n$ processes, $m$ resource types): `Available[m]`, `Max[n][m]`, `Allocation[n][m]`, and `Need[n][m] = Max[n][m] - Allocation[n][m]`.",
+        "Safety Algorithm ($O(m \\cdot n^2)$): Initialize `Work = Available`, `Finish[i] = false`. Repeatedly pick `i` where `Finish[i] == false` AND `Need[i] <= Work`; then update `Work = Work + Allocation[i]` and `Finish[i] = true`. System is SAFE iff `Finish[i] == true` for all `i`.",
+        "Resource-Request Algorithm for $P_i$: (1) Check `Request_i <= Need_i` (else error: exceeded max claim); (2) Check `Request_i <= Available` (else wait); (3) Pretend-allocate (`Available -= Request_i`, `Allocation_i += Request_i`, `Need_i -= Request_i`); (4) Run Safety Algorithm — if SAFE, grant; if UNSAFE, roll back allocation and block $P_i$."
+      ],
+      "codeTitle": "Worked SRM Exam Trace: Banker's Algorithm (P0–P4, May 2026 / Nov 2025 / Jul 2024)",
+      "code": "// Initial State: A=10, B=5, C=7 | Available = (3, 3, 2)\n// Process | Alloc(A B C) | Max(A B C) | Need = Max-Alloc\n// P0      | 0 1 0        | 7 5 3      | 7 4 3\n// P1      | 2 0 0        | 3 2 2      | 1 2 2  <-- Need <= Work (3,3,2)\n// P2      | 3 0 2        | 9 0 2      | 6 0 0\n// P3      | 2 1 1        | 2 2 2      | 0 1 1\n// P4      | 0 0 2        | 4 3 3      | 4 3 1\n//\n// Safety Trace:\n// 1. P1 finishes -> Work = (3,3,2)+(2,0,0) = (5,3,2)\n// 2. P3 finishes -> Work = (5,3,2)+(2,1,1) = (7,4,3)\n// 3. P4 finishes -> Work = (7,4,3)+(0,0,2) = (7,4,5)\n// 4. P0 finishes -> Work = (7,4,5)+(0,1,0) = (7,5,5)\n// 5. P2 finishes -> Work = (7,5,5)+(3,0,2) = (10,5,7)\n// SAFE SEQUENCE: <P1, P3, P4, P0, P2>\n//\n// If P1 requests (1,0,2): Request <= Need(1,2,2) & <= Avail(3,3,2).\n// Pretend Avail=(2,3,0), Alloc[P1]=(3,0,2), Need[P1]=(0,2,0) -> Safe <P1,P3,P4,P0,P2> -> GRANTED!",
+      "examTip": "Guaranteed 15M/8M Question (May 2026 Q23b, Nov 2025 Q26, Nov 2024 Q27, Jul 2024 Q26, Dec 2023 Q27, May 2023 Q30b)! Note Jul 2024 Q19 MCQ: Banker's Algorithm is LESS efficient than Resource-Allocation Graph algorithm. Always check BOTH `Request <= Need` and `Request <= Available` before running Safety!"
+    },
+    {
+      "id": "u3-deadlock-detection-recovery",
+      "topicId": "u3-deadlocks",
+      "heading": "Deadlock Detection (Wait-For Graph & Matrices) & Recovery",
+      "simpleIntuition": "Instead of preventing gridlock, let traffic run freely, run an aerial scanner periodically to spot stalled loops (Detection), and either tow one car or reset someone back a block (Recovery) so traffic moves again.",
+      "summary": "Single-instance Wait-For Graph, multi-instance Matrix Detection algorithm (Jul 2025 Q26), and Process Termination vs Resource Preemption recovery.",
+      "keyPoints": [
+        "Detection for Single Instance (Wait-For Graph — May 2024 Q23b): Collapse resource nodes out of the RAG so edge $P_i \\to P_j$ means $P_i$ waits for a resource held by $P_j$. Deadlock exists iff the Wait-For Graph contains a **cycle** (cycle detection takes $O(n^2)$ operations).",
+        "Detection for Multiple Instances ($O(m \\cdot n^2)$ — Jul 2025 Q26 15M): Uses `Available[m]`, `Allocation[n][m]`, and `Request[n][m]`. Initialize `Work = Available`; set `Finish[i] = true` ONLY if `Allocation_i == 0` (processes holding zero resources cannot be part of a deadlock!), else `false`. Loop finding `Finish[i] == false` and `Request_i <= Work`, then reclaim `Work += Allocation_i`, `Finish[i] = true`. Any `i` still having `Finish[i] == false` at termination is **deadlocked**.",
+        "Recovery Option 1 — Process Termination: (a) Abort ALL deadlocked processes (fast, expensive lost work); (b) Abort ONE process at a time until deadlock cycle breaks (re-runs detection after each abort). Victim choice weighs priority, compute time spent vs remaining, resources held/needed, and interactive vs batch.",
+        "Recovery Option 2 — Resource Preemption (Dec 2023 Q12): Forcibly take resources away and give to others via 3 steps: (1) **Select a victim** minimizing cost; (2) **Rollback** preempted process to a prior safe state (cannot continue normal execution without restarting/rolling back); (3) **Prevent Starvation** by including number of rollbacks in the cost metric so the same process isn't picked forever."
+      ],
+      "table": {
+        "headers": ["Technique", "Banker's (Avoidance)", "Detection Algorithm"],
+        "rows": [
+          ["Matrices Used", "Allocation, Max, Need (= Max - Alloc), Available", "Allocation, Request, Available"],
+          ["Initial Finish[i]", "All Finish[i] = false", "Finish[i] = true if Allocation_i == 0 else false"],
+          ["Condition Checked", "Need_i <= Work", "Request_i <= Work"],
+          ["Failure Meaning", "System UNSAFE (deadlock possible, not certain)", "Deadlock DEFINITELY exists for Finish[i] == false"]
+        ]
+      },
+      "examTip": "Compare Banker's `Need <= Work` vs Detection `Request <= Work` carefully! And remember Dec 2023 Q12 MCQ: If a resource is preempted from a process, it cannot continue normally and MUST be **rolled back**."
+    }
+  ]
+}

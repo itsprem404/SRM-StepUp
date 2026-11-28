@@ -1,0 +1,185 @@
+{
+  "unit": 4,
+  "title": "Memory Management, Virtual Memory & Storage",
+  "subtitle": "Complete Unit 4 coverage (Parts 11–15): Contiguous allocation (First/Best/Worst Fit), Segmentation, Paging & TLB, Multi-level/Inverted Page Tables, Demand Paging, Copy-on-Write, Page Replacement (FIFO, OPT, LRU, Clock), Thrashing & Working-Set, Buddy/Slab kernel allocators, Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK), RAID & File Systems.",
+  "paperFrequencyNote": "Highest combined numerical density across 21CSC202J: Virtual Memory & Page Replacement appeared in 10/10 papers; Paging/Contiguous Allocation & Disk Scheduling/RAID each appeared in 9/10 papers.",
+  "sections": [
+    {
+      "id": "u4-main-mem-alloc",
+      "topicId": "u4-mem-paging-seg",
+      "heading": "Address Binding, Swapping, Contiguous Allocation & Fragmentation",
+      "simpleIntuition": "Every program thinks its memory starts at address 0 (Logical Address), while the MMU silently shifts it to where free RAM actually sits (Physical Address). When RAM is handed out in contiguous strips, picking the First, Smallest, or Largest hole trades speed against leftover slivers (Fragmentation).",
+      "summary": "Base/Limit hardware protection, address binding stages, dynamic loading/linking, swapping, First/Best/Worst Fit, Internal vs External Fragmentation, and Compaction.",
+      "keyPoints": [
+        "Base & Limit Registers: CPU compares every user logical address against `Base <= addr < Base + Limit`; out-of-range traps to OS.",
+        "Address Binding Stages: Compile time (absolute code), Load time (relocatable code), Execution time (virtual != physical; mapped at runtime by **MMU** — May 2024 Q11).",
+        "Static vs Dynamic Loading & Linking: Dynamic Loading loads routines only when called (saves RAM); Dynamic Linking resolves shared libraries (DLL / `.so`) at runtime via a stub.",
+        "Swapping: Moving processes between RAM and disk backing store to exceed physical RAM limits (transfer time = `2 * size / rate` for swap-out + swap-in). Mobile OSes (iOS/Android) avoid disk swapping due to flash wear and instead terminate/reclaim memory.",
+        "Dynamic Storage Allocation (`Nov 2024 Q24a`, `Jul 2024 Q24a`): **First Fit** (first hole >= n, fast; 50-percent rule loses ~1/3 memory), **Best Fit** (smallest hole >= n, creates tiny unusable leftovers), **Worst Fit** (largest hole, leaves biggest leftover hole — worst speed & storage overall).",
+        "Internal vs External Fragmentation (`May 2024 Q14`, `Jul 2024 Q23b`): **Internal** = wasted unused space *inside* an allocated fixed block/frame; **External** = total free memory suffices, but is split into non-contiguous holes. Solved by **Compaction** (requires dynamic execution-time relocation) or **Paging**."
+      ],
+      "table": {
+        "headers": ["Strategy", "Rule", "Speed", "Fragmentation Outcome"],
+        "rows": [
+          ["First Fit", "Allocate first hole large enough", "Fast", "50-percent rule external frag (~1/3 lost)"],
+          ["Best Fit", "Allocate smallest hole large enough", "Slow (full scan)", "Produces smallest tiny unusable holes"],
+          ["Worst Fit", "Allocate largest available hole", "Slow (full scan)", "Least efficient storage utilization overall"]
+        ]
+      },
+      "examTip": "Remember two top MCQs: (1) Runtime mapping from virtual to physical address = **MMU** (May 2024 Q11); (2) Solution to External Fragmentation = **Compaction** (May 2024 Q14) or Non-contiguous Paging."
+    },
+    {
+      "id": "u4-segmentation",
+      "topicId": "u4-mem-paging-seg",
+      "heading": "Segmentation Architecture & Segment Table Translation",
+      "simpleIntuition": "Instead of chopping a program blindly into fixed-size bricks like Paging, Segmentation splits it along human boundaries — main(), stack, arrays, symbol table — each with its own starting Base and exact length Limit.",
+      "summary": "2D logical addresses `<segment, offset>`, STBR/STLR, hardware bounds check, protection/sharing, and Segmentation vs Paging trade-offs.",
+      "keyPoints": [
+        "User's View of Memory: A program is a collection of variable-sized logical segments (code, stack, data, libraries).",
+        "Logical Address Format: Two-tuple `<segment-number s, offset d>` (May 2026 Q13). Segment Table maps 2D logical address to 1D physical address via `<base, limit>`.",
+        "Hardware Protection & Registers: **STBR** (Segment-Table Base Register) locates segment table; **STLR** (Segment-Table Length Register) verifies `s < STLR`. MMU checks `d < limit`: if valid, `Physical Address = base + d`; else traps (`Segmentation Fault`).",
+        "Strengths & Weaknesses (`Jul 2025 Q15`, `May 2023 Q13`): Zero **internal fragmentation**, easy segment-level code sharing and `R/W/X` protection, but variable segment sizes reintroduce **external fragmentation** and more complex replacement."
+      ],
+      "table": {
+        "headers": ["Dimension", "Paging", "Segmentation"],
+        "rows": [
+          ["Division Basis", "Fixed-size physical blocks (power of 2)", "Variable-size logical modules"],
+          ["Logical Address", "1D linear (split into p, d by hardware)", "2D programmer view (<segment s, offset d>)"],
+          ["Table Entry", "Frame number + valid/dirty/R-W-X bits", "Segment Base + Segment Limit + R-W-X bits"],
+          ["Fragmentation", "Internal fragmentation (avg 0.5 page)", "External fragmentation (variable holes)"]
+        ]
+      },
+      "examTip": "Jul 2025 Set B Q13 MCQ: Segment replacement algorithms are more complex than page replacement because **segments have variable sizes**! And Jul 2025 Q15 lists strengths: NO internal fragmentation, higher multiprogramming, sharing & protection."
+    },
+    {
+      "id": "u4-paging-tlb",
+      "topicId": "u4-mem-paging-seg",
+      "heading": "Paging, Address Translation, TLB & Effective Access Time (EAT)",
+      "simpleIntuition": "Divide RAM into equal-sized parking spots (Frames) and divide your program into matching car-sized chunks (Pages) so any free spot fits cleanly. Add a tiny ultra-fast speed-dial cache (TLB) so you don't walk to the main directory in RAM twice for every byte.",
+      "summary": "Page/frame division, power-of-2 bit slicing (`p, d`), PTBR/PTLR, Associative TLB with ASIDs, EAT calculation, and shared reentrant pages.",
+      "keyPoints": [
+        "Paging Mechanics (`May 2026 Q13`, `Nov 2024 Q14`): Physical memory is split into fixed **Frames**; logical memory into same-sized **Pages** (power of 2 between `512 B` and `16 MB`). Why power of 2? Splitting address `(p, d)` becomes trivial high-order/low-order bit slicing with zero division/multiplication!",
+        "Address Translation: Given logical space $2^m$ and page size $2^n$: lower `n` bits form **offset** `d`; upper `m - n` bits form **page number** `p`, which indexes the Page Table to read frame `f` (`PTBR` points to Page Table — **May 2024 Q12**). Physical address = `(f << n) | d`.",
+        "Translation Look-Aside Buffer (TLB): Small, fast associative hardware cache (parallel tag lookup, 64–1024 entries — **May 2024 Q16**: address-independent parallel search). Entries often store **ASIDs** to avoid flushing on context switch.",
+        "Effective Access Time (EAT Formula): With TLB search time $\\epsilon$, memory access time $m$, hit ratio $\\alpha$: `EAT = alpha * (m + epsilon) + (1 - alpha) * (2m + epsilon)` (or in unit `m` when $\\epsilon=0$: `EAT = (2 - alpha) * m`). Example: $\\alpha=0.80, \\epsilon=20\\text{ns}, m=100\\text{ns} \\implies 0.8(120)+0.2(220) = 140\\text{ns}$ (or `120ns` if $\\epsilon$ is overlapped/0).",
+        "Protection & Shared Pages: Valid-Invalid bit (`v`/`i`) + protection bits in PTE (`Nov 2025 Q15`); reentrant read-only code pages (editors/compilers) shared across processes by mapping to the same physical frames."
+      ],
+      "codeTitle": "Paging & TLB EAT Worked Check",
+      "code": "// Logical Space = 2^m, Page Size = 2^n  =>  #Pages = 2^(m-n)\n// Bit split: [ Page Number p: (m - n) bits | Page Offset d: n bits ]\n// Physical Address = Frame Base (f * PageSize) + d\n//\n// Internal Fragmentation (Silberschatz example):\n// Process = 72,766 bytes, Page = 2,048 bytes -> 35 full pages + 1,086 B -> waste = 2048 - 1086 = 962 B.\n// Average internal fragmentation = (1 / 2) * PageSize.",
+      "examTip": "Guaranteed Paging MCQs: Logical address divides into **Page number & offset** (May 2026 Q13); Page frame = **fixed-size block of physical memory** (Nov 2024 Q14); Register pointing to Page Table = **PTBR** (May 2024 Q12); TLB is **Associative memory**."
+    },
+    {
+      "id": "u4-page-table-structures",
+      "topicId": "u4-mem-paging-seg",
+      "heading": "Hierarchical, Hashed & Inverted Page Tables",
+      "simpleIntuition": "A 32-bit process has 1 million page entries (4 MB per process!), and 64-bit space is impossibly huge. So instead of keeping one giant contiguous directory, OSes either create a multi-level table of contents (Hierarchical), hash active virtual pages (Hashed), or keep just ONE table matching physical RAM frames (Inverted).",
+      "summary": "Solving large page table memory overhead via Multi-Level Hierarchical Paging, Hashed/Clustered Tables, and Inverted Page Tables.",
+      "keyPoints": [
+        "Size Problem: A 32-bit logical address space ($2^{32}$) with 4 KB pages ($2^{12}$) requires $2^{20} = 1,048,576$ entries (~4 MB per process) — too big to allocate contiguously in RAM.",
+        "Hierarchical (Two-Level / Three-Level) Paging: Pages the page table itself! 32-bit `1K` page splits `22-bit p` into `<p1 (12 bits), p2 (10 bits), d (10 bits)>` (forward-mapped). For 64-bit, even 2-level outer table is $2^{34}$ bytes (too large) and needs 4+ levels.",
+        "Hashed & Clustered Page Tables (> 32-bit sparse spaces): Hash virtual page `p` into a hash table with chained linked-list buckets `<VPN, PFN, next>`. **Clustered** stores 16 consecutive pages per entry.",
+        "Inverted Page Table: Maintains **ONLY ONE table system-wide** with one entry `<pid, p>` per **physical frame** in RAM (`PhysicalRAM / PageSize` entries, independent of process count). Saves massive memory, slows lookup (uses hash table + TLB), and complicates shared memory."
+      ],
+      "examTip": "Remember why Inverted Page Tables trade time for space: 1 entry per *physical frame* (not per virtual page), drastically cutting RAM overhead at the cost of searching `<pid, p>`."
+    },
+    {
+      "id": "u4-demand-paging-cow",
+      "topicId": "u4-virtual-mem-replace",
+      "heading": "Virtual Memory, Demand Paging, Page Fault Steps & Copy-on-Write",
+      "simpleIntuition": "Why load an entire 2 GB game into RAM before showing the title screen? Demand Paging starts with zero pages (Pure Demand Paging) and loads each 4 KB page from disk ONLY the exact instant a Page Fault asks for it.",
+      "summary": "Virtual memory benefits, Demand Paging valid-invalid bit, 6-step Page Fault handler, Performance EAT formula, and Copy-on-Write fork optimization.",
+      "keyPoints": [
+        "Virtual Memory Benefits (`Jul 2025 Q14`): Separates user logical memory from physical memory so programs can exceed physical RAM, **increases degree of multiprogramming**, reduces unnecessary swap I/O, and simplifies shared libraries.",
+        "Demand Paging & Pager (`Jun 2023 Q15`): **Lazy Swapper (Pager)** swaps individual pages only when referenced. Page Table Valid-Invalid bit: `v` = in memory, `i` = invalid or on backing store -> causes **Page Fault** trap (`Nov 2025 Q13`, `May 2024 Q10`).",
+        "6 Steps to Handle a Page Fault (`May 2026 Q24b`, `CT Papers`): (1) Reference bit `i` traps OS; (2) OS checks internal PCB table (if illegal -> abort; if on disk -> continue); (3) Locate free frame; (4) Schedule disk read into free frame; (5) Update Page Table bit to `v` and frame #; (6) **Restart interrupted instruction**.",
+        "Demand Paging Performance: With page-fault rate $0 \\le p \\le 1$, memory access time $ma$, and page-fault service time $pfst$: `EAT = (1 - p) * ma + p * pfst`. Even `p = 0.001` slows 200ns RAM + 8ms disk by 40x (`8.2 us`) -> must keep `p` near `0.0000025` for `< 10%` slowdown!",
+        "Copy-on-Write (COW): On `fork()`, parent & child share identical read-only marked pages initially; a physical copy from the zero-fill-on-demand pool occurs ONLY when either process writes to a shared page (`vfork()` skips even copying tables for immediate `exec()`)."
+      ],
+      "examTip": "Jul 2025 Set A Q14 False-Statement Trap: Virtual memory **INCREASES** (never reduces!) the degree of multiprogramming. And May 2026 Q24b / CT Papers ask all 6 steps of Page Fault Handling in order!"
+    },
+    {
+      "id": "u4-page-replacement",
+      "topicId": "u4-virtual-mem-replace",
+      "heading": "Page Replacement Algorithms: FIFO, Optimal, LRU, Belady's Anomaly & Clock",
+      "simpleIntuition": "When every RAM frame is full and a Page Fault occurs, someone must be evicted: FIFO evicts the oldest resident (fair but blind — sometimes adding MORE frames causes MORE faults!); LRU evicts whoever sat untouched longest; Optimal cheats by peeking into future references.",
+      "summary": "Dirty-bit optimization, step-by-step traces for FIFO, Optimal (OPT), and LRU, Belady's Anomaly, Stack property, Second-Chance Clock, and Counting algorithms.",
+      "keyPoints": [
+        "Modify (**Dirty**) Bit & Basic Replacement: Check free frame; if none, pick victim frame via replacement algorithm; write victim to disk ONLY if dirty bit = `1` (halves page transfer overhead!); load requested page, update tables, restart.",
+        "1. FIFO Replacement (`May 2026 Q27`, `Nov 2025 Q27`): Evicts the oldest page in memory (queue order). Simple, but ignores access frequency and suffers **Belady's Anomaly** (`Jul 2025 Q13`, `Dec 2023 Q13`) — adding more physical frames can *increase* page faults (e.g., `1,2,3,4,1,2,5,1,2,3,4,5`: **9 faults** with 3 frames -> **10 faults** with 4 frames!).",
+        "2. Optimal (OPT / MIN) Replacement: Replaces the page that will **not be used for the longest period of time** in the future. Guarantees the **minimum possible page faults** — unimplementable in real OSes, used as a benchmark.",
+        "3. Least Recently Used (LRU): Replaces the page unused for the longest time in the past (`Counters` or `Doubly-Linked Stack` moving referenced page to top — **Jul 2025 Set B Q19**: LRU stack moves referenced page to top so bottom is LRU!). **Stack Algorithms (LRU & OPT) NEVER suffer Belady's Anomaly.**",
+        "4. LRU Approximations & Counting: **Second-Chance (Clock)** scans circular FIFO hand checking hardware `reference bit` (`1 -> reset to 0 and advance`, `0 -> evict`); **Enhanced Second-Chance** uses `(reference, modify)` 4 classes (`(0,0)` best victim -> `(1,1)` worst); **LFU** / **MFU**."
+      ],
+      "codeTitle": "Worked SRM Exam Trace: May 2026 Q27 (3 Frames)",
+      "code": "// Reference String (14 refs): 1, 2, 3, 4, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2 | Frames = 3\n// 1) FIFO -> 11 Page Faults (Hits only on 2@5th, 1@6th? Wait: 1,2,3->F,F,F; 4 replaces 1 -> [4,2,3];\n//    2(Hit), 1 replaces 2 -> [4,1,3], 5 replaces 3 -> [4,1,5], 2 replaces 4 -> [2,1,5], 4 replaces 1 -> [2,4,5],\n//    5(Hit), 3 replaces 5 -> [2,4,3], 2(Hit), 5 replaces 2 -> [5,4,3], 2 replaces 4 -> [5,2,3] => 11 Faults, 3 Hits)\n// 2) LRU  -> 9 Page Faults\n// 3) OPT  -> 6 Page Faults (Only compulsory/optimal swaps -> Optimal always minimum!)",
+      "examTip": "Guaranteed 15M/10M Part-C Question (`May 2026 Q27`, `Nov 2025 Q27`, `Nov 2024 Q24b`, `May 2024 Q27`, `Dec 2023 Q24`)! Always draw the frame-by-frame table clearly, mark Hits (`H`) vs Faults (`F`), and state Total Faults & Hit/Miss Ratio!"
+    },
+    {
+      "id": "u4-frames-thrashing-mmap",
+      "topicId": "u4-virtual-mem-replace",
+      "heading": "Frame Allocation, Thrashing, Working-Set Model & Memory-Mapped Files",
+      "simpleIntuition": "Give a juggler fewer hands than balls and they spend 100% of their time picking dropped balls off the floor instead of juggling — that's Thrashing. Giving each process at least its active Working Set of pages restores smooth CPU work.",
+      "summary": "Equal/Proportional/Priority allocation, Global vs Local replacement, Thrashing mechanics, Working-Set & PFF control, and mmap() memory-mapped files.",
+      "keyPoints": [
+        "Frame Allocation Rules: Minimum frames set by instruction architecture (e.g., IBM 370 requires 6 frames for `SS MOVE`). Distributed via **Equal Allocation** (`m/n`), **Proportional Allocation** (`s_i / S * m`), or **Priority Allocation**.",
+        "Global vs Local Replacement: **Global** lets a faulting process steal a frame from *any* process (higher throughput, variable execution times, prone to thrashing cascade); **Local** replaces only from its own allocated frames (consistent performance, can underutilize RAM).",
+        "Thrashing (`May 2026 Q14`, `Nov 2024 Q16`, `Jul 2024 Q15`, `Dec 2023 Q14`, `Nov 2025 Q27`): A process lacking its active pages spends **more time paging/swapping than executing instructions** -> CPU utilization plunges -> naive LTS admits MORE processes -> collapses further! Root cause: $\\sum \\text{locality sizes} > \\text{total physical frames}$.",
+        "Working-Set Model & PFF Control: Based on **Locality Model**. Working-set window $\\Delta$ captures unique pages $WSS_i$ in last $\\Delta$ references. Total demand $D = \\sum WSS_i$; **if $D > m$ (available frames), Thrashing occurs** -> suspend/swap out a process. **Page-Fault Frequency (PFF)** directly adds frames above upper fault threshold and removes below lower bound.",
+        "Memory-Mapped Files (`mmap()`): Maps a file's disk blocks directly into virtual memory pages so reads/writes happen as normal RAM pointer operations instead of repeated `read()`/`write()` syscalls (also enables shared memory in POSIX `mmap` & Win32 `CreateFileMapping`/`MapViewOfFile`)."
+      ],
+      "examTip": "Thrashing appears as both an MCQ (`May 2026 Q14` = 'Excessive paging activity') AND a 5-mark Part-C theory add-on (`Nov 2025 Q27`: Explain Thrashing with the CPU utilization vs Degree of Multiprogramming curve!)."
+    },
+    {
+      "id": "u4-kernel-mem-alloc",
+      "topicId": "u4-virtual-mem-replace",
+      "heading": "Allocating Kernel Memory: Buddy System & Slab Allocator",
+      "simpleIntuition": "The kernel constantly creates tiny fixed objects (PCBs, open-file structs, inodes) and occasionally needs contiguous physical pages for DMA. Buddy System repeatedly halves power-of-2 blocks (easy to merge back); Slab Allocator pre-stocks neatly partitioned trays of ready-to-use kernel structs with zero waste.",
+      "summary": "Why kernel allocation differs from user paging, Buddy System power-of-2 coalescing, and Solaris/Linux Slab (SLAB/SLOB/SLUB) allocators.",
+      "keyPoints": [
+        "Why Kernel Memory Differs: Kernel needs arbitrarily small variable structs AND physically contiguous pages for hardware DMA I/O buffers.",
+        "Buddy System: Allocates from a fixed power-of-2 physically contiguous segment. Request `r` rounds up to next power of 2 ($2^k$), recursively splitting larger chunks into two equal **buddies** (e.g., `21 KB` splits `256 -> 128 -> 64 -> 32 KB`). Fast coalescing when adjacent buddies free, but suffers **internal fragmentation**.",
+        "Slab Allocator (Solaris & Linux `SLAB` / `SLOB` / `SLUB`): A **Cache** per kernel struct type (`task_struct`, semaphores, file objects) holds one or more **Slabs** (1+ contiguous physical pages) carved into pre-initialized object slots marked **Full**, **Empty**, or **Partial** (`Partial` served first). Gives **zero fragmentation** and near-instant object reuse!"
+      ],
+      "examTip": "Classic Buddy question check: `Request = 21 KB` out of `256 KB` rounds to $2^5 = 32\\text{ KB}$ (producing internal fragmentation of `11 KB`), and Slab eliminates fragmentation by pre-sizing caches per `struct` type."
+    },
+    {
+      "id": "u4-disk-sched-raid",
+      "topicId": "u4-disk-raid-files",
+      "heading": "Mass Storage, Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK) & RAID",
+      "simpleIntuition": "A hard drive has a physical mechanical arm swinging back and forth across spinning concentric tracks. Moving that arm (`Seek Time`) dominates I/O latency, so Disk Scheduling orders pending track requests to slash arm travel — while RAID combines multiple drives for speed (`Striping`) and fault tolerance (`Mirroring/Parity`).",
+      "summary": "Disk hardware geometry & formatting, Swap space, 6 Disk Scheduling algorithms with exact numerical totals, NAS/SAN, and RAID 0–6/10.",
+      "keyPoints": [
+        "Disk Geometry & Performance (`Dec 2023 Q16`, `Jun 2023 Q17`, `Jul 2024 Q25a`): Tracks divided into sectors; concentric tracks across platters form Cylinders. **Positioning (Access) Time = Seek Time** (arm moving to cylinder) **+ Rotational Latency** (sector spinning under head, avg $\\frac{1}{2} \\cdot 60/\\text{RPM}$). Transfer time = bytes / bandwidth.",
+        "Disk Formatting & Swap (`May 2023 Q20`, `May 2024 Q9`): **Low-level (physical) formatting** writes sector headers + data + ECC (`512B/4KB`); Partitioning splits cylinders; **Logical formatting** builds file system metadata. **Swap Space** (disk partition storing swapped/anonymous VM process data) avoids FS overhead.",
+        "Six Disk Scheduling Algorithms (Silberschatz/`Nov 2025 Q24a` `98,183,37,122,14,124,65,67`, `head=53`, `0..199`, toward `199`): (1) **FCFS** (arrival order -> `640`); (2) **SSTF** (nearest cylinder next -> `236`, can starve far tracks — `Nov 2024 Q15`); (3) **SCAN (Elevator)** (sweeps to disk boundary `199` then reverses -> `331` up / `236` toward 0); (4) **C-SCAN** (sweeps `53->199`, jumps to `0->37` servicing one way -> `382`, uniform wait); (5) **LOOK** (stops at max/min request `183`/`14` without touching `199`/`0` -> `299` up / `208` down); (6) **C-LOOK** (`53->183`, jumps `14->37` -> `322`).",
+        "RAID Structure (`May 2026 Q16`, `May 2025 Q15` — Reliability & Striping): **RAID 0** (Striping, 0 redundancy, max speed); **RAID 1** (Mirroring/Shadowing — fault tolerance via duplicate disks); **RAID 4** (dedicated parity disk — write bottleneck); **RAID 5** (block-interleaved distributed parity, survives 1 disk failure); **RAID 6** ($P+Q$ dual distributed parity, survives **2 disk failures**); **RAID 1+0** (stripe of mirrors — better fault resilience than 0+1). Supports Hot Spares to slash Mean Time to Repair (`MTTR`)."
+      ],
+      "codeTitle": "Disk Scheduling Worked Formula Check (May 2025 Q27, Head=100, 0..199, Dir->199)",
+      "code": "// Queue: 50, 120, 30, 180, 70 | Head = 100 | Cylinders 0..199 (moving Up toward 199)\n// 1. FCFS:   100->50->120->30->180->70 = 50 + 70 + 90 + 150 + 110 = 470\n// 2. SSTF:   100->120->70->50->30->180 = 20 + 50 + 20 + 20 + 150 = 260\n// 3. SCAN:   100->120->180->199->70->50->30 = (199-100) + (199-30) = 99 + 169 = 268\n// 4. C-SCAN: 100->120->180->199->0->30->50->70 = (199-100) + 199 + 70 = 368\n// 5. LOOK:   100->120->180->70->50->30 = (180-100) + (180-30) = 80 + 150 = 230\n// 6. C-LOOK: 100->120->180->30->50->70 = (180-100) + (180-30) + (70-30) = 270",
+      "examTip": "Guaranteed 15M/8M Question (`Nov 2025 Q24a`, `Jul 2025 Q27`, `May 2025 Q27`, `Nov 2024 Q26`, `Jul 2024 Q27`, `Dec 2023 Q28`)! Check carefully: if direction isn't stated in C-SCAN/SCAN, explicitly write your assumed direction (usually toward higher track `199`), and remember **C-SCAN return trip to `0` STILL counts toward total head movement** in SRM keys!"
+    },
+    {
+      "id": "u4-file-systems",
+      "topicId": "u4-disk-raid-files",
+      "heading": "File Concept, Access Methods, Directories, Allocation (FAT/Inode) & Free Space",
+      "simpleIntuition": "Files are logical byte sequences tracked by File Control Blocks (FCBs / inodes) and organized into directory trees. Just like RAM allocation, disk files can sit Contiguously (fast read, external fragmentation), in Linked chains (FAT), or via Index blocks (UNIX inodes).",
+      "summary": "File attributes/FCB, open-file tables & locking, Sequential/Direct/Indexed access, Directory hierarchies, Contiguous/Linked/Indexed allocation & Free-space bitmaps.",
+      "keyPoints": [
+        "File Concept & FCB (`Nov 2025 Q14`, `May 2024 Q17`): Storage structure holding file metadata (owner, permissions, size, timestamps, disk block pointers) = **File Control Block (FCB)** (called **inode** in UNIX/Linux). System-wide & Per-process Open-File Tables track open counts and file pointers. Locking can be **Shared/Exclusive**, **Advisory/Mandatory**.",
+        "File Access Methods (`Jul 2025 Q24a`): (1) **Sequential Access** (`read next`, `write next`, `reset`); (2) **Direct / Relative Access** (`read n`, `write n`, jump directly to block `n`); (3) **Indexed / ISAM** (master + secondary index sorted on key).",
+        "Directory Structures: **Single-Level** (name collisions), **Two-Level** (per-user path, no grouping), **Tree-Structured** (hierarchical subdirectories, relative/absolute paths), **Acyclic-Graph** (hard/soft links enable sharing -> aliasing/dangling-pointer handled via backpointers or reference counts), **General Graph** (allows cycles -> requires garbage collection / cycle detection).",
+        "File Allocation Methods (`May 2024 Q24b`, `May 2023 Q32b`): **Contiguous Allocation** (fastest sequential/direct access via `(start, length)`, suffers external fragmentation & growth issues); **Linked Allocation / FAT** (no external fragmentation, slow random access unless FAT cached in RAM, pointer overhead); **Indexed Allocation / UNIX inode** (all block pointers in an Index Block -> supports direct + sequential access with no external frag, multi-level index for huge files).",
+        "Free-Space Management (`Jun 2023 Q19`): Implemented via **Bit Map / Bit Vector**, **Linked List**, **Grouping**, or **Counting** (NOT Indexed allocation!)."
+      ],
+      "table": {
+        "headers": ["Allocation Method", "Random Access", "External Frag?", "File Growth Ease", "Real Example"],
+        "rows": [
+          ["Contiguous", "O(1) direct calculation", "Yes (severe)", "Hard (needs compaction/copy)", "Optical media / CD-ROM"],
+          ["Linked / FAT", "O(n) disk hops (O(1) in RAM FAT)", "No", "Easy (append any free block)", "MS-DOS / FAT32 / exFAT"],
+          ["Indexed (inode)", "Fast (1-2 indirect hops)", "No", "Easy (dynamic index blocks)", "Linux ext4 / UFS / NTFS MFT"]
+        ]
+      },
+      "examTip": "Triple MCQ sweep: (1) Structure storing file info (owner/permissions/location) = **File Control Block (FCB)** (`Nov 2025 Q14`, `May 2024 Q17`); (2) Swap space lives on **secondary storage / disk** (`May 2023 Q16`, `Dec 2023 Q15`); (3) Free-space list uses Bit Map, Linked List, Grouping, or Counting — **NOT Indexed** (`Jun 2023 Q19`)."
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+[
+  {
+    "id": "set-c",
+    "setName": "ENDGAME Mock Paper — Set C",
+    "subtitle": "Synchronization, Deadlock Detection & Disk Scheduling Focus (Jul 2025 & May 2025)",
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "partA": [
+      { "qNo": 1, "unit": 1, "source": "Jul 2025 (Set B)", "question": "System calls are usually invoked by user programs through:", "options": ["Direct hardware I/O write", "A software interrupt (trap)", "Polling a busy bit", "Direct BIOS ROM edit"], "answerIndex": 1, "answerExplanation": "User-mode programs raise a software trap/interrupt to transfer safely into Kernel Mode (`bit 0`)." },
+      { "qNo": 2, "unit": 1, "source": "Jul 2025 (Set A)", "question": "What is the primary goal of a multiprogramming operating system?", "options": ["Reduce RAM usage to zero", "Maximize CPU utilization", "Disable all I/O devices", "Run one job per week"], "answerIndex": 1, "answerExplanation": "Multiprogramming keeps multiple jobs resident so another job runs whenever the active one blocks for I/O." },
+      { "qNo": 3, "unit": 1, "source": "Nov 2024", "question": "Which system call blocks a parent process until one of its child processes finishes?", "options": ["fork()", "exec()", "wait()", "signal()"], "answerIndex": 2, "answerExplanation": "`wait()` reaps the finished child's status and prevents zombies." },
+      { "qNo": 4, "unit": 1, "source": "May 2024", "question": "Which of the following is NOT an operating system?", "options": ["Linux", "Windows", "DOS", "Oracle"], "answerIndex": 3, "answerExplanation": "Oracle is a database management system (application software), not an OS." },
+      { "qNo": 5, "unit": 2, "source": "Dec 2023", "question": "Which state transition is IMPOSSIBLE in an OS process lifecycle?", "options": ["Running -> Ready", "Ready -> Running", "Blocked -> Ready", "Blocked -> Running"], "answerIndex": 3, "answerExplanation": "When I/O completes, a Blocked/Waiting process MUST return to Ready first — never straight to Running." },
+      { "qNo": 6, "unit": 2, "source": "May 2025", "question": "Which IPC method lets two processes communicate without using shared memory?", "options": ["Pipes", "Spinlocks", "Paging", "TLB"], "answerIndex": 0, "answerExplanation": "Pipes (`pipe(fd)`) transfer streams through kernel buffers rather than mapped shared RAM." },
+      { "qNo": 7, "unit": 2, "source": "Jul 2025 (Set B)", "question": "In a Monitor synchronization construct, which invariant always holds?", "options": ["All threads enter simultaneously", "At most one process can be active inside the monitor at a time", "Only two variables exist", "Priority inversion is forced"], "answerIndex": 1, "answerExplanation": "Monitors enforce implicit mutual exclusion: only 1 process executes inside monitor procedures at once." },
+      { "qNo": 8, "unit": 2, "source": "Nov 2025", "question": "In the Bounded Buffer semaphore solution, `empty` and `full` track:", "options": ["empty = available slots; full = occupied slots", "empty = mutex; full = PID", "Both track zero", "empty = writers; full = readers"], "answerIndex": 0, "answerExplanation": "`empty` starts at `N` (free slots) and `full` starts at `0` (filled items)." },
+      { "qNo": 9, "unit": 3, "source": "Jul 2025 (Set A)", "question": "Which statement correctly distinguishes Soft Real-Time from Hard Real-Time scheduling?", "options": ["Soft guarantees zero deadline misses", "Hard guarantees deadlines are strictly met; Soft gives preference only", "Neither supports priority preemption", "Both are identical to FCFS"], "answerIndex": 1, "answerExplanation": "Hard real-time treats missed deadlines as total failure; Soft real-time only grants priority preference." },
+      { "qNo": 10, "unit": 3, "source": "Jul 2025 (Set B)", "question": "Given `P1=6, P2=8, P3=7, P4=3 ms` arriving at `t=0` under SJF, what is the waiting time of `P1`?", "options": ["0 ms", "3 ms", "10 ms", "16 ms"], "answerIndex": 1, "answerExplanation": "Shortest `P4=3` runs `0..3`, followed immediately by `P1=6` at `t=3`, so `P1` waits `3 ms`." },
+      { "qNo": 11, "unit": 3, "source": "Jul 2025 (Set A)", "question": "In Multilevel Queue (MLQ) scheduling:", "options": ["Processes stay permanently assigned to their queue & each queue has its own algorithm", "Processes migrate freely between queues", "Only FCFS can be used", "No CPU preemption is possible"], "answerIndex": 0, "answerExplanation": "MLQ statically assigns processes to queues (migration defines MLFQ)." },
+      { "qNo": 12, "unit": 3, "source": "Nov 2025", "question": "Which is NOT one of the 4 necessary conditions for Deadlock?", "options": ["Mutual Exclusion", "Hold and Wait", "Circular Wait", "Progress and Bounded Waiting"], "answerIndex": 3, "answerExplanation": "Progress and Bounded Waiting are Critical-Section requirements; Deadlock requires Mutual Exclusion, Hold & Wait, No Preemption, and Circular Wait." },
+      { "qNo": 13, "unit": 4, "source": "Jul 2025 (Set B)", "question": "Why are segment replacement algorithms more complex than page replacement algorithms?", "options": ["Pages vary in size", "Segments have variable sizes", "Segments use 1 bit only", "RAM has zero frames"], "answerIndex": 1, "answerExplanation": "Variable-sized segments reintroduce external fragmentation and dynamic fitting overhead." },
+      { "qNo": 14, "unit": 4, "source": "Jul 2025 (Set A)", "question": "Which statement about Virtual Memory is FALSE?", "options": ["Translates logical to physical addresses", "Reduces the degree of multiprogramming", "Allows programs larger than RAM", "Uses Demand Paging"], "answerIndex": 1, "answerExplanation": "Virtual memory INCREASES the degree of multiprogramming by keeping only active pages in RAM." },
+      { "qNo": 15, "unit": 4, "source": "May 2025", "question": "Which RAID level provides pure disk mirroring for high fault tolerance?", "options": ["RAID 0", "RAID 1", "RAID 4", "RAID 5"], "answerIndex": 1, "answerExplanation": "RAID 1 writes identical duplicate copies across mirrored disks." },
+      { "qNo": 16, "unit": 4, "source": "Jun 2023", "question": "Which structure CANNOT implement a file-system free-space list?", "options": ["Bit map", "Grouping", "Counting", "Indexed"], "answerIndex": 3, "answerExplanation": "Free-space tracking uses Bit map, Linked list, Grouping, or Counting (`Indexed` is a file allocation scheme)." },
+      { "qNo": 17, "unit": 5, "source": "May 2025", "question": "Which principle ensures programs and users get just enough privileges to complete their task?", "options": ["Principle of Locality", "Principle of Least Privilege", "Ostrich Principle", "Convoy Principle"], "answerIndex": 1, "answerExplanation": "The Principle of Least Privilege bounds damage from accidental bugs or attacks." },
+      { "qNo": 18, "unit": 5, "source": "May 2025", "question": "Which is a network/service-level attack rather than an embedded program threat?", "options": ["Trojan Horse", "Virus", "Denial-of-Service (DoS)", "Logic Bomb"], "answerIndex": 2, "answerExplanation": "DoS/DDoS floods system or network connections to block legitimate service." },
+      { "qNo": 19, "unit": 5, "source": "May 2025", "question": "_____ restricts system access to authorized users based on assigned job roles.", "options": ["Role-based access control (RBAC)", "FIFO access control", "Compaction", "Thrashing"], "answerIndex": 0, "answerExplanation": "RBAC binds permissions cleanly to functional roles rather than scattered individual accounts." },
+      { "qNo": 20, "unit": 5, "source": "Jul 2025 (Set A)", "question": "Antivirus scanners detect known viruses primarily by matching:", "options": ["Virus signatures", "TLB entries", "Inode numbers", "Page offsets"], "answerIndex": 0, "answerExplanation": "Signature-based AV compares files against a database of known byte patterns (`Virus Signatures`)." }
+    ],
+    "partB": [
+      {
+        "qNo": 21, "unit": 1, "marks": 8,
+        "a": {
+          "source": "Jul 2025 · Q21a",
+          "prompt": "Compare Dual-Mode Operation (`mode bit 1 vs 0`), Interrupts vs Traps, and Kernel Data Structures (Lists, Stacks, Queues, Trees, Hash Maps, Bitmaps).",
+          "simpleIntuition": "Hardware enforces protection by running user apps at mode bit 1 and entering kernel bit 0 only via hardware interrupts or software traps.",
+          "answerSteps": [
+            "1. Dual-Mode: `1` = User (restricted); `0` = Kernel (privileged instructions like I/O control, halt, timer set).",
+            "2. Interrupt (async hardware) vs Trap (sync software syscall/error) + IVT.",
+            "3. Kernel Data Structures: Linked lists (queues), RB-trees (Linux CFS), Bitmaps (free frames/blocks)."
+          ]
+        },
+        "b": {
+          "source": "May 2024 · Q21b",
+          "prompt": "Recall System Calls, how POSIX/Win32 APIs hide trap details, and list 6 system call categories with examples.",
+          "simpleIntuition": "API functions wrap low-level OS traps so C code stays portable across platforms.",
+          "answerSteps": [
+            "1. Why API > raw syscall (`printf -> write` buffering & portability).",
+            "2. 3 Parameter methods + 6 categories (Process, File, Device, Info, Comm, Protection)."
+          ]
+        }
+      },
+      {
+        "qNo": 22, "unit": 2, "marks": 8,
+        "a": {
+          "source": "Jul 2024 · Q22a",
+          "prompt": "Explain the Dining-Philosophers Problem, show why the naive semaphore solution deadlocks, and give three deadlock-free fixes.",
+          "simpleIntuition": "5 philosophers grabbing left chopstick simultaneously form a circular wait; break symmetry or cap occupancy at 4.",
+          "answerSteps": [
+            "1. Naive code: `wait(chop[i]); wait(chop[(i+1)%5]);` -> Deadlock if all grab left.",
+            "2. 3 Fixes: (a) Max 4 philosophers seated, (b) Pick both atomically in monitor/mutex, (c) Asymmetric odd left-right vs even right-left."
+          ]
+        },
+        "b": {
+          "source": "Jul 2025 (Set B) · Q22b",
+          "prompt": "Show how `wait()` and `signal()` semaphores are implemented without busy waiting (`block()` & `wakeup()`), plus `test_and_set` mutual exclusion.",
+          "simpleIntuition": "Instead of spinning CPU cycles, a negative semaphore queues the blocked PCB onto `S->list` and sleeps until `signal()` calls `wakeup()`.",
+          "answerSteps": [
+            "1. Struct `{ int value; struct process *list; } semaphore;`.",
+            "2. `wait()`: `S->value--; if (S->value < 0) block(S->list);`.",
+            "3. `signal()`: `S->value++; if (S->value <= 0) wakeup(pop(S->list));`."
+          ]
+        }
+      },
+      {
+        "qNo": 23, "unit": 3, "marks": 8,
+        "a": {
+          "source": "May 2025 · Q23a",
+          "prompt": "Discuss Real-Time CPU Scheduling: Soft vs Hard Real-Time, Interrupt/Dispatch Latency, Rate Monotonic Scheduling (RMS), and Earliest Deadline First (EDF).",
+          "simpleIntuition": "RMS fixes static priorities by shortest period (bound < 100%); EDF dynamically picks earliest deadlines and achieves 100% theoretical CPU utilization.",
+          "answerSteps": [
+            "1. Soft vs Hard RT + `0 <= t <= d <= p`.",
+            "2. RMS (`p1=50, t1=25` + `p2=80, t2=35`, `U=0.94` fails!) vs EDF (both deadlines met cleanly up to `U=1.0`)."
+          ]
+        },
+        "b": {
+          "source": "May 2024 · Q23b",
+          "prompt": "Describe how the Wait-For Graph (single instance) and Multi-Instance Detection Algorithm detect deadlocks, plus Recovery strategies.",
+          "simpleIntuition": "Collapse resources to `Pi -> Pj` cycle check for single-instance; check `Request_i <= Work` skipping zero-allocation processes for multi-instance.",
+          "answerSteps": [
+            "1. Wait-For Graph (`O(n^2)` cycle check).",
+            "2. Multi-Instance Matrix Detection (`Allocation, Request, Available`).",
+            "3. Recovery: Abort all vs 1-by-1; Preemption (victim selection, rollback, starvation prevention)."
+          ]
+        }
+      },
+      {
+        "qNo": 24, "unit": 4, "marks": 8,
+        "a": {
+          "source": "May 2024 · Q24b",
+          "prompt": "Compare Contiguous, Linked (FAT), and Indexed (UNIX inode) File Allocation methods along with Free-Space Management structures.",
+          "simpleIntuition": "Contiguous shines at sequential read speed; Linked kills external fragmentation; Indexed delivers random access + dynamic growth together.",
+          "answerSteps": [
+            "1. Contiguous (start, len), Linked/FAT (linked pointers), Indexed (Index block / multi-level inode).",
+            "2. Free-space lists: Bit Map, Linked List, Grouping, Counting."
+          ]
+        },
+        "b": {
+          "source": "Jul 2024 · Q25a",
+          "prompt": "Describe Disk Performance Metrics (`Seek Time, Rotational Latency, Access Time, Transfer Time`), Low-Level vs Logical Formatting, and RAID 0–6.",
+          "simpleIntuition": "Moving the arm (Seek) + waiting for platter spin (Rotational Latency) dominate HDD access; RAID stripes, mirrors, or computes parity across drives.",
+          "answerSteps": [
+            "1. Access Latency = Seek Time + Avg Rotational Latency (`0.5 * 60/RPM`).",
+            "2. Low-level sector headers/ECC vs Logical filesystem format.",
+            "3. RAID 0 (stripe), 1 (mirror), 5 (distributed parity), 6 (dual parity), 1+0."
+          ]
+        }
+      },
+      {
+        "qNo": 25, "unit": 5, "marks": 8,
+        "a": {
+          "source": "Jul 2025 · Q25a",
+          "prompt": "Define and explain DoD Computer-Security Classifications (`Levels D, C1/C2, B1/B2/B3, A1`) and Windows/Linux Defense in Depth.",
+          "simpleIntuition": "Orange Book scales from unprotected `D`, through discretionary auditing `C`, to mandatory labeled `B` and mathematically verified `A1`.",
+          "answerSteps": [
+            "1. Levels D -> C1 -> C2 -> B1/B2/B3 -> A1.",
+            "2. Defense Layers: Physical, OS (ACLs/MAC/tokens), IDS (signature vs anomaly), Firewalls."
+          ]
+        },
+        "b": {
+          "source": "May 2025 · Q25b",
+          "prompt": "Explain Buffer/Stack Overflow code injection, Worms vs Viruses, Port Scanning, and Packet/Application Proxy Firewalls.",
+          "simpleIntuition": "Unchecked `strcpy()` overwrites stack return addresses; `NX` bit blocks stack execution while Application Proxy Firewalls filter Layer-7 traffic.",
+          "answerSteps": [
+            "1. Buffer overflow C example + NX bit mitigation.",
+            "2. Virus (host-embedded) vs Worm (standalone spawn), Port scan (`nmap`), DoS/DDoS, Firewalls."
+          ]
+        }
+      }
+    ],
+    "partC": {
+      "marks": 15,
+      "q26": {
+        "source": "Jul 2025 (Set A) · Q26",
+        "prompt": "A system has 5 processes (`P1..P5`) and 4 resources (`R1..R4` with instances `2, 1, 1, 2`). Using the Matrix Deadlock Detection state: `Alloc`: P1=(0,1,0,0), P2=(1,0,1,0), P3=(0,0,0,1), P4=(1,0,0,1), P5=(0,0,0,0); `Request`: P1=(1,0,0,0), P2=(0,0,0,0)? -> Evaluate `Available = Total - sum(Alloc)`, run step-by-step Detection reduction, and identify whether deadlock exists.",
+        "simpleIntuition": "Any process holding `0` resources or whose `Request <= Work` finishes and releases its `Allocation` back into `Work` — check if `Finish[i] == false` remains.",
+        "answerSteps": [
+          "1. `Available = (2,1,1,2) - sum(Alloc) = (0,0,0,0)` (if `P4` releases `(1,0,0,1)` -> `Work` grows).",
+          "2. Run Detection loop (`Finish[i]=false` if `Alloc_i != 0`, reduce whenever `Request_i <= Work`).",
+          "3. If a closed cycle exists (e.g., `P1` requests `R1` held by `P2/P4`, `P2` requests `R2` held by `P1`, etc.), processes remaining with `Finish[i] == false` are deadlocked."
+        ]
+      },
+      "q27": {
+        "source": "May 2025 · Q27",
+        "prompt": "A 200-cylinder disk (0..199) starts at `head = 100` (moving up toward `199`) with queue `50, 120, 30, 180, 70`. Calculate service order and total head movement for FCFS, SSTF, SCAN, C-SCAN, LOOK, and C-LOOK.",
+        "simpleIntuition": "Plot `30, 50, 70, 100, 120, 180` on `0..199` and add exact absolute cylinder jumps for each of the 6 policies.",
+        "answerSteps": [
+          "1. FCFS: `100->50->120->30->180->70` = **470**.",
+          "2. SSTF: `100->120->70->50->30->180` = **260**.",
+          "3. SCAN (up): `100->120->180->199->70->50->30` = **268**.",
+          "4. C-SCAN (up): `100->120->180->199->0->30->50->70` = **368**.",
+          "5. LOOK (up): `100->120->180->70->50->30` = **230**.",
+          "6. C-LOOK (up): `100->120->180->30->50->70` = **270**."
+        ]
+      }
+    }
+  },
+  {
+    "id": "set-d",
+    "setName": "ENDGAME Mock Paper — Set D",
+    "subtitle": "Kernel Internals, Scheduling Gantt Deep Dive & Paging Architecture (May 2025 & May 2024)",
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "partA": [
+      { "qNo": 1, "unit": 1, "source": "May 2025", "question": "Which category sits at the very top (fastest access) of the storage hierarchy?", "options": ["CPU registers", "L2 Cache", "Main memory", "Magnetic tape"], "answerIndex": 0, "answerExplanation": "CPU Registers are built directly into the processor core for 1-cycle access." },
+      { "qNo": 2, "unit": 1, "source": "May 2025", "question": "A device controller signals I/O completion to the CPU by raising an:", "options": ["Hardware interrupt", "Instruction fetch", "Page fault", "Daemon process"], "answerIndex": 0, "answerExplanation": "Controllers assert an IRQ hardware interrupt line when DMA/buffer transfers complete." },
+      { "qNo": 3, "unit": 1, "source": "Dec 2023", "question": "Which component is NOT part of the core OS Kernel?", "options": ["Process scheduler", "Interrupt handler", "External performance monitor utility", "Memory manager"], "answerIndex": 2, "answerExplanation": "Monitoring utilities run as user-space system programs rather than inside the kernel." },
+      { "qNo": 4, "unit": 1, "source": "Nov 2024", "question": "To access protected OS kernel services, applications invoke:", "options": ["System calls", "Assemblers", "HTML scripts", "RAID controllers"], "answerIndex": 0, "answerExplanation": "System calls transition from User Mode (1) to Kernel Mode (0) cleanly." },
+      { "qNo": 5, "unit": 2, "source": "Nov 2024", "question": "Running `for (i = 0; i < 3; i++) fork();` produces how many TOTAL processes (including original parent)?", "options": ["3", "6", "7", "8"], "answerIndex": 3, "answerExplanation": "`2^3 = 8` total processes (`7` newly created children)." },
+      { "qNo": 6, "unit": 2, "source": "Dec 2023", "question": "Which resource is NOT shared among threads belonging to the same process?", "options": ["Code segment", "Global Data", "Private Thread Stack", "File Descriptor Table"], "answerIndex": 2, "answerExplanation": "Each thread owns a private Stack, PC, and CPU Registers while sharing Code, Data, Heap, and Files." },
+      { "qNo": 7, "unit": 2, "source": "Jul 2024", "question": "If `t2` is User<->Kernel mode-switch time and `t1` is Process context-switch time, which holds?", "options": ["t2 > t1", "t2 < t1", "t2 = t1", "t1 = 0"], "answerIndex": 1, "answerExplanation": "Switching modes stays in the same PCB/address space, so `t2 < t1` always." },
+      { "qNo": 8, "unit": 2, "source": "Jul 2025 (Set B)", "question": "To solve heterogeneous data-representation (endianness) issues across architectures, RPC uses:", "options": ["Raw binary dumps", "Machine-independent representation (XDR)", "Swap files", "Page tables"], "answerIndex": 1, "answerExplanation": "RPC stubs marshal parameters into XDR (machine-independent format)." },
+      { "qNo": 9, "unit": 3, "source": "May 2025", "question": "Which of the following is NOT a CPU scheduling algorithm?", "options": ["FCFS", "Round Robin (RR)", "SRTN", "Least Recently Used (LRU)"], "answerIndex": 3, "answerExplanation": "LRU is a Virtual Memory Page Replacement policy, NOT a CPU scheduler." },
+      { "qNo": 10, "unit": 3, "source": "Nov 2024", "question": "In symmetric multiprocessing (SMP), Load Balancing primarily seeks to:", "options": ["Freeze idle cores", "Distribute runnable threads evenly across CPUs", "Convert interrupts to traps", "Replace context switching"], "answerIndex": 1, "answerExplanation": "Push and pull migration keep all processor queues balanced." },
+      { "qNo": 11, "unit": 3, "source": "Jul 2025 (Set A)", "question": "Throughput in CPU scheduling is defined as:", "options": ["CPU idle percentage", "Processes completed per unit time", "First response delay", "Waiting queue length"], "answerIndex": 1, "answerExplanation": "Throughput = completed jobs / total time." },
+      { "qNo": 12, "unit": 3, "source": "Jul 2024", "question": "How does Banker's Algorithm compare in time complexity/efficiency to single-instance Resource-Allocation Graph avoidance?", "options": ["Less efficient (`O(m*n^2)`)", "More efficient (`O(1)`)", "Uses zero matrices", "Avoids Safe state checks"], "answerIndex": 0, "answerExplanation": "Banker's Algorithm handles multi-instance matrices in `O(m*n^2)`, slower than single-instance RAG." },
+      { "qNo": 13, "unit": 4, "source": "May 2024", "question": "Which hardware unit translates virtual addresses to physical addresses at runtime?", "options": ["TLB miss controller", "Memory Management Unit (MMU)", "Disk arm", "ALU"], "answerIndex": 1, "answerExplanation": "The MMU performs dynamic runtime virtual-to-physical translation using page/relocation tables." },
+      { "qNo": 14, "unit": 4, "source": "Nov 2024", "question": "In Paging, a fixed-size block of physical memory is called a:", "options": ["Page", "Frame", "Segment", "Cluster"], "answerIndex": 1, "answerExplanation": "Logical space is divided into Pages; physical RAM is divided into equal-sized Frames." },
+      { "qNo": 15, "unit": 4, "source": "May 2025", "question": "Which hardware property determines the minimum number of frames that must be allocated to a running process?", "options": ["The Instruction Set Architecture (ISA)", "Disk platter RPM", "Firewall rules", "User login UID"], "answerIndex": 0, "answerExplanation": "One machine instruction may touch multiple memory pages simultaneously before restarting cleanly." },
+      { "qNo": 16, "unit": 4, "source": "Dec 2023", "question": "Which disk time component measures moving the read/write arm to the desired cylinder?", "options": ["Seek time", "Rotational latency", "Transfer delay", "Controller wait"], "answerIndex": 0, "answerExplanation": "Seek time is physical arm motion across tracks; Rotational Latency spins the target sector under the head." },
+      { "qNo": 17, "unit": 5, "source": "Dec 2023", "question": "In the Access Matrix model, rows represent _____ and columns represent _____.", "options": ["Objects; Domains", "Domains; Objects", "Ports; Keys", "Users; Passwords"], "answerIndex": 1, "answerExplanation": "Each row corresponds to a Protection Domain and each column to an Object." },
+      { "qNo": 18, "unit": 5, "source": "Nov 2024", "question": "What is the primary purpose of User Authentication?", "options": ["Compacting RAM", "Verifying identity of users attempting system access", "Formatting bad sectors", "Raising CPU frequency"], "answerIndex": 1, "answerExplanation": "Authentication binds subjects to verified identities via passwords, tokens/OTP, or biometrics." },
+      { "qNo": 19, "unit": 5, "source": "May 2025", "question": "What is the primary goal of Protection in an operating system?", "options": ["Eliminate RAM volatility", "Ensure system resources are accessed only per security policy", "Disable I/O DMA", "Prevent process creation"], "answerIndex": 1, "answerExplanation": "Protection controls internal access rights so programs cannot violate policy boundaries." },
+      { "qNo": 20, "unit": 5, "source": "Jul 2024", "question": "In RSA Digital Signatures, which key generates the signature `a = H(m)^k mod N`?", "options": ["Receiver's public key", "Sender's private key", "A random OTP seed", "Shared AES key"], "answerIndex": 1, "answerExplanation": "Signing uses the sender's PRIVATE key so anyone holding the PUBLIC key can verify authenticity and non-repudiation." }
+    ],
+    "partB": [
+      {
+        "qNo": 21, "unit": 1, "marks": 8,
+        "a": {
+          "source": "May 2024 · Q21a",
+          "prompt": "Explain OS design & implementation principles (`Policy vs Mechanism`), OS Debugging (Core dump / Crash dump / Strace / DTrace), SYSGEN, and System Boot.",
+          "simpleIntuition": "Separate WHAT happens (Policy) from HOW it's enforced (Mechanism), write OSes in C for portability, and configure hardware via SYSGEN.",
+          "answerSteps": [
+            "1. Policy vs Mechanism + Higher-Level Languages (C vs Assembly tradeoffs).",
+            "2. Debugging: Core dumps (process fail), Crash dumps (kernel fail), `strace`, Kernighan's Law.",
+            "3. SYSGEN + BIOS/UEFI -> MBR/Bootloader -> Kernel execution."
+          ]
+        },
+        "b": {
+          "source": "Nov 2024 · Q21a",
+          "prompt": "Explain Asymmetric vs Symmetric Clustered Systems, Distributed Lock Manager (DLM), and real-time / embedded computing environments.",
+          "simpleIntuition": "Asymmetric clusters keep a hot standby ready; Symmetric clusters run applications on all nodes simultaneously coordinating locks via DLM.",
+          "answerSteps": [
+            "1. Clustered High Availability (shared SAN storage).",
+            "2. Asymmetric (failover standby) vs Symmetric (concurrent + DLM).",
+            "3. Mobile, Client–Server, P2P, Virtualization & Cloud."
+          ]
+        }
+      },
+      {
+        "qNo": 22, "unit": 2, "marks": 8,
+        "a": {
+          "source": "May 2024 · Q22b",
+          "prompt": "Demonstrate how hardware atomic instructions (`test_and_set`, `compare_and_swap`) solve the Critical-Section problem (including Bounded Waiting).",
+          "simpleIntuition": "Modern CPUs provide indivisible read-modify-write instructions so two cores never grab the same lock simultaneously.",
+          "answerSteps": [
+            "1. Why interrupt disabling fails on SMP multicore.",
+            "2. `test_and_set(&lock)` & `compare_and_swap(&lock, 0, 1)` atomic definitions.",
+            "3. Bounded-Waiting extension with `waiting[n]` array & Mutex spinlock tradeoffs."
+          ]
+        },
+        "b": {
+          "source": "CT Papers · Lab 4",
+          "prompt": "Compare Shared Memory vs Message Passing IPC models and write the Bounded-Buffer circular queue produce/consume logic.",
+          "simpleIntuition": "Shared Memory pays kernel setup cost once then writes directly at RAM speed; Message Passing enforces kernel-managed `send`/`receive` boundaries.",
+          "answerSteps": [
+            "1. Shared Memory (`shm_open + mmap`, programmer syncs) vs Message Passing (Direct/Indirect Mailboxes, Zero/Bounded/Unbounded, Rendezvous).",
+            "2. Circular Bounded Buffer: Full when `(in + 1) % N == out`; Empty when `in == out`."
+          ]
+        }
+      },
+      {
+        "qNo": 23, "unit": 3, "marks": 8,
+        "a": {
+          "source": "Nov 2024 · Q23a",
+          "prompt": "Given `A(AT=1,BT=7,Prio=2)`, `B(3,6,1)`, `C(4,12,4)`, `D(6,14,5)`, `E(8,5,3)` (smaller = higher priority): Draw Gantt charts and compute Avg WT & TAT for Non-Preemptive Priority and Round Robin (`q = 4`).",
+          "simpleIntuition": "At `t=1` only A is available, then B arrives at `t=3` — remember CPU is idle `0..1` and B wins higher priority right after A finishes at `t=8`!",
+          "answerSteps": [
+            "1. Non-Preemptive Priority Gantt: `[idle 0..1] | A(1..8) | B(8..14) | E(14..19) | C(19..31) | D(31..45) |` -> `CT=[8,14,31,45,19]` -> `TAT=[7,11,27,39,11]` (**Avg TAT = 19.0**), `WT=[0,5,15,25,6]` (**Avg WT = 10.2**).",
+            "2. Round Robin (`q = 4`): Track circular arrival queue cleanly starting at `t=1` with `A(1..5)` -> queue `[B, C, A]`..."
+          ]
+        },
+        "b": {
+          "source": "Nov 2024 · Q23b",
+          "prompt": "Three processes share `5` units each of resources `A, B, C`: `P0(alloc=121, req=103)`, `P1(201, 012)`, `P2(221, 120)`. Determine which process finishes LAST.",
+          "simpleIntuition": "Calculate `Available = (5,5,5) - (5,4,3) = (0,1,2)`, then watch which process's request fits `Work` step-by-step!",
+          "answerSteps": [
+            "1. `Sum(Alloc) = (5, 4, 3)` -> `Available = (5-5, 5-4, 5-3) = (0, 1, 2)`.",
+            "2. Check `Request <= Work(0,1,2)`: `P1(0,1,2) <= (0,1,2)` finishes **FIRST** -> `Work = (2, 1, 3)`.",
+            "3. Next `P2(1,2,0)` needs `B=2 > 1`? Wait `P0(1,0,3) <= (2,1,3)` finishes **SECOND** -> `Work = (3, 3, 4)` -> `P2(1,2,0) <= (3,3,4)` finishes **LAST**!"
+          ]
+        }
+      },
+      {
+        "qNo": 24, "unit": 4, "marks": 8,
+        "a": {
+          "source": "Nov 2025 · Q24b",
+          "prompt": "Compare Contiguous Memory Allocation vs Segmentation vs Paging. Which method best balances flexibility and efficiency in large modern OSes?",
+          "simpleIntuition": "Contiguous wastes holes; Segmentation brings variable-size external frag; Paging eliminates external fragmentation cleanly and pairs with segmentation/VM.",
+          "answerSteps": [
+            "1. Contiguous (Base+Limit, external frag), Segmentation (2D `<s,d>`, logical sharing, external frag), Paging (fixed frames, zero external frag, Multi-level/Inverted).",
+            "2. Conclusion: **Paging** (often paged segments on x86) best balances efficiency, demand paging, and protection."
+          ]
+        },
+        "b": {
+          "source": "Unit 4 · Buddy/Slab",
+          "prompt": "Explain Kernel Memory Allocation using the **Buddy System** (trace `256 KB` splitting for a `21 KB` request) vs the **Slab Allocator** (`Full / Empty / Partial`).",
+          "simpleIntuition": "Buddy chops power-of-2 slabs in half for easy merging back; Slab pre-stocks ready-made object trays (`task_struct`) to eliminate waste.",
+          "answerSteps": [
+            "1. Buddy Split: `256 -> 128 + 128 -> 64 + 64 -> 32 + 32` (`21 KB` fits `32 KB`, `11 KB` internal waste).",
+            "2. Slab Allocator: Typed object caches (`Partial -> Empty -> New`) -> zero fragmentation & fast Linux SLUB performance."
+          ]
+        }
+      },
+      {
+        "qNo": 25, "unit": 5, "marks": 8,
+        "a": {
+          "source": "May 2024 · Q25b",
+          "prompt": "Compare Capability-Based Systems (`Hydra`, `Cambridge CAP`) vs Mandatory Access Control (`MAC` / `SELinux`) and Language-Based Protection (`Java 2 Stack Inspection`).",
+          "simpleIntuition": "Capabilities give unforgeable object keys directly to domains; MAC enforces mandatory security labels root can't disable; JVM checks every caller stack frame.",
+          "answerSteps": [
+            "1. Hydra (auxiliary rights + rights amplification) & CAP; POSIX.1e `permitted/effective/inheritable`.",
+            "2. MAC vs DAC (`even root cannot bypass MAC labels`).",
+            "3. JVM Stack Inspection & Compiler enforcement tradeoffs."
+          ]
+        },
+        "b": {
+          "source": "CT Papers · Threats",
+          "prompt": "Define Firewall Types (`Packet-filter, Stateful, Application Proxy, System-Call`) & limitations, plus Signature vs Anomaly Intrusion Detection Systems (IDS).",
+          "simpleIntuition": "Packet filters check IP headers fast; Application Proxies inspect Layer-7 payloads; Anomaly IDS catches novel zero-day attacks.",
+          "answerSteps": [
+            "1. Firewall Layers: Packet, Stateful, Application Proxy, Personal, SECCOMP System-Call.",
+            "2. Limitations: IP spoofing, protocol tunneling (Telnet in HTTP), already-infected internal hosts.",
+            "3. IDS: Signature (known patterns) vs Anomaly (baseline deviation catches zero-days)."
+          ]
+        }
+      }
+    ],
+    "partC": {
+      "marks": 15,
+      "q26": {
+        "source": "May 2025 · Q26",
+        "prompt": "Four processes: `P1(AT=0, BT=40, Prio=2)`, `P2(15, 55, 4)`, `P3(15, 35, 1)`, `P4(35, 10, 3)` (smaller = higher priority). (i) Draw Gantt charts for FCFS, Non-Preemptive SJF, Non-Preemptive Priority, and Round Robin (`q = 5`), (ii) Compute TAT of `P3` in each, (iii) Find which gives minimum Average Waiting Time.",
+        "simpleIntuition": "Notice `P1` runs `0..40` non-preemptively for FCFS/SJF/Priority so `P2, P3, P4` all arrive by `t=35` before `P1` finishes — making SJF (`P4=10, P3=35, P2=55`) super clean!",
+        "answerSteps": [
+          "1. FCFS: `P1(0..40), P2(40..95), P3(95..130), P4(130..140)` -> `TAT(P3)=130-15=115`, `WT=[0,25,80,95]`, **Avg WT = 50.00**.",
+          "2. Non-Preemptive SJF: `P1(0..40), P4(40..50), P3(50..85), P2(85..140)` -> `TAT(P3)=85-15=70`, `WT=[0,70,35,5]`, **Avg WT = 27.50** (minimum!).",
+          "3. Non-Preemptive Priority: `P1(0..40), P3(40..75), P4(75..85), P2(85..140)` -> `TAT(P3)=75-15=60`, `WT=[0,70,25,40]`, **Avg WT = 33.75**.",
+          "4. Round Robin (`q = 5`): Trace 5ms quanta interleaving arrivals at `15` and `35` (`SJF = 27.50` beats Priority & FCFS clearly!)."
+        ]
+      },
+      "q27": {
+        "source": "May 2024 · Q27",
+        "prompt": "Consider page-reference string `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2` with `4` empty frames. Compute page faults for (i) FIFO, (ii) Optimal, and (iii) LRU, and justify which is best.",
+        "simpleIntuition": "Check every hit/miss across 4 frame slots: 4 frames eliminate early thrashing so Optimal & LRU hit frequently after loading `{7,0,1,2}`.",
+        "answerSteps": [
+          "1. Reference String (13 refs, 7 distinct pages `0,1,2,3,4,7`): First 6 distinct unique pages require at least 6 compulsory misses.",
+          "2. FIFO (`4` frames): `7,0,1,2 (4F), 0(H), 3(evict 7 -> F), 0(H), 4(evict 0 -> F), 2(H), 3(H), 0(evict 1 -> F), 3(H), 2(H)` -> **7 Page Faults**.",
+          "3. Optimal (`4` frames): `7,0,1,2 (4F), 0(H), 3(evict 1/7 -> F), 0(H), 4(evict 7 -> F), 2(H), 3(H), 0(H), 3(H), 2(H)` -> **6 Page Faults** (theoretical minimum!).",
+          "4. LRU (`4` frames): `7,0,1,2 (4F), 0(H), 3(evict 7 -> F), 0(H), 4(evict 1 -> F), 2(H), 3(H), 0(H), 3(H), 2(H)` -> **6 Page Faults** (matches Optimal here!)."
+        ]
+      }
+    }
+  },
+  {
+    "id": "set-e",
+    "setName": "ENDGAME Mock Paper — Set E",
+    "subtitle": "Night-Before Master Simulator (Unseen Numerical Mix Across All 5 Units)",
+    "durationMinutes": 180,
+    "omrMinutes": 40,
+    "maxMarks": 75,
+    "partA": [
+      { "qNo": 1, "unit": 1, "source": "Jun 2023", "question": "Which statement describes an OS Asymmetric Clustering setup?", "options": ["All nodes execute tasks concurrently", "One machine runs while the other waits in hot-standby mode", "Zero shared storage exists", "Nodes never monitor heartbeats"], "answerIndex": 1, "answerExplanation": "In Asymmetric Clustering, a hot-standby server monitors the active server and takes over immediately on failure." },
+      { "qNo": 2, "unit": 1, "source": "Syllabus U1", "question": "Which method passes arbitrarily many system-call parameters by pushing them onto memory via a block address?", "options": ["CPU registers only", "Memory block / table address passed in a register", "Direct BIOS ROM write", "Bootloader MBR"], "answerIndex": 1, "answerExplanation": "Linux/Solaris pass a pointer to a memory block/table when parameters outnumber available CPU registers." },
+      { "qNo": 3, "unit": 1, "source": "Unit 1 QB", "question": "What does an Operating System store inside low physical memory (first addresses) for interrupt handling?", "options": ["Page Swap Space", "Interrupt Vector Table (IVT)", "User Stack", "Shell Scripts"], "answerIndex": 1, "answerExplanation": "Low memory holds the Interrupt Vector Table mapping IRQ numbers to kernel ISR addresses." },
+      { "qNo": 4, "unit": 1, "source": "Dec 2023", "question": "Which event will NOT raise an external/hardware interrupt to preempt a running process?", "options": ["Timer expiry", "Disk controller I/O finish", "Power failure", "Scheduler selection routine by itself"], "answerIndex": 3, "answerExplanation": "Timer, I/O controllers, and power hardware assert IRQ lines; the scheduler runs inside an existing kernel trap/interrupt." },
+      { "qNo": 5, "unit": 2, "source": "Nov 2025", "question": "What distinguishes a Weak Semaphore from a Strong Semaphore?", "options": ["Weak semaphores hold negative floats", "Weak semaphores do not guarantee FIFO removal order from waiting queues", "Weak semaphores cannot block", "Strong semaphores busy-wait only"], "answerIndex": 1, "answerExplanation": "Strong semaphores enforce FIFO queueing; Weak semaphores leave wakeup order unspecified." },
+      { "qNo": 6, "unit": 2, "source": "Jul 2024", "question": "Under naive Dining-Philosophers code (`wait(chop[i]); wait(chop[(i+1)%5])`), deadlock occurs for:", "options": ["5 philosophers and 5 chopsticks", "4 philosophers and 5 chopsticks", "3 philosophers and 5 chopsticks", "5 philosophers picking even/odd asymmetrically"], "answerIndex": 0, "answerExplanation": "5 philosophers gripping 1 chopstick each exhaust all 5 chopsticks simultaneously." },
+      { "qNo": 7, "unit": 2, "source": "Nov 2025", "question": "When several processes manipulate shared data concurrently so the outcome depends on execution interleaving, it is called a:", "options": ["Critical boundary", "Race condition", "Dynamic trap", "Rendezvous"], "answerIndex": 1, "answerExplanation": "A Race Condition occurs when concurrent unsynchronized access produces timing-dependent incorrect results." },
+      { "qNo": 8, "unit": 2, "source": "Syllabus U2", "question": "Which multithreading model stalls the entire process whenever one user thread invokes a blocking system call?", "options": ["One-to-One", "Many-to-Many", "Many-to-One", "Two-Level"], "answerIndex": 2, "answerExplanation": "Because only 1 kernel thread exists under Many-to-One, any blocking kernel syscall blocks all user threads." },
+      { "qNo": 9, "unit": 3, "source": "Unit 3 Slides", "question": "Which real-time scheduling algorithm assigns dynamic priorities based on nearest deadlines and reaches 100% theoretical CPU utilization?", "options": ["Rate Monotonic Scheduling (RMS)", "Earliest Deadline First (EDF)", "FCFS", "Non-Preemptive Priority"], "answerIndex": 1, "answerExplanation": "EDF dynamically prioritizes the earliest upcoming deadline, unlike static-priority RMS." },
+      { "qNo": 10, "unit": 3, "source": "Unit 3 Slides", "question": "In a Resource-Allocation Graph, if a cycle exists and each resource type has MULTIPLE instances, then deadlock:", "options": ["Definitely exists", "Never exists", "May or may not exist (necessary, not sufficient)", "Means CPU speed is zero"], "answerIndex": 2, "answerExplanation": "With multi-instance resources, a cycle is necessary but NOT sufficient — another process might release an instance." },
+      { "qNo": 11, "unit": 3, "source": "Nov 2024", "question": "Which CPU scheduling algorithm can cause Starvation of long CPU-bound or low-priority jobs?", "options": ["FCFS", "Round Robin", "Shortest Job Next (SJF) / Priority", "Strict FIFO"], "answerIndex": 2, "answerExplanation": "SJF/SRTF and Priority can starve long/low-priority processes unless Aging is applied." },
+      { "qNo": 12, "unit": 3, "source": "Deadlock.pptx", "question": "How does ordering resources via $F(R_j) > F(R_i)$ prevent deadlocks?", "options": ["Eliminates Mutual Exclusion", "Eliminates Hold & Wait", "Eliminates Circular Wait", "Forces Preemption"], "answerIndex": 2, "answerExplanation": "Requiring strictly increasing resource acquisition makes closed waiting cycles mathematically impossible." },
+      { "qNo": 13, "unit": 4, "source": "Unit 4 Slides", "question": "Given TLB hit ratio `alpha = 80%`, `TLB = 20ns`, `RAM = 100ns` (`EAT = alpha*(m+eps) + (1-alpha)*(2m+eps)`), EAT equals:", "options": ["100 ns", "120 ns", "140 ns", "200 ns"], "answerIndex": 2, "answerExplanation": "`0.80*(100+20) + 0.20*(200+20) = 96 + 44 = 140 ns`." },
+      { "qNo": 14, "unit": 4, "source": "Jul 2025 (Set B)", "question": "In the Stack implementation of LRU page replacement, how is the stack maintained?", "options": ["Referenced page stays at bottom", "Referenced page moves to top; bottom holds the LRU victim", "Random entry is evicted", "Pages sorted by disk cylinder"], "answerIndex": 1, "answerExplanation": "Moving every referenced page to the top keeps the Least Recently Used page right at the stack bottom." },
+      { "qNo": 15, "unit": 4, "source": "Unit 4 Slides", "question": "Which RAID level uses dual `P + Q` distributed parity so the array survives TWO simultaneous disk failures?", "options": ["RAID 0", "RAID 1", "RAID 5", "RAID 6"], "answerIndex": 3, "answerExplanation": "RAID 6 computes two independent parity blocks (`P` & `Q`) per stripe, tolerating up to 2 drive failures." },
+      { "qNo": 16, "unit": 4, "source": "May 2024", "question": "Which disk space area on secondary storage holds anonymous virtual-memory pages swapped out from RAM?", "options": ["Swap space", "Interrupt Vector Table", "FAT boot sector", "ROM BIOS"], "answerIndex": 0, "answerExplanation": "Swap space provides dedicated disk backing store for swapped-out processes and anonymous VM pages." },
+      { "qNo": 17, "unit": 5, "source": "Unit 5 Core", "question": "In CIAAN security properties, which property ensures a sender cannot later deny sending a signed message?", "options": ["Confidentiality", "Availability", "Non-repudiation", "Least Privilege"], "answerIndex": 2, "answerExplanation": "Non-repudiation uses digital signatures + timestamps so transmitters cannot falsely deny sending messages." },
+      { "qNo": 18, "unit": 5, "source": "Unit 5 Slides", "question": "Which DoD Orange Book security level uses FORMAL mathematical verification techniques?", "options": ["Level D", "Level C2", "Level B1", "Level A (A1)"], "answerIndex": 3, "answerExplanation": "Division A (`A1`) requires formal mathematical verification of the security kernel design." },
+      { "qNo": 19, "unit": 5, "source": "May 2026", "question": "In UNIX systems, why is `/etc/shadow` kept readable only by root while storing salted password hashes?", "options": ["To store plaintexts for fast grep", "To thwart dictionary/rainbow-table cracking against hashed passwords", "To avoid BIOS execution", "To manage swap space"], "answerIndex": 1, "answerExplanation": "Restricting `/etc/shadow` to root and salting password hashes prevents offline dictionary and precomputed rainbow attacks." },
+      { "qNo": 20, "unit": 5, "source": "Nov 2025", "question": "Which threat spreads as a STANDALONE self-replicating process across networks using `spawn`?", "options": ["Worm", "Boot-sector Virus", "Macro Virus", "Salt Hash"], "answerIndex": 0, "answerExplanation": "Worms execute standalone over networks without embedding inside an existing host program." }
+    ],
+    "partB": [
+      {
+        "qNo": 21, "unit": 1, "marks": 8,
+        "a": {
+          "source": "Unit 1 · Comprehensive",
+          "prompt": "Draw the 4-layer Computer System view, contrast DMA vs Interrupt-driven I/O, and trace the Linux/UNIX Loadable Kernel Modules (LKM) vs Hybrid (macOS/Windows) OS structures.",
+          "simpleIntuition": "DMA frees the CPU from byte-by-byte I/O copying (1 interrupt per block instead of per byte), while LKMs add drivers dynamically without rebooting.",
+          "answerSteps": [
+            "1. 4-Layer View: Users -> Apps/Utilities -> OS Kernel -> Hardware.",
+            "2. Interrupt I/O vs DMA (direct block transfer to RAM controller -> single completion IRQ).",
+            "3. LKM (`insmod`/`modprobe`) vs Hybrid (Mach + BSD + IOKit)."
+          ]
+        },
+        "b": {
+          "source": "Unit 1 · Environments",
+          "prompt": "Contrast Traditional, Mobile (iOS/Android), Distributed, Client–Server, Peer-to-Peer, and Virtualization/Cloud Computing Environments.",
+          "simpleIntuition": "Each environment reshapes OS priorities — power/sensors on mobile, resource discovery on P2P, and Type-1/2 VMs in Cloud.",
+          "answerSteps": [
+            "1. Traditional vs Mobile (ARM/touch/power limits).",
+            "2. Client–Server (Compute vs File) vs P2P (symmetric Gnutella/Napster) vs Cloud (SaaS/PaaS/IaaS + Hypervisor)."
+          ]
+        }
+      },
+      {
+        "qNo": 22, "unit": 2, "marks": 8,
+        "a": {
+          "source": "Lab 4 · Classic Sync",
+          "prompt": "Write the complete Semaphore solution to the Bounded-Buffer Producer–Consumer problem, explain why flipping `wait(mutex)` before `wait(empty)` deadlocks, and trace `empty`, `full`, `mutex`.",
+          "simpleIntuition": "Always check slot availability (`empty` / `full`) BEFORE locking `mutex` — otherwise a blocked producer holds the lock while waiting for a consumer who needs that exact lock!",
+          "answerSteps": [
+            "1. Semaphores: `mutex = 1`, `empty = N`, `full = 0`.",
+            "2. Producer: `wait(empty); wait(mutex); insert; signal(mutex); signal(full);`.",
+            "3. Consumer: `wait(full); wait(mutex); remove; signal(mutex); signal(empty);`.",
+            "4. Deadlock trap explained cleanly."
+          ]
+        },
+        "b": {
+          "source": "Unit 2 · Client–Server & Threads",
+          "prompt": "Compare Ordinary Pipes, Named Pipes (FIFOs), Sockets, and RPC (`Matchmaker + XDR`), and contrast Implicit Threading (Thread Pools, OpenMP, GCD).",
+          "simpleIntuition": "Pipes connect local processes, Sockets cross IPs (`IP:Port`), RPC mimics local calls over networks, and Thread Pools/OpenMP automate thread reuse.",
+          "answerSteps": [
+            "1. Ordinary vs Named Pipes; TCP/UDP Sockets; RPC Client/Server Stubs + XDR.",
+            "2. Implicit Threading: Thread Pools, OpenMP (`#pragma omp parallel for`), GCD (`serial/concurrent queues`)."
+          ]
+        }
+      },
+      {
+        "qNo": 23, "unit": 3, "marks": 8,
+        "a": {
+          "source": "Jul 2025 (Set B) · Q23b",
+          "prompt": "Given `P1(AT=1, BT=7, Prio=2)`, `P2(3, 6, 1)`, `P3(4, 12, 4)`, `P4(6, 5, 3)` (1 = highest): Compute Turnaround Time and Waiting Time under (i) Preemptive Priority and (ii) Non-Preemptive SJF, and state which minimizes Avg TAT.",
+          "simpleIntuition": "In Preemptive Priority, `P2(AT=3, Prio=1)` immediately interrupts `P1` at `t=3`, finishing before `P1` resumes its remaining 5 ms!",
+          "answerSteps": [
+            "1. Preemptive Priority Gantt: `[idle 0..1] | P1(1..3) | P2(3..9) | P1(9..14) | P4(14..19) | P3(19..31) |` -> `CT=[14,9,31,19]` -> `TAT=[13,6,27,13]` (**Avg TAT = 14.75**), `WT=[6,0,15,8]` (**Avg WT = 7.25**).",
+            "2. Non-Preemptive SJF Gantt: `[idle 0..1] | P1(1..8) | P4(8..13) | P2(13..19) | P3(19..31) |` -> `CT=[8,19,31,13]` -> `TAT=[7,16,27,7]` (**Avg TAT = 14.25**), `WT=[0,10,15,2]` (**Avg WT = 6.75**). SJF wins!"
+          ]
+        },
+        "b": {
+          "source": "Unit 3 · Prevention + Detection",
+          "prompt": "Compare all 4 Deadlock Handling methods (`Ostrich, Prevention, Avoidance, Detection+Recovery`), showing how breaking Circular Wait works with rank function `F(R)`.",
+          "simpleIntuition": "Prevention blocks a Coffman rule upfront; Avoidance checks Safe States dynamically; Detection clears deadlocks afterward.",
+          "answerSteps": [
+            "1. Ostrich (Linux/Windows ignore), Prevention (break 1 of 4 Coffman conditions), Avoidance (RAG/Banker's), Detection+Recovery.",
+            "2. Rank function `F(tape)=1, F(disk)=5, F(printer)=12`: forbid requesting `F(new) <= F(held)`."
+          ]
+        }
+      },
+      {
+        "qNo": 24, "unit": 4, "marks": 8,
+        "a": {
+          "source": "Unit 4 · Page Tables & Working Set",
+          "prompt": "Compare Multi-Level Hierarchical, Hashed, and Inverted Page Tables for 64-bit systems, and explain how the Working-Set Window $\\Delta$ prevents Thrashing.",
+          "simpleIntuition": "Multi-level pages the page table itself; Inverted keeps just 1 entry per physical RAM frame; Working-Set keeps active locality frames >= D.",
+          "answerSteps": [
+            "1. Why 32/64-bit flat tables fail (4MB+ / $2^{52}$ entries).",
+            "2. Hierarchical (forward-mapped) vs Hashed/Clustered vs Inverted (`<pid, p>` per frame).",
+            "3. Working-Set Model (`WSS_i`, `D = sum(WSS_i) > m` -> suspend process)."
+          ]
+        },
+        "b": {
+          "source": "CT Papers · Disk & Files",
+          "prompt": "Explain Disk Physical/Logical Structure, Formatting (`Low-level vs High-level`), Access Methods (`Sequential, Direct, Indexed`), and Directory Structures (`Single, Two-Level, Tree, Acyclic-Graph`).",
+          "simpleIntuition": "Low-level formatting draws physical sector headers/ECC; high-level builds the file system + directories; Acyclic graphs enable shared links cleanly.",
+          "answerSteps": [
+            "1. Tracks/Sectors/Cylinders, Low-level vs High-level formatting, Swap space.",
+            "2. Sequential vs Direct vs Indexed access.",
+            "3. Single -> Two-Level -> Tree -> Acyclic Graph (aliasing & link reference counting)."
+          ]
+        }
+      },
+      {
+        "qNo": 25, "unit": 5, "marks": 8,
+        "a": {
+          "source": "Dec 2023 · Q26",
+          "prompt": "Explain how Computer Programs cause security breaches (`Trojan, Trap Door, Logic Bomb, Buffer Overflow, Viruses`), and contrast `AES` vs `RSA` key math.",
+          "simpleIntuition": "Software bugs (`strcpy`) & hidden malware compromise hosts locally unless guarded by NX bit, code signing, least privilege, and strong crypto.",
+          "answerSteps": [
+            "1. Program threats & C `strcpy` stack smash mitigation (`NX` bit).",
+            "2. Worked RSA (`p=7, q=13 -> N=91, e=5, d=29`) vs AES symmetric bulk speed."
+          ]
+        },
+        "b": {
+          "source": "Unit 5 · Protection & Auth",
+          "prompt": "Compare Capability Revocation methods (`Reacquisition, Back-pointers, Indirection, Keys`), Multi-Factor Authentication, and Role-Based Access Control (RBAC).",
+          "simpleIntuition": "Revoking distributed capabilities requires tracking pointers (`MULTICS`), indirection tables (`CAL`), or versioned object keys.",
+          "answerSteps": [
+            "1. Capability Revocation: Reacquisition, Back-pointers, Indirection, Master Keys.",
+            "2. RBAC roles vs UNIX DAC / SELinux MAC; Passwords (`/etc/shadow` + salt), OTP, Biometrics, MFA."
+          ]
+        }
+      }
+    ],
+    "partC": {
+      "marks": 15,
+      "q26": {
+        "source": "Nov 2024 · Q27",
+        "prompt": "Consider 5 threads (`T0..T4`) & 4 resource types (`A,B,C,D`): `Alloc`: `T0=0012, T1=1000, T2=1354, T3=0632, T4=0014`; `Max`: `T0=0012, T1=1750, T2=2356, T3=0652, T4=0656`; `Available = (1, 5, 2, 0)`. Using Banker's Algorithm: (a) Compute Need matrix, (b) Verify Safe State & sequence, (c) Can request from `T1` for `(0, 4, 2, 0)` be granted immediately?",
+        "simpleIntuition": "Compute 4-column `Need = Max - Alloc`, verify `T0` frees immediately (`Need=0`), then pretend-grant `T1=(0,4,2,0)` leaving `Avail=(1,1,0,0)` and re-check Safety.",
+        "answerSteps": [
+          "1. Need Matrix (`A B C D`): `T0=(0,0,0,0), T1=(0,7,5,0), T2=(1,0,0,2), T3=(0,0,2,0), T4=(0,6,4,2)`.",
+          "2. Initial Safety (`Work=(1,5,2,0)`): `T0 -> (1,5,3,2)` -> `T2 -> (2,8,8,6)` -> `T3 -> (2,14,11,8)` -> `T4 -> (2,14,12,12)` -> `T1 -> (3,14,12,12)`. **SAFE**: `<T0, T2, T3, T4, T1>`!",
+          "3. Request `T1=(0,4,2,0)`: `<= Need(0,7,5,0)` & `<= Avail(1,5,2,0)`. Pretend `Avail=(1,1,0,0)`, `Alloc[T1]=(1,4,2,0)`, `Need[T1]=(0,3,3,0)`: `T0 -> (1,1,1,2)` -> Wait: can `T2(1,0,0,2)`, `T3(0,0,2,0)`, or `T4` run? `T2 <= (1,1,1,2)`! So `T2 -> (2,4,6,6)` -> `T3 -> (2,10,9,8)` -> `T4 -> (2,10,10,12)` -> `T1 -> (3,14,12,12)` -> **GRANTED immediately** (`<T0, T2, T3, T4, T1>`)!"
+        ]
+      },
+      "q27": {
+        "source": "Nov 2024 · Q26",
+        "prompt": "A 100-track disk (`0..99`) starts at `head = 50` (moving up toward `99`) with request queue `45, 21, 67, 90, 4, 50, 89, 52, 61, 87, 25`. Calculate total head movement and average seek length using SCAN, C-SCAN, LOOK, and C-LOOK.",
+        "simpleIntuition": "Plot `4, 21, 25, 45, 50, 52, 61, 67, 87, 89, 90` on `0..99`: notice `50` equals start (`0` move!), max request is `90`, min request is `4`.",
+        "answerSteps": [
+          "1. SCAN (up `50->99->4`): `(99 - 50) + (99 - 4) = 49 + 95 = 144` tracks (Avg = `144 / 11 = 13.09`).",
+          "2. C-SCAN (up `50->99->0->45`): `(99 - 50) + 99 + 45 = 49 + 99 + 45 = 193` tracks (Avg = `193 / 11 = 17.55`).",
+          "3. LOOK (up `50->90->4`): `(90 - 50) + (90 - 4) = 40 + 86 = 126` tracks (Avg = `126 / 11 = 11.45` — lowest!).",
+          "4. C-LOOK (up `50->90->4->45`): `(90 - 50) + (90 - 4) + (45 - 4) = 40 + 86 + 41 = 167` tracks (Avg = `167 / 11 = 15.18`)."
+        ]
+      }
+    }
+  }
+]

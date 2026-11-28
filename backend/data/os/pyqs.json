@@ -1,0 +1,1560 @@
+{
+  "mcqs": [
+    {
+      "id": "os-mcq-u1-1",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "May 2026 · Q1",
+      "question": "The core of an operating system is called:",
+      "options": [
+        "Shell",
+        "Command Interpreter",
+        "Kernel",
+        "Compiler"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Kernel is the central, always-resident program of the OS that manages CPU, memory, and hardware directly. The Shell / Command Interpreter sits outside the kernel as a system program."
+    },
+    {
+      "id": "os-mcq-u1-2",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "paper": "May 2026 · Q2",
+      "question": "Which of the following is NOT an operating system service?",
+      "options": [
+        "Process control",
+        "I/O operations",
+        "Compilation",
+        "File manipulation"
+      ],
+      "answerIndex": 2,
+      "explanation": "Compilation is performed by a system program / programming-language tool (e.g., gcc), whereas process control, I/O operations, and file-system manipulation are core OS services."
+    },
+    {
+      "id": "os-mcq-u1-3",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "paper": "May 2026 · Q3",
+      "question": "A system call is used to:",
+      "options": [
+        "Access hardware directly",
+        "Request service from the OS",
+        "Compile a program",
+        "Debug a program"
+      ],
+      "answerIndex": 1,
+      "explanation": "User programs have no direct hardware access; they invoke a system call (via an API) to trap into kernel mode and request a privileged service from the OS."
+    },
+    {
+      "id": "os-mcq-u1-4",
+      "unit": 1,
+      "topicId": "u1-structures-boot",
+      "paper": "May 2026 · Q4",
+      "question": "Which structure allows modular OS design?",
+      "options": [
+        "Monolithic",
+        "Layered",
+        "Simple structure",
+        "None"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Layered structure splits the OS into hierarchical layers where each layer uses only lower-layer interfaces, enabling modular development and debugging."
+    },
+    {
+      "id": "os-mcq-u1-5",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "Nov 2025 · Q2",
+      "question": "_____ is a software-generated interrupt caused either by an error or a user request.",
+      "options": [
+        "Interpreter",
+        "Except",
+        "Process Abort",
+        "Trap"
+      ],
+      "answerIndex": 3,
+      "explanation": "A Trap (or exception) is a synchronous software-generated interrupt triggered by an error (like divide-by-zero) or a user system-call request."
+    },
+    {
+      "id": "os-mcq-u1-6",
+      "unit": 1,
+      "topicId": "u1-structures-boot",
+      "paper": "Nov 2025 · Q3",
+      "question": "_____ program loads operating system kernel and starts execution.",
+      "options": [
+        "Virtualization",
+        "Bootstrap",
+        "Docker",
+        "Application"
+      ],
+      "answerIndex": 1,
+      "explanation": "During booting, the Bootstrap program (stored in ROM/firmware or loaded via MBR/GPT) locates the OS kernel on disk, loads it into RAM, and starts its execution."
+    },
+    {
+      "id": "os-mcq-u1-7",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "Nov 2025 · Q4",
+      "question": "Device controller informs CPU that it has finished its operation by causing _____.",
+      "options": [
+        "Interrupt",
+        "Input Output system trigger",
+        "Service Request",
+        "Segment"
+      ],
+      "answerIndex": 0,
+      "explanation": "When a device controller completes an I/O transfer into its local buffer, it raises a hardware Interrupt on the CPU's IRQ line."
+    },
+    {
+      "id": "os-mcq-u1-8",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "Jul 2025 (Set A) · Q1",
+      "question": "Which among the following is the fastest among all the categories in a memory hierarchy?",
+      "options": [
+        "Main memory",
+        "L1 Cache memory",
+        "CPU registers",
+        "Secondary Memory"
+      ],
+      "answerIndex": 2,
+      "explanation": "CPU registers sit directly inside the CPU datapath (sub-nanosecond access), making them faster than L1 Cache, Main Memory (RAM), and Secondary Storage."
+    },
+    {
+      "id": "os-mcq-u1-9",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "Jul 2025 (Set A) · Q4",
+      "question": "In a multiprogramming system, what is the primary goal?",
+      "options": [
+        "To ensure a single program runs faster",
+        "To maximize CPU utilization",
+        "To minimize user input",
+        "To provide an integrated development environment"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiprogramming keeps multiple jobs in main memory so whenever one job waits for I/O, the CPU immediately switches to another job — maximizing CPU utilization."
+    },
+    {
+      "id": "os-mcq-u1-10",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "paper": "Jul 2025 (Set B) · Q1",
+      "question": "System calls are usually invoked by:",
+      "options": [
+        "An indirect jump",
+        "A software interrupt",
+        "Polling",
+        "A privileged instruction"
+      ],
+      "answerIndex": 1,
+      "explanation": "User-mode code cannot execute privileged instructions directly; invoking a system call executes a trap / software interrupt that transitions the CPU into kernel mode."
+    },
+    {
+      "id": "os-mcq-u1-11",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "paper": "May 2025 · Q3",
+      "question": "Which of the following system calls is used for process creation in Unix-based operating systems?",
+      "options": [
+        "exec()",
+        "fork()",
+        "wait()",
+        "kill()"
+      ],
+      "answerIndex": 1,
+      "explanation": "`fork()` duplicates the calling process to create a new child process. `exec()` replaces the process memory image, `wait()` waits for child termination, and `kill()` sends signals."
+    },
+    {
+      "id": "os-mcq-u1-12",
+      "unit": 1,
+      "topicId": "u1-structures-boot",
+      "paper": "Jul 2024 · Q2",
+      "question": "Which of the following statements about the kernel is NOT true?",
+      "options": [
+        "Kernel is the program that constitutes the central core of the operating system",
+        "Kernel is the first part of operating system to load into memory during booting",
+        "Kernel is made of various modules which cannot be loaded in running operating system",
+        "Kernel remains in the memory during the entire computer session"
+      ],
+      "answerIndex": 2,
+      "explanation": "Modern OSes (like Linux and Solaris) support Loadable Kernel Modules (LKMs) that CAN be dynamically loaded and unloaded at runtime while the OS is running."
+    },
+    {
+      "id": "os-mcq-u1-13",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "paper": "Nov 2024 · Q1 / Jul 2024 · Q1",
+      "question": "To access the services of the operating system, the interface is provided by the:",
+      "options": [
+        "Library",
+        "System calls",
+        "Assembly instructions",
+        "Compiler"
+      ],
+      "answerIndex": 1,
+      "explanation": "System calls provide the programmatic interface to OS services (wrapped by APIs like POSIX/Win32)."
+    },
+    {
+      "id": "os-mcq-u1-14",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "paper": "Nov 2024 · Q2",
+      "question": "Which system call is used by the parent process to wait for the child process to complete?",
+      "options": [
+        "wait()",
+        "exec()",
+        "fork()",
+        "exit()"
+      ],
+      "answerIndex": 0,
+      "explanation": "wait() suspends the parent process until a child process terminates and prevents zombie accumulation."
+    },
+    {
+      "id": "os-mcq-u1-15",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "May 2024 · Q1 & Q2",
+      "question": "Which of the following is NOT an operating system, and what uses BIOS at startup?",
+      "options": [
+        "Oracle; Operating system",
+        "Windows; Compiler",
+        "Linux; Interpreter",
+        "DOS; Application software"
+      ],
+      "answerIndex": 0,
+      "explanation": "Oracle is a relational DBMS (not an OS); BIOS hardware firmware initializes hardware and loads the OS bootloader."
+    },
+    {
+      "id": "os-mcq-u1-16",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "paper": "Dec 2023 · Q1 & Q3",
+      "question": "Which is NOT a core part of the operating system kernel, and which event does NOT asynchronously interrupt a running process?",
+      "options": [
+        "Performance monitor; Scheduler process",
+        "Supervisor; Hardware timer",
+        "I/O control program; Disk device",
+        "Job control program; Power failure"
+      ],
+      "answerIndex": 0,
+      "explanation": "External performance monitors are utility programs, and scheduler selection happens during interrupts rather than raising an external hardware interrupt itself."
+    },
+    {
+      "id": "os-mcq-u2-2",
+      "unit": 2,
+      "topicId": "u2-process-pcb",
+      "paper": "May 2026 · Q5 / Nov 2025 · Q1",
+      "question": "A program in execution is called as _____.",
+      "options": [
+        "Multi-process",
+        "Thread",
+        "Multithread",
+        "Process"
+      ],
+      "answerIndex": 3,
+      "explanation": "By definition, a Process is a program in execution (active entity with PC, stack, heap, data, and PCB)."
+    },
+    {
+      "id": "os-mcq-u2-3",
+      "unit": 2,
+      "topicId": "u2-process-pcb",
+      "paper": "Nov 2024 · Q7",
+      "question": "A process executes the loop `for (i = 0; i < n; i++) fork();`. The total number of processes (including the first Parent Process) is:",
+      "options": [
+        "n",
+        "2^n",
+        "2^n - 1",
+        "2^n + 1"
+      ],
+      "answerIndex": 1,
+      "explanation": "Each of the `n` iterations doubles every currently alive process: after `n` calls to `fork()`, there are `2^n` total processes (`2^n - 1` newly created children plus 1 original parent)."
+    },
+    {
+      "id": "os-mcq-u2-4",
+      "unit": 2,
+      "topicId": "u2-process-pcb",
+      "paper": "Nov 2024 · Q3",
+      "question": "Which scheduler is used to load the processes from secondary memory to main memory?",
+      "options": [
+        "Short-term scheduler",
+        "Long-term scheduler",
+        "Medium-term scheduler",
+        "CPU scheduler"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Long-Term Scheduler (Job Scheduler) selects processes from the secondary-memory job pool and loads them into main memory (Ready queue), controlling the degree of multiprogramming."
+    },
+    {
+      "id": "os-mcq-u2-5",
+      "unit": 2,
+      "topicId": "u2-process-pcb",
+      "paper": "Jul 2024 · Q4",
+      "question": "The time taken to switch between user and kernel modes of execution is t2 while the time taken to switch between two processes is t1. Identify the true statement:",
+      "options": [
+        "t2 > t1",
+        "t2 = t1",
+        "t2 < t1",
+        "Nothing can be said about the relation between t1 and t2"
+      ],
+      "answerIndex": 2,
+      "explanation": "A mode switch (`t2`) only flips CPU privilege bits and saves minimal state within the same process, whereas a process context switch (`t1`) saves/restores the full PCB and switches memory/cache context — so always `t2 < t1`."
+    },
+    {
+      "id": "os-mcq-u2-6",
+      "unit": 2,
+      "topicId": "u2-process-pcb",
+      "paper": "Dec 2023 · Q5",
+      "question": "Consider the statements about process state transitions in a preemptive system: (I) Running -> Ready, (II) Ready -> Ready, (III) Blocked -> Running, (IV) Blocked -> Ready. Which are valid?",
+      "options": [
+        "I, II and III only",
+        "II and III only",
+        "I, II and IV only",
+        "I, II, III and IV"
+      ],
+      "answerIndex": 2,
+      "explanation": "A Blocked (Waiting) process CANNOT jump directly to Running (III is false) — when I/O completes, it must transition to Ready (IV) and wait for the short-term scheduler to dispatch it."
+    },
+    {
+      "id": "os-mcq-u2-7",
+      "unit": 2,
+      "topicId": "u2-ipc-client-server",
+      "paper": "May 2025 · Q8",
+      "question": "In Interprocess Communication (IPC), which of the following methods allows processes to communicate without using shared memory?",
+      "options": [
+        "Pipes",
+        "Semaphores",
+        "Mutex Locks",
+        "Threads"
+      ],
+      "answerIndex": 0,
+      "explanation": "Pipes are a message-passing/byte-stream IPC mechanism managed by the kernel (`pipe(fd)`), allowing processes to pass data without mapping a shared memory region."
+    },
+    {
+      "id": "os-mcq-u2-9",
+      "unit": 2,
+      "topicId": "u2-ipc-client-server",
+      "paper": "Jul 2025 (Set B) · Q12",
+      "question": "To solve the problem of data representation on different systems, RPCs define:",
+      "options": [
+        "Machine dependent representation of data",
+        "Machine representation of data",
+        "Machine-independent representation of data",
+        "Code-independent representation of data"
+      ],
+      "answerIndex": 2,
+      "explanation": "RPC stubs marshal parameters into a machine-independent external format (such as XDR — External Data Representation) so differing endianness and architectures interoperate cleanly."
+    },
+    {
+      "id": "os-mcq-u2-11",
+      "unit": 2,
+      "topicId": "u2-threads",
+      "paper": "Dec 2023 · Q7",
+      "question": "Which of the following is NOT shared by the threads of the same process?",
+      "options": [
+        "Stack",
+        "Address Space",
+        "File Descriptor Table",
+        "Message Queue"
+      ],
+      "answerIndex": 0,
+      "explanation": "Every thread maintains its own private Stack, Program Counter, and Register set, while sharing code, data, heap (address space), and open file descriptors with sibling threads."
+    },
+    {
+      "id": "os-mcq-u2-12",
+      "unit": 2,
+      "topicId": "u2-threads",
+      "paper": "Nov 2024 · Q4",
+      "question": "Assume we have an application that is performed 80% in parallel. If we run this application in a system with 4 processing cores, then what will be the speedup (by Amdahl's Law)?",
+      "options": [
+        "1.6 times",
+        "1.8 times",
+        "2.25 times",
+        "2.5 times"
+      ],
+      "answerIndex": 3,
+      "explanation": "Serial portion S = 1 - 0.80 = 0.20 and N = 4. Speedup = 1 / (0.20 + 0.80 / 4) = 1 / 0.40 = 2.5 times."
+    },
+    {
+      "id": "os-mcq-u2-13",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "May 2026 · Q6",
+      "question": "Which of the following is a necessary condition for a correct solution to the critical section problem?",
+      "options": [
+        "Mutual exclusion",
+        "Deadlock",
+        "Starvation",
+        "Preemption"
+      ],
+      "answerIndex": 0,
+      "explanation": "Any valid Critical Section solution MUST satisfy Mutual Exclusion, Progress, and Bounded Waiting."
+    },
+    {
+      "id": "os-mcq-u2-14",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "May 2026 · Q7 / Nov 2025 · Q6",
+      "question": "Peterson's solution for process synchronization is restricted to:",
+      "options": [
+        "Single process",
+        "Two processes",
+        "Multiple processes",
+        "Threads only"
+      ],
+      "answerIndex": 1,
+      "explanation": "Classic Peterson's algorithm uses a 2-element flag[2] array and turn variable to synchronize strictly 2 processes."
+    },
+    {
+      "id": "os-mcq-u2-16",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "Nov 2025 · Q7",
+      "question": "_____ is a type of semaphore that does not specify the order in which processes are removed from its waiting queue.",
+      "options": [
+        "Weak semaphore",
+        "Strong semaphore",
+        "n-ary semaphore",
+        "Count based semaphore"
+      ],
+      "answerIndex": 0,
+      "explanation": "A Strong semaphore guarantees FIFO removal from its queue; a Weak semaphore does not specify wakeup order."
+    },
+    {
+      "id": "os-mcq-u2-17",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "Dec 2023 · Q8",
+      "question": "At a particular time of computation the value of a counting semaphore is 10. Then 15 P operations and 17 V operations were completed on this semaphore. The resulting value of the semaphore is:",
+      "options": [
+        "12",
+        "8",
+        "2",
+        "7"
+      ],
+      "answerIndex": 0,
+      "explanation": "Each P() decrements by 1 and each V() increments by 1: 10 - 15 + 17 = 12."
+    },
+    {
+      "id": "os-mcq-u2-18",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "Nov 2025 · Q12",
+      "question": "In the Bounded Buffer problem, what is the role of the counting semaphores empty and full?",
+      "options": [
+        "empty tracks available slots, full tracks occupied slots",
+        "empty tracks available items, full tracks available slots",
+        "empty tracks occupied slots, full tracks occupied items",
+        "empty tracks occupied items, full tracks available slots"
+      ],
+      "answerIndex": 0,
+      "explanation": "empty is initialized to n (number of free buffer slots) and full is initialized to 0 (number of occupied buffer slots)."
+    },
+    {
+      "id": "os-mcq-u2-19",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "Jul 2025 (Set B) · Q17",
+      "question": "The monitor construct ensures that:",
+      "options": [
+        "n number of processes can be active at a time within the monitor (n > 1)",
+        "only one process can be active at a time within the monitor",
+        "the queue has only one process in it at a time",
+        "the queue has more than two processes in it at a time"
+      ],
+      "answerIndex": 1,
+      "explanation": "Monitors guarantee mutual exclusion by allowing at most ONE process to execute inside the monitor procedures at any instant."
+    },
+    {
+      "id": "os-mcq-u2-20",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "paper": "Jul 2024 · Q14",
+      "question": "The Dining-Philosophers problem will occur in case of _____.",
+      "options": [
+        "5 philosophers and 5 chopsticks",
+        "4 philosophers and 5 chopsticks",
+        "3 philosophers and 5 chopsticks",
+        "6 philosophers and 5 chopsticks"
+      ],
+      "answerIndex": 0,
+      "explanation": "With 5 philosophers and 5 chopsticks, if every philosopher picks up one chopstick simultaneously, all 5 wait forever (deadlock)."
+    },
+    {
+      "id": "os-mcq-u3-1",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "May 2026 · Q9 / Dec 2023 · Q9",
+      "question": "Which of the following statements is true about FCFS (First-Come, First-Served) scheduling?",
+      "options": [
+        "It always gives the shortest waiting time",
+        "It is a preemptive scheduling algorithm",
+        "It executes processes in the order of their arrival",
+        "It avoids the convoy effect"
+      ],
+      "answerIndex": 2,
+      "explanation": "FCFS is strictly non-preemptive FIFO scheduling in arrival order, which suffers from the Convoy Effect when a long process precedes short ones."
+    },
+    {
+      "id": "os-mcq-u3-2",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Jul 2025 (Set A) · Q10 / May 2024 · Q6",
+      "question": "What does the term \"throughput\" mean in CPU scheduling terms?",
+      "options": [
+        "The number of processes completed per unit time",
+        "The amount of time the CPU is idle",
+        "The total time a process spends in the system",
+        "The total time taken from process submission to completion"
+      ],
+      "answerIndex": 0,
+      "explanation": "Throughput measures work completed per unit time (processes finished / time). Submission-to-completion is Turnaround Time."
+    },
+    {
+      "id": "os-mcq-u3-3",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "May 2026 · Q12",
+      "question": "Round Robin scheduling is mainly designed for:",
+      "options": [
+        "Batch systems",
+        "Real-time systems",
+        "Time-sharing systems",
+        "Multiprocessor systems"
+      ],
+      "answerIndex": 2,
+      "explanation": "Round Robin gives every ready process a fixed small time quantum q, ensuring fast interactive response time in time-sharing systems."
+    },
+    {
+      "id": "os-mcq-u3-4",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "May 2024 · Q5 & Q7 / Jul 2025 (Set B) · Q6",
+      "question": "_____ is a solution to the problem of low-priority processes being blocked indefinitely (starvation).",
+      "options": [
+        "Aging",
+        "Swapping",
+        "Deadlock",
+        "Wait queue"
+      ],
+      "answerIndex": 0,
+      "explanation": "Priority and SJF scheduling can cause indefinite blocking (starvation); Aging gradually raises the priority of processes waiting a long time."
+    },
+    {
+      "id": "os-mcq-u3-5",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Jul 2024 · Q11",
+      "question": "Round Robin scheduling is _____ in a time-shared system.",
+      "options": [
+        "Using very large time slices converts it into first come first served scheduling algorithm",
+        "Using very small time slices converts it into first come first served scheduling algorithm",
+        "Using extremely small time slices increases performance",
+        "Using very small time slices converts into shortest job first algorithm"
+      ],
+      "answerIndex": 0,
+      "explanation": "When the Round Robin quantum q exceeds every process's CPU burst, processes finish in one turn just like FCFS; very small q causes high context-switch overhead."
+    },
+    {
+      "id": "os-mcq-u3-6",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Jul 2025 (Set B) · Q15",
+      "question": "Given P1=6, P2=8, P3=7, P4=3 ms arriving together at t=0 under SJF scheduling, the waiting time for process P1 is:",
+      "options": [
+        "3 ms",
+        "10 ms",
+        "16 ms",
+        "12 ms"
+      ],
+      "answerIndex": 0,
+      "explanation": "Shortest bursts run first: P4 (0..3), then P1 (3..9). Thus P1 waits 3 ms."
+    },
+    {
+      "id": "os-mcq-u3-7",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Jul 2025 (Set A) · Q11",
+      "question": "Regarding the Multilevel Queue Scheduling algorithm, which of the following is true? (a) Processes are permanently assigned to a queue (b) Each queue has its own scheduling algorithm (c) Processes can move between queues",
+      "options": [
+        "Only (a)",
+        "Only (b)",
+        "Only (c)",
+        "Both (a) and (b)"
+      ],
+      "answerIndex": 3,
+      "explanation": "In standard Multilevel Queue (MLQ), processes are permanently assigned to queues and each queue uses its own scheduler. Moving between queues defines MLFQ."
+    },
+    {
+      "id": "os-mcq-u3-8",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Jul 2025 (Set A) · Q9",
+      "question": "What is the main difference between soft real-time systems and hard real-time systems?",
+      "options": [
+        "Soft real-time gives critical processes priority preference only; hard real-time guarantees deadlines are met",
+        "Soft real-time guarantees strict deadlines; hard real-time does not",
+        "Hard real-time provides no scheduling guarantees",
+        "Both have identical deadline guarantees"
+      ],
+      "answerIndex": 0,
+      "explanation": "Soft real-time grants critical tasks preference over noncritical ones without strict deadline guarantees; hard real-time guarantees servicing strictly before the deadline."
+    },
+    {
+      "id": "os-mcq-u3-9",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "paper": "Nov 2025 · Q11 / May 2026 · Q10",
+      "question": "Which of the following is NOT a necessary condition for a deadlock to occur in an operating system?",
+      "options": [
+        "Progress and Fairness",
+        "Mutual Exclusion",
+        "Hold and Wait",
+        "Circular Wait"
+      ],
+      "answerIndex": 0,
+      "explanation": "The 4 Coffman necessary conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. Progress belongs to Critical-Section correctness."
+    },
+    {
+      "id": "os-mcq-u3-10",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "paper": "May 2026 · Q11 / May 2025 · Q12",
+      "question": "Banker's algorithm is used for:",
+      "options": [
+        "Deadlock detection",
+        "Deadlock prevention",
+        "Deadlock avoidance",
+        "Recovery"
+      ],
+      "answerIndex": 2,
+      "explanation": "Banker's Algorithm performs Deadlock Avoidance for multi-instance resources by ensuring every granted request leaves a safe sequence."
+    },
+    {
+      "id": "os-mcq-u3-11",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "paper": "Dec 2023 · Q11",
+      "question": "A computer has 6 tape drives with n processes competing for them. Each process may need two drives. What is the maximum value of n for the system to be deadlock free?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "answerIndex": 1,
+      "explanation": "Formula: R >= n(m - 1) + 1 -> 6 >= n(2 - 1) + 1 -> n <= 5. With 6 processes, each could hold 1 tape drive and wait forever for a 2nd."
+    },
+    {
+      "id": "os-mcq-u3-12",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "paper": "Dec 2023 · Q12",
+      "question": "If we preempt a resource from a process during deadlock recovery, the process cannot continue with its normal execution and it must be _____.",
+      "options": [
+        "aborted",
+        "rolled back",
+        "terminated",
+        "queued"
+      ],
+      "answerIndex": 1,
+      "explanation": "In Resource Preemption recovery, a process deprived of a held resource must be rolled back to a prior safe state before restarting."
+    },
+    {
+      "id": "os-mcq-u3-13",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "paper": "Jul 2024 · Q19",
+      "question": "The Banker's algorithm is _____ than the Resource-Allocation Graph (RAG) algorithm.",
+      "options": [
+        "Less efficient",
+        "More efficient",
+        "Equal",
+        "Zero overhead"
+      ],
+      "answerIndex": 0,
+      "explanation": "Banker's algorithm runs in O(m * n^2) for multiple resource instances and is less efficient than the single-instance RAG claim-edge algorithm."
+    },
+    {
+      "id": "os-mcq-u3-14",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Nov 2025 · Q10 / Jul 2025 (Set A) · Q11",
+      "question": "Short-term scheduler is also called _____, and which module hands CPU control to the chosen process?",
+      "options": [
+        "CPU scheduler; Dispatcher",
+        "Job scheduler; Loader",
+        "Load balancer; Bootstrap",
+        "Swapper; Compactor"
+      ],
+      "answerIndex": 0,
+      "explanation": "The Short-Term Scheduler (CPU scheduler) selects a ready process, and the Dispatcher performs context/mode switch and jumps to its PC."
+    },
+    {
+      "id": "os-mcq-u3-15",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Nov 2025 · Q9",
+      "question": "If 10 short-runtime interactive processes are scheduled with Round Robin time sharing, which time quantum best balances short response time without excessive overhead?",
+      "options": [
+        "tQ = 15 ms",
+        "tQ = 40 ms",
+        "tQ = 50 ms",
+        "tQ = 45 ms"
+      ],
+      "answerIndex": 0,
+      "explanation": "In standard Round Robin tuning (10–100 ms range), smaller quanta (~15 ms) yield the best interactive response time for short-burst processes."
+    },
+    {
+      "id": "os-mcq-u3-16",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "paper": "Nov 2024 · Q9",
+      "question": "In multiple-processor scheduling, what is the primary goal of Load Balancing?",
+      "options": [
+        "Overloading one CPU core",
+        "Distributing workload evenly across all processors",
+        "Disabling cache affinity",
+        "Avoiding time sharing"
+      ],
+      "answerIndex": 1,
+      "explanation": "On SMP systems, Load Balancing keeps workloads evenly distributed across CPU cores using push and pull migration."
+    },
+    {
+      "id": "os-mcq-u4-1",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "May 2026 · Q13",
+      "question": "In paging, a logical address is divided into:",
+      "options": [
+        "Page number and offset",
+        "Segment and offset",
+        "Frame and page",
+        "Block and offset"
+      ],
+      "answerIndex": 0,
+      "explanation": "Paging splits a logical address into high-order Page number `p` (indexing the Page Table) and low-order Page offset `d`. Segmentation uses Segment + offset."
+    },
+    {
+      "id": "os-mcq-u4-2",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "Nov 2025 · Q14 / May 2024 · Q17",
+      "question": "_____ is a storage structure consisting of information about a file (owner, permissions, size, disk location).",
+      "options": [
+        "File Control Block",
+        "Process Control Block",
+        "Page block",
+        "Directory Block"
+      ],
+      "answerIndex": 0,
+      "explanation": "Every file's metadata and block pointers are maintained by the OS inside a File Control Block (FCB) — called an inode in UNIX/Linux."
+    },
+    {
+      "id": "os-mcq-u4-3",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "Nov 2025 · Q15",
+      "question": "_____ is a data structure used in memory management that stores information about virtual memory pages, including a valid-invalid bit.",
+      "options": [
+        "Page table",
+        "Device status table",
+        "Heap",
+        "Stack"
+      ],
+      "answerIndex": 0,
+      "explanation": "Each process has a Page Table mapping virtual page numbers to physical frames, complete with valid-invalid, dirty, and protection bits."
+    },
+    {
+      "id": "os-mcq-u4-4",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "Nov 2025 · Q16",
+      "question": "_____ strategy chooses the largest available hole that is big enough for the requested process.",
+      "options": [
+        "Worst fit",
+        "Best fit",
+        "Average fit",
+        "First fit"
+      ],
+      "answerIndex": 0,
+      "explanation": "Worst Fit scans for the largest free hole to leave behind a bigger leftover partition; Best Fit picks the smallest sufficient hole."
+    },
+    {
+      "id": "os-mcq-u4-5",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "May 2024 · Q11 & Q12",
+      "question": "_____ performs run-time mapping from virtual to physical addresses, and the _____ points to the base address of a page table in memory.",
+      "options": [
+        "MMU; Page Table Base Register (PTBR)",
+        "CPU; Stack Pointer",
+        "PCB; Program Counter",
+        "PCI; Page Register"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hardware Memory Management Unit (MMU) translates logical addresses at runtime, locating the current process's Page Table via PTBR."
+    },
+    {
+      "id": "os-mcq-u4-6",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "May 2024 · Q14",
+      "question": "A classic solution to the problem of external fragmentation in contiguous allocation is:",
+      "options": [
+        "Larger memory space",
+        "Smaller memory space",
+        "Compaction",
+        "Secondary memory space"
+      ],
+      "answerIndex": 2,
+      "explanation": "Compaction shuffles allocated blocks together to combine scattered free holes into one large contiguous block (requires dynamic relocation)."
+    },
+    {
+      "id": "os-mcq-u4-7",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "paper": "Jul 2025 (Set B) · Q13",
+      "question": "Segment replacement algorithms are more complex than page replacement algorithms because:",
+      "options": [
+        "Segments are better than pages",
+        "Segments have variable sizes",
+        "Pages are better than segments",
+        "Segments have fixed sizes"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fixed-size pages fit into ANY free frame cleanly, whereas variable-sized segments cause dynamic hole-fitting and external fragmentation."
+    },
+    {
+      "id": "os-mcq-u4-8",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "paper": "May 2026 · Q14 / Nov 2024 · Q16 / Jul 2024 · Q15",
+      "question": "Thrashing occurs when:",
+      "options": [
+        "CPU utilization is very high",
+        "Excessive paging / swapping activity happens continuously",
+        "Disk controllers fail",
+        "Compaction finishes early"
+      ],
+      "answerIndex": 1,
+      "explanation": "When processes lack enough frames for their working sets, the OS spends almost all its time swapping pages in and out instead of executing instructions."
+    },
+    {
+      "id": "os-mcq-u4-9",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "paper": "Nov 2025 · Q13 / May 2024 · Q10 / Jun 2023 · Q14",
+      "question": "A page fault occurs:",
+      "options": [
+        "When the requested page is not in main memory",
+        "When the requested page is in main memory",
+        "When a process enters ready state",
+        "Only when main memory is 100% empty"
+      ],
+      "answerIndex": 0,
+      "explanation": "Referencing a virtual page whose Page Table valid-invalid bit is `i` (not resident in RAM) traps to the OS with a Page Fault."
+    },
+    {
+      "id": "os-mcq-u4-10",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "paper": "Jul 2025 (Set A) · Q13 / Dec 2023 · Q13",
+      "question": "Which page replacement algorithm suffers from Belady's anomaly (more frames causing more page faults)?",
+      "options": [
+        "FIFO",
+        "LRU",
+        "Optimal Page Replacement",
+        "Both LRU and Optimal"
+      ],
+      "answerIndex": 0,
+      "explanation": "FIFO does not obey the Stack inclusion property and can incur more page faults when allocated more physical frames (LRU and Optimal never do)."
+    },
+    {
+      "id": "os-mcq-u4-11",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "paper": "Jul 2025 (Set A) · Q14",
+      "question": "Which of the following statements about Virtual Memory is FALSE?",
+      "options": [
+        "Virtual memory implements translation of logical space into physical space",
+        "Virtual memory reduces the degree of multiprogramming",
+        "Virtual memory allows a program to exceed the size of physical memory",
+        "Virtual memory enables shared libraries and Copy-on-Write"
+      ],
+      "answerIndex": 1,
+      "explanation": "Virtual memory INCREASES (not reduces!) the degree of multiprogramming by keeping only active pages of each process in RAM."
+    },
+    {
+      "id": "os-mcq-u4-12",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "paper": "May 2025 · Q16",
+      "question": "The minimum number of page frames that must be allocated to a running process in a virtual memory environment is determined by:",
+      "options": [
+        "The instruction set architecture",
+        "Page size only",
+        "Physical memory size only",
+        "Number of processes in memory"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hardware instruction restart requires enough frames to hold all pages touched by a single machine instruction (e.g., 6 frames on IBM 370), set by the ISA."
+    },
+    {
+      "id": "os-mcq-u4-13",
+      "unit": 4,
+      "topicId": "u4-disk-raid-files",
+      "paper": "May 2026 · Q16 / May 2025 · Q15",
+      "question": "RAID is used for _____, and which RAID level provides pure data mirroring for fault tolerance?",
+      "options": [
+        "Memory allocation; RAID 0",
+        "Disk reliability & performance; RAID 1",
+        "Faster CPU clocks; RAID 5",
+        "User authentication; RAID 6"
+      ],
+      "answerIndex": 1,
+      "explanation": "RAID (Redundant Array of Independent Disks) improves disk reliability and I/O performance; RAID 1 performs 100% disk mirroring/shadowing."
+    },
+    {
+      "id": "os-mcq-u4-14",
+      "unit": 4,
+      "topicId": "u4-disk-raid-files",
+      "paper": "Nov 2024 · Q15",
+      "question": "Which disk scheduling algorithm is specifically designed to minimize seek time by picking the nearest cylinder to the current head position?",
+      "options": [
+        "First-Come, First-Served (FCFS)",
+        "Shortest Seek Time First (SSTF)",
+        "SCAN (Elevator Algorithm)",
+        "Round Robin (RR)"
+      ],
+      "answerIndex": 1,
+      "explanation": "SSTF always selects the pending request closest to the current head position to minimize immediate seek distance (analogous to SJF)."
+    },
+    {
+      "id": "os-mcq-u4-15",
+      "unit": 4,
+      "topicId": "u4-disk-raid-files",
+      "paper": "Dec 2023 · Q16 / Jun 2023 · Q19",
+      "question": "The time taken to move the disk arm to the desired cylinder is called _____, and which CANNOT be used to implement a free-space list?",
+      "options": [
+        "Rotational latency; Bit map",
+        "Seek time; Indexed",
+        "Access time; Grouping",
+        "Positioning time; Counting"
+      ],
+      "answerIndex": 1,
+      "explanation": "Seek time is the arm movement time to the target cylinder; free-space lists use Bit map, Linked list, Grouping, or Counting (Indexed is a file allocation method, not a free-space list)."
+    },
+    {
+      "id": "os-mcq-u4-16",
+      "unit": 4,
+      "topicId": "u4-disk-raid-files",
+      "paper": "May 2024 · Q9 / Dec 2023 · Q15",
+      "question": "The primary purpose of a disk swap space is:",
+      "options": [
+        "Saving temporary HTML pages",
+        "Storing the superblock only",
+        "Saving swapped process / virtual memory data",
+        "Storing device drivers"
+      ],
+      "answerIndex": 2,
+      "explanation": "Swap space is dedicated secondary-storage space (raw partition or swap file) used by virtual memory to store swapped-out process pages."
+    },
+    {
+      "id": "os-mcq-u5-1",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "Nov 2025 · Q17 / Dec 2023 · Q17",
+      "question": "In an Access Matrix model, rows represent _____, columns represent _____, and entry Access(k, l) defines:",
+      "options": [
+        "Domains; Objects; operations Domain k can invoke on Object l",
+        "Objects; Domains; memory base limits",
+        "Pages; Frames; dirty bits",
+        "Threads; CPUs; priorities"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rows correspond to Protection Domains and columns to Objects; Access(k, l) holds the rights set domain k may invoke on object l."
+    },
+    {
+      "id": "os-mcq-u5-2",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "May 2026 · Q17 / Nov 2024 · Q19",
+      "question": "Access Matrix is used in operating systems for:",
+      "options": [
+        "CPU Scheduling",
+        "Memory allocation",
+        "Protection",
+        "Disk Paging"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Access Matrix enforces protection policies by specifying allowed operations per (domain, object) pair."
+    },
+    {
+      "id": "os-mcq-u5-3",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "May 2026 · Q19",
+      "question": "Which of the following is a primary goal of cryptography / digital signatures?",
+      "options": [
+        "Multiprocessing",
+        "Authentication",
+        "CPU Scheduling",
+        "Load balancing"
+      ],
+      "answerIndex": 1,
+      "explanation": "Beyond confidentiality, cryptographic digital signatures and MACs provide Authentication, Integrity, and Non-repudiation."
+    },
+    {
+      "id": "os-mcq-u5-4",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "May 2026 · Q20",
+      "question": "Revocation of access rights means:",
+      "options": [
+        "Granting new permission",
+        "Removing permission",
+        "Sharing files",
+        "Encrypting data"
+      ],
+      "answerIndex": 1,
+      "explanation": "Revocation strips previously granted rights from a domain/user via ACL deletion or capability reacquisition/back-pointers/indirection/keys."
+    },
+    {
+      "id": "os-mcq-u5-5",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "May 2026 · Q18",
+      "question": "A firewall is primarily used to:",
+      "options": [
+        "Speed up CPU execution",
+        "Prevent unauthorized network/system access",
+        "Replace antivirus signatures",
+        "Manage RAM page tables"
+      ],
+      "answerIndex": 1,
+      "explanation": "Firewalls sit between trusted and untrusted security domains to block unauthorized traffic using packet, stateful, or proxy rules."
+    },
+    {
+      "id": "os-mcq-u5-6",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "Nov 2025 · Q18",
+      "question": "A _____ is a hidden access point in a program that allows an attacker to bypass normal security measures.",
+      "options": [
+        "Trap door",
+        "Ransomware",
+        "Spyware",
+        "Trojan horse"
+      ],
+      "answerIndex": 0,
+      "explanation": "A Trap Door (backdoor) is a hidden identifier/hook embedded by a programmer/compiler to circumvent standard authentication checks."
+    },
+    {
+      "id": "os-mcq-u5-7",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "Nov 2025 · Q19",
+      "question": "_____ are standalone programs that self-replicate and spread across networks, often using a spawn mechanism.",
+      "options": [
+        "Worms",
+        "Macros",
+        "Viruses",
+        "Trap doors"
+      ],
+      "answerIndex": 0,
+      "explanation": "Unlike viruses (which embed inside host files), Worms are standalone programs that actively replicate and spawn over networks."
+    },
+    {
+      "id": "os-mcq-u5-8",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "Nov 2025 · Q20",
+      "question": "_____ is a form of firewall that understands application protocols and controls input/output or system calls of a service (e.g., SMTP/HTTP).",
+      "options": [
+        "Application proxy firewall",
+        "Personal firewall",
+        "Simple packet filter",
+        "NAT router"
+      ],
+      "answerIndex": 0,
+      "explanation": "An Application Proxy Firewall understands application protocols directly rather than filtering raw IP headers alone."
+    },
+    {
+      "id": "os-mcq-u5-9",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "Jul 2025 (Set A) · Q17",
+      "question": "For effective system protection, a process should access:",
+      "options": [
+        "All system resources",
+        "Only those resources for which it has authorization",
+        "Unallocated kernel pages",
+        "Root credentials at startup"
+      ],
+      "answerIndex": 1,
+      "explanation": "Need-to-know and Least Privilege restrict a process strictly to authorized resources currently required for its task."
+    },
+    {
+      "id": "os-mcq-u5-10",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "Jul 2025 (Set A) · Q18",
+      "question": "Which of the following are classic capability-based protection systems?",
+      "options": [
+        "Hydra only",
+        "Cambridge CAP system only",
+        "Both Hydra and Cambridge CAP system",
+        "MS-DOS only"
+      ],
+      "answerIndex": 2,
+      "explanation": "Both Hydra (with auxiliary rights and amplification) and the Cambridge CAP system are foundational capability-based OS designs."
+    },
+    {
+      "id": "os-mcq-u5-11",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "Jul 2025 (Set A) · Q20",
+      "question": "The bit/code pattern scanned by antivirus software to identify a known virus is called a:",
+      "options": [
+        "Stealth header",
+        "Virus signature",
+        "Logic bomb",
+        "Cipher block"
+      ],
+      "answerIndex": 1,
+      "explanation": "Traditional signature-based scanners inspect files for known byte patterns called Virus Signatures."
+    },
+    {
+      "id": "os-mcq-u5-12",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "May 2025 · Q18 / Jul 2024 · Q18",
+      "question": "_____ is an approach to restricting system access to authorized users by assigning permissions to job roles.",
+      "options": [
+        "Role-based access control",
+        "Process-based access control",
+        "Job-based access control",
+        "FIFO scheduling"
+      ],
+      "answerIndex": 0,
+      "explanation": "Role-Based Access Control (RBAC) maps privileges to roles and assigns roles to authorized users."
+    },
+    {
+      "id": "os-mcq-u5-13",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "May 2025 · Q19",
+      "question": "What is the primary goal of protection in an operating system?",
+      "options": [
+        "To prevent hardware failures",
+        "To ensure system resources are used only according to established policies",
+        "To optimize CPU clock frequency",
+        "To speed up batch compilation"
+      ],
+      "answerIndex": 1,
+      "explanation": "Protection guarantees controlled, policy-compliant resource access across cooperating or mutually untrusted processes."
+    },
+    {
+      "id": "os-mcq-u5-14",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "paper": "May 2025 · Q20 / Nov 2024 · Q18",
+      "question": "Which principle states that programs, users, and systems should be given just enough privileges to perform their task?",
+      "options": [
+        "Principle of locality",
+        "Principle of least privilege",
+        "Principle of preemption",
+        "Principle of compaction"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Principle of Least Privilege minimizes damage from bugs or compromise by granting the minimum necessary rights."
+    },
+    {
+      "id": "os-mcq-u5-15",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "May 2025 · Q17",
+      "question": "Which of the following is a network/service-level attack rather than a host-embedded program threat?",
+      "options": [
+        "Trojan Horse",
+        "Denial-of-Service (DoS) Attack",
+        "Virus",
+        "Logic Bomb"
+      ],
+      "answerIndex": 1,
+      "explanation": "DoS/DDoS floods network or OS resources to deny service to legitimate users, classified under System and Network Threats."
+    },
+    {
+      "id": "os-mcq-u5-16",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "paper": "Dec 2023 · Q19",
+      "question": "Which statement about symmetric/asymmetric encryption is FALSE?",
+      "options": [
+        "Protects confidentiality during transmission",
+        "Assures authentication via keyed MAC/signatures",
+        "Ensures message integrity checks",
+        "Prevents accidental physical disk corruption directly without ECC"
+      ],
+      "answerIndex": 3,
+      "explanation": "Encryption provides confidentiality (and keyed MACs/signatures authenticate/detect tampering), not hardware sector error-correction (ECC)."
+    }
+  ],
+  "longQuestions": [
+    {
+      "id": "os-lq-u1-1",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "marks": 8,
+      "paper": "May 2026 · Q21a / May 2025 · Q21a",
+      "question": "Explain Operating System structure and services in detail, highlighting how each service contributes to system functionality and performance.",
+      "simpleIntuition": "Divide OS services into two groups: 6 services that help the user run programs and files, and 3 system services that keep hardware fair, tracked, and safe.",
+      "outline": [
+        "1. Definition & 4-Layer Diagram: User -> Application & System Programs -> OS -> Hardware.",
+        "2. Services for the User (6): User Interface (CLI/GUI/Batch), Program Execution, I/O Operations, File-System Manipulation, Communications (Shared Memory / Message Passing), Error Detection.",
+        "3. Services for System Efficiency (3): Resource Allocation (CPU, RAM, files, I/O), Accounting (usage stats), Protection & Security.",
+        "4. OS Structure Summary: Contrast Monolithic (fast in-kernel calls), Layered (modular rings), and Microkernel (minimal kernel + user-space IPC servers)."
+      ]
+    },
+    {
+      "id": "os-lq-u1-2",
+      "unit": 1,
+      "topicId": "u1-services-syscalls",
+      "marks": 8,
+      "paper": "May 2026 · Q21b / Jul 2025 (Set A) · Q21a",
+      "question": "Describe system calls, how user applications invoke them via APIs, parameter passing methods, and the major types of system calls with examples.",
+      "simpleIntuition": "A system call is the controlled doorway (trap) from User Mode (bit 1) into Kernel Mode (bit 0) so an app can ask the OS to read files, create processes, or allocate memory.",
+      "outline": [
+        "1. Definition & Dual-Mode Transition: API (POSIX/Win32/Java) -> software trap -> mode bit 1 to 0 -> kernel syscall table -> return.",
+        "2. Three Parameter Passing Methods: (a) CPU Registers, (b) Memory Block/Table address in register, (c) Program Stack push/OS pop.",
+        "3. Five/Six Categories with Examples: Process Control (fork, exec, wait, exit), File Management (open, read, write, close), Device Management (ioctl, read, write), Information Maintenance (getpid, alarm, sleep), Communications (pipe, shmget, mmap), Protection (chmod, umask)."
+      ]
+    },
+    {
+      "id": "os-lq-u1-3",
+      "unit": 1,
+      "topicId": "u1-structures-boot",
+      "marks": 8,
+      "paper": "May 2025 · Q21b / Nov 2025 · Q21a(ii)",
+      "question": "Write a note on Monolithic, Layered, and Microkernel OS structures with pros and cons, and explain the steps involved in system booting.",
+      "simpleIntuition": "OS structures trade execution speed against modularity and fault isolation; booting is the chain reaction from BIOS/UEFI POST -> Bootloader -> Kernel in RAM.",
+      "outline": [
+        "1. Monolithic (UNIX/Linux): All services in one kernel space -> fastest syscalls, hardest fault isolation.",
+        "2. Layered (THE OS): Concentric layers 0..N -> clean abstraction, layer-crossing overhead.",
+        "3. Microkernel (Mach/QNX): Only IPC/basic scheduling/memory in kernel, rest in user servers -> high security/extensibility, IPC overhead.",
+        "4. System Boot Steps: Power-On -> BIOS/UEFI POST -> MBR/GPT reads Bootstrap Loader (GRUB) -> dual-OS menu (if multi-boot) -> loads Kernel into RAM -> initializes IVT & spawns init/systemd."
+      ]
+    },
+    {
+      "id": "os-lq-u1-4",
+      "unit": 1,
+      "topicId": "u1-org-arch-modes",
+      "marks": 8,
+      "paper": "Jul 2024 · Q21a / Nov 2024 · Q21a",
+      "question": "Explain the essential properties of Batch, Time-Sharing, Parallel/Multiprocessor, and Distributed/Clustered Operating Systems.",
+      "simpleIntuition": "Each OS model optimizes a different constraint: offline throughput (Batch), fast human response (Time-Sharing), shared-memory speedup (Parallel), or networked resilience (Distributed/Clustered).",
+      "outline": [
+        "1. Batch OS: Groups similar non-interactive jobs via operator/monitor; CPU idles during I/O.",
+        "2. Time-Sharing (Multitasking): Rapid CPU time-slicing gives each user interactive response time.",
+        "3. Parallel / Multiprocessor (SMP/AMP): Multiple CPUs sharing memory/bus increase throughput and graceful degradation.",
+        "4. Distributed & Clustered: Independent networked nodes share tasks/storage; Asymmetric (hot-standby) vs Symmetric clustering with DLM."
+      ]
+    },
+    {
+      "id": "os-lq-u2-1",
+      "unit": 2,
+      "topicId": "u2-process-pcb",
+      "marks": 8,
+      "paper": "Nov 2025 · Q22a / May 2025 · Q22a / Jul 2025 · Q22a",
+      "question": "Explain Process States with a neat state-transition diagram, analyze Program vs Process, describe the Process Control Block (PCB), and trace the steps in a Kernel Context Switch.",
+      "simpleIntuition": "A Process transitions through New, Ready, Running, Waiting, and Terminated states; its PCB is the kernel bookmark saved and restored whenever the CPU switches processes.",
+      "outline": [
+        "1. Program (passive) vs Process (active: Text, Data, Heap, Stack).",
+        "2. 5-State (+ Suspend) Transition Diagram: Explicitly note Waiting -> Ready (never Waiting -> Running directly).",
+        "3. PCB Attributes: State, PID, PC, CPU registers, scheduling info, memory-mgmt tables, accounting, I/O open files.",
+        "4. Context Switch Steps: Interrupt/syscall -> save P0 state to PCB0 -> select P1 -> load state from PCB1 -> resume P1 (note pure overhead)."
+      ]
+    },
+    {
+      "id": "os-lq-u2-2",
+      "unit": 2,
+      "topicId": "u2-ipc-client-server",
+      "marks": 8,
+      "paper": "May 2022 · Q26a / CT Papers Collection",
+      "question": "Compare Shared Memory vs Message Passing IPC models, write the Bounded-Buffer circular queue logic, and explain Client–Server communication via Pipes, Sockets, and RPC.",
+      "simpleIntuition": "Shared Memory shares a RAM buffer at memory speed (setup once); Message Passing exchanges kernel-routed send/receive packets across processes or networks.",
+      "outline": [
+        "1. Shared Memory Model: Circular bounded buffer (`in`, `out`, full condition `(in + 1) % N == out`), fast after kernel setup.",
+        "2. Message Passing: Direct vs Indirect (Mailboxes), Blocking vs Non-blocking, Zero/Bounded/Unbounded buffering.",
+        "3. Client–Server IPC: Ordinary vs Named Pipes, Sockets (IP:Port), RPC (Client/Server Stubs + XDR machine-independent marshalling)."
+      ],
+      "code": "#define N 5\nint produce(int buf[], int *in, int out, int item) {\n    if ((*in + 1) % N == out) return 0;\n    buf[*in] = item;\n    *in = (*in + 1) % N;\n    return 1;\n}"
+    },
+    {
+      "id": "os-lq-u2-3",
+      "unit": 2,
+      "topicId": "u2-threads",
+      "marks": 8,
+      "paper": "Nov 2025 · Q22b / May 2024 · Q22a",
+      "question": "Explain threads and their advantages over processes. Differentiate between Many-to-One, One-to-One, and Many-to-Many multithreading models with diagrams, and justify the best model for a concurrent banking application.",
+      "simpleIntuition": "Threads share code, data, and open files inside one process (30x cheaper to create than processes) while keeping private stacks and registers; banking servers need One-to-One (or M:M) so one blocking transaction doesn't stall everyone else.",
+      "outline": [
+        "1. Threads vs Processes: Shared (Text, Data, Heap, FD Table) vs Private (Thread ID, PC, Registers, Stack) + 4 benefits (Responsiveness, Resource Sharing, Economy, Multicore Scalability).",
+        "2. Three Models: Many-to-One (N:1, blocking syscall stalls process, no multicore parallelism), One-to-One (1:1, Windows/Linux, full multicore concurrency, kernel-thread limit overhead), Many-to-Many (M:N, multiplexes user threads across a bounded kernel-thread pool).",
+        "3. Banking Server Justification: Choose One-to-One (or Many-to-Many with bounded thread pool) so slow database/network I/O on one customer thread never blocks other transactions and multiple CPU cores run concurrently."
+      ]
+    },
+    {
+      "id": "os-lq-u2-4",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "marks": 8,
+      "paper": "May 2026 · Q22a / May 2025 · Q22b",
+      "question": "Explain the Critical-Section problem and its three requirements, then illustrate Peterson's Solution and prove how it enforces mutual exclusion.",
+      "simpleIntuition": "Any CS protocol must guarantee Mutual Exclusion, Progress, and Bounded Waiting; Peterson's politely sets its own `flag[i] = true` then yields `turn = j`, ensuring both processes cannot win the `while` guard at once.",
+      "outline": [
+        "1. Race Condition & Critical Section Structure: Entry -> Critical -> Exit -> Remainder section.",
+        "2. Three Mandatory Requirements: (i) Mutual Exclusion, (ii) Progress, (iii) Bounded Waiting.",
+        "3. Peterson's 2-Process Algorithm: Shared `bool flag[2]`, `int turn` (`flag[i] = true; turn = j; while (flag[j] && turn == j);` ... `flag[i] = false;`).",
+        "4. Proof of All 3 Conditions: Both cannot hold `turn == i` and `turn == j` simultaneously; whoever overwrites `turn` last waits cleanly while the earlier one enters."
+      ],
+      "code": "flag[i] = true;\nturn = j;\nwhile (flag[j] && turn == j) ; // wait\n/* Critical Section */\nflag[i] = false;"
+    },
+    {
+      "id": "os-lq-u2-5",
+      "unit": 2,
+      "topicId": "u2-sync",
+      "marks": 8,
+      "paper": "May 2026 · Q22b / Jul 2025 (Set B) · Q21b / Dec 2023 · Q22",
+      "question": "Define Semaphores and write the semaphore-based pseudocode to solve the Readers–Writers problem (plus briefly contrast Dining Philosophers deadlock fixes).",
+      "simpleIntuition": "Readers increment `read_count` safely under `mutex`; only the 1st reader locks `rw_mutex` to keep writers out, and only the last reader releases `rw_mutex`.",
+      "outline": [
+        "1. Semaphore Definition: Integer S with atomic `wait()` [P] and `signal()` [V]; Binary vs Counting; no-busy-waiting block()/wakeup() queue.",
+        "2. Readers-Writers Shared State: `semaphore mutex = 1, rw_mutex = 1; int read_count = 0;`.",
+        "3. Writer vs Reader Logic: Writer calls `wait(rw_mutex) ... signal(rw_mutex)`. First reader (`read_count == 1`) calls `wait(rw_mutex)`; last reader (`read_count == 0`) calls `signal(rw_mutex)`.",
+        "4. Note Starvation & Dining Philosophers: Continuous readers can starve writers; Dining Philosophers avoids 5-chopstick deadlock via max 4 seated, atomic pickup, or odd/even asymmetry."
+      ]
+    },
+    {
+      "id": "os-lq-u3-1",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "marks": 8,
+      "paper": "May 2026 · Q23a / Nov 2025 · Q23a / May 2025 · Q26 (15M)",
+      "question": "Consider P1(AT=0, BT=5), P2(AT=1, BT=3), P3(AT=2, BT=8), P4(AT=3, BT=6). Draw Gantt charts and calculate Average Waiting Time and Average Turnaround Time for FCFS and Non-Preemptive SJF.",
+      "simpleIntuition": "Always mark exact completion timestamps on a timeline (`CT`), then compute `TAT = CT - AT` and `WT = TAT - BT` row by row.",
+      "outline": [
+        "1. FCFS Gantt: | P1(0..5) | P2(5..8) | P3(8..16) | P4(16..22) | -> CT = [5, 8, 16, 22].",
+        "2. FCFS Metrics: TAT = [5, 7, 14, 19] -> Avg TAT = 45/4 = 11.25 ms; WT = [0, 4, 6, 13] -> Avg WT = 23/4 = 5.75 ms.",
+        "3. Non-Preemptive SJF Gantt: t=0 only P1 is ready -> | P1(0..5) |; at t=5 all P2(3), P4(6), P3(8) arrived -> | P2(5..8) | P4(8..14) | P3(14..22) |.",
+        "4. SJF Metrics: CT(P1..P4) = [5, 8, 22, 14] -> TAT = [5, 7, 20, 11] (Avg TAT = 43/4 = 10.75 ms); WT = [0, 4, 12, 5] (Avg WT = 21/4 = 5.25 ms)."
+      ]
+    },
+    {
+      "id": "os-lq-u3-2",
+      "unit": 3,
+      "topicId": "u3-cpu-scheduling",
+      "marks": 15,
+      "paper": "May 2026 · Q26 / May 2023 · Q29b",
+      "question": "Analyze Priority Scheduling and Round Robin (with quantum variations). Explain how Starvation arises in Priority Scheduling and how Aging resolves it (plus contrast Real-Time RMS vs EDF).",
+      "simpleIntuition": "Priority Scheduling serves high-urgency tasks immediately at the risk of starving background jobs; Aging boosts priority gradually over waiting time so every job eventually runs.",
+      "outline": [
+        "1. Priority Scheduling (Preemptive vs Non-Preemptive): Lower integer = higher priority convention; worked 4-process Gantt table.",
+        "2. Starvation & Aging: Indefinite blocking under heavy high-priority load -> periodic priority boost (e.g., +1 every T ms).",
+        "3. Round Robin & Real-Time Addendum: q -> infinity approaches FCFS; RMS (static period-inverse priority, 82.8% bound for n=2) vs EDF (dynamic earliest deadline, 100% theoretical bound)."
+      ]
+    },
+    {
+      "id": "os-lq-u3-3",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "marks": 15,
+      "paper": "May 2026 · Q23b / Nov 2025 · Q26 / Jul 2024 · Q26",
+      "question": "Using Banker's Algorithm on 5 processes (P0..P4) with resources A=10, B=5, C=7 (`Allocation`: P0=010, P1=200, P2=302, P3=211, P4=002; `Max`: 753, 322, 902, 222, 433; `Available`=(3,3,2)): (i) Compute Need matrix, (ii) Verify Safe Sequence, (iii) Check whether P1 request (1,0,2) can be granted immediately.",
+      "simpleIntuition": "Compute Need = Max - Alloc first, then repeatedly absorb any process whose Need <= Work into Work until all 5 finish cleanly.",
+      "outline": [
+        "1. Need = Max - Allocation: P0=(7,4,3), P1=(1,2,2), P2=(6,0,0), P3=(0,1,1), P4=(4,3,1).",
+        "2. Safety Check from Work=(3,3,2): P1 -> (5,3,2) -> P3 -> (7,4,3) -> P4 -> (7,4,5) -> P0 -> (7,5,5) -> P2 -> (10,5,7). SAFE sequence: <P1, P3, P4, P0, P2>.",
+        "3. Request P1=(1,0,2): (1,0,2) <= Need(1,2,2) and <= Avail(3,3,2). New Avail=(2,3,0), Alloc[P1]=(3,0,2), Need[P1]=(0,2,0) -> still yields <P1, P3, P4, P0, P2> -> GRANTED immediately."
+      ]
+    },
+    {
+      "id": "os-lq-u3-4",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "marks": 8,
+      "paper": "Nov 2025 · Q23b / May 2025 · Q23b / Jul 2025 · Q23b",
+      "question": "Analyze the four necessary conditions for Deadlock with examples, evaluate Deadlock Prevention methods, and justify whether breaking just one condition suffices in practice.",
+      "simpleIntuition": "All 4 Coffman conditions are required simultaneously, so breaking ANY one stops deadlocks — in real kernels, Circular Wait resource ordering is the only practical one without sacrificing usability.",
+      "outline": [
+        "1. Four Coffman Conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait (with tape drive / semaphore example).",
+        "2. Breaking Each Condition: Sharable-only Mutual Exclusion; All-at-once Hold & Wait (low utilization); Implicit release on No Preemption (CPU/RAM only); Total ordering F(Rj) > F(Ri) on Circular Wait.",
+        "3. Practical Evaluation: Breaking one suffices theoretically, and global lock hierarchy ordering (breaking Circular Wait) is used in practice."
+      ]
+    },
+    {
+      "id": "os-lq-u3-5",
+      "unit": 3,
+      "topicId": "u3-deadlocks",
+      "marks": 15,
+      "paper": "Jul 2025 (Set A) · Q26 / May 2024 · Q23b",
+      "question": "Explain Deadlock Detection using a Wait-For Graph (single instance) and the Matrix Detection Algorithm (multiple instances), and describe Recovery via Process Termination and Resource Preemption.",
+      "simpleIntuition": "Single-instance detection collapses resource boxes into P_i -> P_j edges and scans for cycles; multi-instance detection checks `Request_i <= Work` skipping zero-allocation processes.",
+      "outline": [
+        "1. Single-Instance Wait-For Graph: Edge Pi -> Pj exists iff Pi waits for resource held by Pj; cycle <=> deadlock (O(n^2)).",
+        "2. Multi-Instance Matrix Detection: Available, Allocation, Request. Finish[i]=true iff Allocation_i == 0; reclaim Work += Allocation_i when Request_i <= Work. Unfinished processes are deadlocked.",
+        "3. Recovery Strategies: Process Termination (abort all vs abort least-cost one-by-one) and Resource Preemption (victim selection, rollback to safe state, rollback count to prevent starvation)."
+      ]
+    },
+    {
+      "id": "os-lq-u4-1",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "marks": 8,
+      "paper": "Jul 2024 · Q24a & Q23b / Nov 2024 · Q24a / May 2024 · Q24a",
+      "question": "Given memory partitions 300, 600, 350, 200, 750, 125 KB (in order), place processes 115, 500, 358, 200, 375 KB using First-Fit, Best-Fit, and Worst-Fit (and contrast Internal vs External Fragmentation).",
+      "simpleIntuition": "First-Fit grabs the earliest hole >= request; Best-Fit grabs the tightest hole >= request; Worst-Fit grabs the biggest hole. Best-Fit minimizes immediate waste when holes split dynamically.",
+      "outline": [
+        "1. First-Fit (static partition per process): 115->300, 500->600, 358->750, 200->350, 375->must wait (only 200, 125 left). (If leftover holes split dynamically, 358 leaves 392 -> 375 fits in 392!)",
+        "2. Best-Fit: 115->125, 500->600, 358->750, 200->200, 375->392 leftover (if variable-partition) or waits (if fixed-partition).",
+        "3. Worst-Fit: 115->750, 500->600, 358->350/300? (cannot fit in static! Only 350 remains if no split -> fails 358 & 375).",
+        "4. Fragmentation: Internal = unused space inside allocated fixed block/frame; External = sufficient total free RAM split into non-contiguous holes (solved via Compaction or Paging)."
+      ]
+    },
+    {
+      "id": "os-lq-u4-2",
+      "unit": 4,
+      "topicId": "u4-mem-paging-seg",
+      "marks": 8,
+      "paper": "May 2026 · Q24a / CT Papers Collection / May 2025 · Q24a",
+      "question": "With a neat sketch explain Paged Memory Management, Address Translation with TLB, why page sizes are powers of 2, and contrast Paging with Segmentation.",
+      "simpleIntuition": "Paging breaks RAM into fixed frames and processes into equal power-of-2 pages so bit-slicing `(p, d)` replaces costly division, with TLB caching frequent `(p -> f)` lookups.",
+      "outline": [
+        "1. Paging Diagram & Hardware Translation: CPU logical address `(p, d)` -> PTBR points to Page Table -> `frame f` -> Physical address `(f, d)`.",
+        "2. Why Power of 2: If page size = `2^n`, low `n` bits give offset `d` and remaining high bits give page `p` directly in hardware without arithmetic.",
+        "3. TLB & EAT Formula: Associative cache with `ASIDs`; `EAT = alpha*(m+eps) + (1-alpha)*(2m+eps)`.",
+        "4. Paging vs Segmentation: Fixed physical pages (internal frag) vs variable logical `<s, d>` modules (STBR/STLR, external frag, easy sharing)."
+      ]
+    },
+    {
+      "id": "os-lq-u4-3",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "marks": 8,
+      "paper": "May 2026 · Q24b / CT Papers Collection",
+      "question": "What is Demand Paging? Explain the 6 steps involved in handling a Page Fault with a neat diagram (plus briefly explain Copy-on-Write).",
+      "simpleIntuition": "Pages load from disk ONLY when referenced on a valid-invalid bit trap; COW lets `fork()` share parent/child pages read-only until modified.",
+      "outline": [
+        "1. Demand Paging & Valid-Invalid Bit (`v` in RAM, `i` on disk/invalid).",
+        "2. 6-Step Page Fault Routine: (1) Reference `i` traps to OS -> (2) Check internal PCB table (abort if illegal, else on disk) -> (3) Find free frame -> (4) Read page from swap/disk into frame -> (5) Set PTE bit = `v` + frame # -> (6) Restart faulted instruction.",
+        "3. Demand Paging EAT & COW: `EAT = (1-p)*ma + p*pfst`; Copy-on-Write clones pages lazily only upon write."
+      ]
+    },
+    {
+      "id": "os-lq-u4-4",
+      "unit": 4,
+      "topicId": "u4-virtual-mem-replace",
+      "marks": 15,
+      "paper": "May 2026 · Q27 / Nov 2025 · Q27 / Dec 2023 · Q24",
+      "question": "A system uses demand paging with 3 page frames on reference string `1, 2, 3, 4, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2`. Trace FIFO, LRU, and Optimal Page Replacement step by step and compare total page faults (plus explain Thrashing & Working-Set).",
+      "simpleIntuition": "Trace frame slots column by column, circling misses/faults: Optimal looks ahead (lowest faults = 6), LRU looks backward (9), and FIFO follows arrival age blindly (11).",
+      "outline": [
+        "1. FIFO (Queue order): 11 Page Faults (Hits at refs 2, 5, 2; exhibits Belady's Anomaly on `1,2,3,4,1,2,5,1,2,3,4,5` rising 9 -> 10 faults from 3 to 4 frames).",
+        "2. LRU (Least Recently Used): 9 Page Faults (Hits at refs 2, 2, 5, 5, 2).",
+        "3. Optimal (Farthest future use): 6 Page Faults (minimum possible theoretical benchmark).",
+        "4. Comparison & Thrashing Addendum: Optimal (6) < LRU (9) < FIFO (11). Define Thrashing (`D = sum(WSS_i) > m`) and PFF / local replacement mitigation."
+      ],
+      "code": "// Reference: 1, 2, 3, 4, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2 (F = 3)\n// FIFO Faults = 11  |  LRU Faults = 9  |  Optimal Faults = 6"
+    },
+    {
+      "id": "os-lq-u4-5",
+      "unit": 4,
+      "topicId": "u4-disk-raid-files",
+      "marks": 15,
+      "paper": "May 2025 · Q27 / Nov 2025 · Q24a / Jul 2025 · Q27",
+      "question": "A 200-cylinder disk (0–199) starts at head = 100 (moving toward 199) with pending queue `50, 120, 30, 180, 70`. Compute service order and total head movement for FCFS, SSTF, SCAN, C-SCAN, LOOK, and C-LOOK.",
+      "simpleIntuition": "Draw a number line 0..199, plot points `30, 50, 70, 100, 120, 180`, and sum absolute hops per policy (remember SCAN/C-SCAN touch 199, LOOK/C-LOOK stop at 180).",
+      "outline": [
+        "1. FCFS: 100->50->120->30->180->70 => 50+70+90+150+110 = 470 cylinders.",
+        "2. SSTF: 100->120->70->50->30->180 => 20+50+20+20+150 = 260 cylinders.",
+        "3. SCAN (up to 199): 100->120->180->199->70->50->30 => (199-100)+(199-30) = 268 cylinders.",
+        "4. C-SCAN (up to 199, wrap to 0): 100->120->180->199->0->30->50->70 => 99+199+70 = 368 cylinders.",
+        "5. LOOK (stops at 180): 100->120->180->70->50->30 => 80+150 = 230 cylinders.",
+        "6. C-LOOK (180 wraps to 30): 100->120->180->30->50->70 => 80+150+40 = 270 cylinders."
+      ]
+    },
+    {
+      "id": "os-lq-u4-6",
+      "unit": 4,
+      "topicId": "u4-disk-raid-files",
+      "marks": 8,
+      "paper": "May 2024 · Q24b / Jul 2025 · Q24a / May 2023 · Q32b",
+      "question": "Explain File Access Methods (Sequential, Direct, Indexed), compare Linked Allocation (FAT) vs Indexed Allocation (inode), and summarize RAID Levels 0, 1, 5, 6, and 10.",
+      "simpleIntuition": "Access Methods describe how apps read a file; Allocation Methods describe how the FS scatters disk blocks; RAID combines multiple physical disks for mirroring or distributed parity.",
+      "outline": [
+        "1. File Access Methods: Sequential (read/write next), Direct/Relative (jump to block n), Indexed/ISAM.",
+        "2. Linked (FAT) vs Indexed (inode): Linked chains next-block pointers (zero external frag, slow random seeks unless FAT cached in RAM); Indexed puts all pointers in an Index Block (fast direct access, supports multi-level indirect blocks).",
+        "3. Free-Space List & RAID: Bit Map / Linked / Grouping / Counting; RAID 0 (stripe), RAID 1 (mirror), RAID 5 (distributed single parity), RAID 6 (dual P+Q parity), RAID 1+0 (stripe of mirrors)."
+      ]
+    },
+    {
+      "id": "os-lq-u5-1",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "marks": 8,
+      "paper": "May 2026 · Q25a / Nov 2025 · Q25a / May 2024 · Q25a",
+      "question": "What is an Access Matrix? Explain how it models domains and objects, compare its four implementations (Global Table, ACLs, Capability Lists, Lock-Key), and discuss Revocation of Access Rights.",
+      "simpleIntuition": "Access Matrix rows = Domains and columns = Objects; columns slice into per-file ACLs (easy revocation) while rows slice into per-process Capability Lists (fast checks).",
+      "outline": [
+        "1. Access Matrix Definition: Access(i, j) lists operations Domain Di may invoke on Object Oj; special rights include owner, copy (*), control, and switch.",
+        "2. Four Implementations: (a) Global Table <D, O, R>, (b) Access Control Lists (per column), (c) Capability Lists (per row), (d) Lock-Key bit matching.",
+        "3. Trade-offs & Hybrid Open(): ACLs ease per-object revocation; Capabilities localize domain checks; modern kernels check ACL on open() and hand out an fd capability.",
+        "4. Revocation Schemes: Reacquisition, Back-pointers (MULTICS), Indirection (CAL), Keys/Master-key."
+      ]
+    },
+    {
+      "id": "os-lq-u5-2",
+      "unit": 5,
+      "topicId": "u5-protection-access-matrix",
+      "marks": 8,
+      "paper": "May 2025 · Q25a / Jul 2025 (Set A) · Q25b / CT Papers",
+      "question": "Explain the Goals and Principles of Protection (Least Privilege, Separation of Policy vs Mechanism), Protection Rings, and compare RBAC vs DAC vs Mandatory Access Control (MAC).",
+      "simpleIntuition": "Principle of Least Privilege caps damage by giving every user/app only the exact rights required; MAC adds unbypassable security labels above owner-level DAC.",
+      "outline": [
+        "1. Goals & Least Privilege: Prevent accidental or malicious misuse; Need-to-Know, Compartmentalization, Audit Trails.",
+        "2. Policy vs Mechanism & Protection Rings: Kernel Ring 0 vs User Ring 3; MULTICS hierarchy j < i => Di subseteq Dj; UNIX setuid bit.",
+        "3. DAC vs MAC vs RBAC: DAC (UNIX rwX/ACL), RBAC (roles for job functions), MAC (SELinux labels root cannot override)."
+      ]
+    },
+    {
+      "id": "os-lq-u5-3",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "marks": 8,
+      "paper": "Nov 2025 · Q25b / May 2025 · Q25b / Dec 2023 · Q26",
+      "question": "Explain the CIAAN core security properties and analyze Program Threats (Trojan Horse, Trap Door, Logic Bomb, Buffer Overflow, Virus) vs System/Network Threats (Worm, Port Scanning, DoS/DDoS).",
+      "simpleIntuition": "Security protects CIAAN (Confidentiality, Integrity, Availability, Authenticity, Non-repudiation) against embedded software bugs/malware and network flooding.",
+      "outline": [
+        "1. CIAAN Properties (Unit 5 - Core Security Properties.pdf): Confidentiality, Integrity, Availability, Authenticity, Non-repudiation.",
+        "2. Program Threats: Trojan Horse, Trap Door, Logic Bomb, C Stack Buffer Overflow (defeated by NX bit), Viruses (Virus Signatures).",
+        "3. Network Threats: Worms (standalone spawn), Port Scanning (nmap/nessus), SYN-flood DoS/DDoS & Masquerading/MitM."
+      ]
+    },
+    {
+      "id": "os-lq-u5-4",
+      "unit": 5,
+      "topicId": "u5-security-crypto-threats",
+      "marks": 8,
+      "paper": "May 2026 · Q25b / Jul 2025 (Set A) · Q25a / Jul 2025 (Set B) · Q24b",
+      "question": "Describe Symmetric vs Asymmetric Cryptography (AES, RSA & Digital Signatures), User Authentication (Salted Hashes, OTP, Biometrics, MFA), Firewalls, and DoD Orange Book Classifications.",
+      "simpleIntuition": "AES encrypts bulk data fast with one secret key; RSA uses public/private keys for key exchange & Digital Signatures; Firewalls & DoD D-A1 classify perimeter and OS trust.",
+      "outline": [
+        "1. Symmetric (AES) vs Asymmetric (RSA): RSA math N=pq, k_e*k_d mod phi=1; Digital Signatures sign H(m) with private key.",
+        "2. User Authentication: /etc/shadow salted hashes, hardware/mobile OTP, Biometrics, Multi-Factor Auth (MFA).",
+        "3. Defenses, Firewalls & Classifications: Signature/Anomaly IDS; Packet/Stateful/Application Proxy Firewalls; DoD Orange Book D < C1/C2 < B1/B2/B3 < A1."
+      ],
+      "code": "// RSA Digital Signature Check: Signature a = H(m)^k_d mod N\n// Receiver checks: (a^k_e mod N) == H(m)"
+    }
+  ]
+}

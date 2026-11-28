@@ -22,6 +22,7 @@ import type {
 } from './types';
 
 export default function App() {
+  const [subjectId, setSubjectId] = useState<string>('dsa');
   const [overview, setOverview] = useState<KitOverviewResponse | null>(null);
   const [codeLabs, setCodeLabs] = useState<CodeLabsResponse | null>(null);
   const [activeChallenge, setActiveChallenge] = useState<CodeLabChallenge | null>(null);
@@ -34,12 +35,13 @@ export default function App() {
   const [pyqTopicId, setPyqTopicId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
+    setOverview(null);
     api
-      .getOverview()
+      .getOverview(subjectId)
       .then(setOverview)
       .catch((err) => setError(err.message));
-    api.getCodeLabs().then(setCodeLabs).catch(console.error);
-  }, []);
+    api.getCodeLabs(subjectId).then(setCodeLabs).catch(console.error);
+  }, [subjectId]);
 
   const resolveChallenge = (id?: string): CodeLabChallenge | undefined => {
     if (!id || !codeLabs) return undefined;
@@ -53,7 +55,7 @@ export default function App() {
     const optimistic: ProgressState = { ...overview.progress, ...patch };
     setOverview({ ...overview, progress: optimistic });
     try {
-      const saved = await api.updateProgress(patch);
+      const saved = await api.updateProgress(patch, subjectId);
       setOverview((prev) => (prev ? { ...prev, progress: saved } : prev));
     } catch (err) {
       console.error('Failed to persist progress:', err);
@@ -160,7 +162,7 @@ export default function App() {
   if (!overview) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm font-semibold text-zinc-900">
-        Loading 21CSC201J DSA Prep Kit...
+        Loading {subjectId.toUpperCase()} Prep Kit...
       </div>
     );
   }
@@ -171,15 +173,21 @@ export default function App() {
         activeView={activeView}
         onNavigate={(v) => navigate(v)}
         totalFiles={overview.counts.totalResourceFiles}
+        courseCode={overview.syllabus.courseCode}
+        courseShortName={subjectId.toUpperCase()}
       />
 
       <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
         {activeView === 'subjects' && (
           <SubjectsHomeView
-            onOpenSubject={(subjectId, targetView) => {
-              if (subjectId === 'dsa') {
-                navigate(targetView ?? 'hub');
-              }
+            onOpenSubject={(nextSubjectId, targetView) => {
+              setSelectedUnit('all');
+              setNotesUnit(1);
+              setNotesFocusTopicId(undefined);
+              setPyqUnit('all');
+              setPyqTopicId(undefined);
+              setSubjectId(nextSubjectId);
+              navigate(targetView ?? 'hub');
             }}
           />
         )}
@@ -203,6 +211,7 @@ export default function App() {
         )}
         {activeView === 'rescue' && (
           <RescueView
+            subjectId={subjectId}
             topics={overview.topics}
             progress={overview.progress}
             onToggleTopic={handleToggleTopic}
@@ -213,6 +222,7 @@ export default function App() {
         )}
         {activeView === 'notes' && (
           <NotesView
+            subjectId={subjectId}
             initialUnit={notesUnit}
             focusTopicId={notesFocusTopicId}
             topics={overview.topics}
@@ -224,6 +234,7 @@ export default function App() {
         )}
         {activeView === 'pyqs' && (
           <PyqsView
+            subjectId={subjectId}
             initialUnit={pyqUnit}
             initialTopicId={pyqTopicId}
             topics={overview.topics}
@@ -235,31 +246,37 @@ export default function App() {
         )}
         {activeView === 'mock' && (
           <MockTestView
+            subjectId={subjectId}
             progress={overview.progress}
             onSaveAttempt={handleSaveMockAttempt}
           />
         )}
         {activeView === 'flashcards' && (
           <FlashcardsView
+            subjectId={subjectId}
             progress={overview.progress}
             onToggleMastered={handleToggleMastered}
           />
         )}
         {activeView === 'cheatsheet' && (
           <CheatsheetView
+            subjectId={subjectId}
             resolveChallenge={resolveChallenge}
             onTryCodeLab={setActiveChallenge}
           />
         )}
         {activeView === 'endgame' && (
           <EndgameView
+            subjectId={subjectId}
+            courseCode={overview.syllabus.courseCode}
+            courseName={overview.syllabus.courseName}
             progress={overview.progress}
             onSaveEndgameAttempt={handleSaveEndgameAttempt}
             resolveChallenge={resolveChallenge}
             onTryCodeLab={setActiveChallenge}
           />
         )}
-        {activeView === 'resources' && <ResourcesView />}
+        {activeView === 'resources' && <ResourcesView subjectId={subjectId} />}
       </main>
 
       {activeChallenge && (
